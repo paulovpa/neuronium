@@ -54,6 +54,22 @@
     color: white;
 }
 
+#botao_start,
+#botao_seguinte {
+    transition: transform 0.1s ease, filter 0.1s ease;
+}
+
+#botao_start:hover,
+#botao_seguinte:hover {
+    filter: brightness(1.1);
+}
+
+#botao_start:active,
+#botao_seguinte:active {
+    transform: scale(0.9);
+    filter: brightness(0.95);
+}
+
 #img_heroi img {
     display: block;
     width: 500px;
