@@ -90,6 +90,25 @@
     filter: brightness(0.95);
 }
 
+#mensagem_centro {
+    font-family: 'VT323', Arial, Helvetica, sans-serif;
+    color: rgb(170, 118, 20);
+    font-size: 40px;
+    position: absolute;
+    top: 100px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    max-width: 350px;
+    max-height: 50px;
+    width: fit-content;
+    height: fit-content;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+}
+
 #img_heroi img {
     display: block;
     width: 500px;

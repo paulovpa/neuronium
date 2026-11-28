@@ -90,12 +90,14 @@
                         <span>START</span>
                     </button>
                 </div>
-
+                
                 <div id="tela_final_fase" class="escondido">
                     <button id="botao_tentar" onclick="tentarNovamente()">
                         <span>TENTAR NOVAMENTE</span>
                     </button>
                 </div>
+
+                <div id="mensagem_centro"></div>
 
 
                 <div id="heroi">
@@ -281,14 +283,15 @@
             heroi_magia.innerHTML = `${magiaHeroi}`;
             heroi_energia.innerHTML = `${energiaHeroi}`;
             vilao_hp.innerHTML = `${hpVilao}`;
-
-
+            
+            mensagem_centro.innerHTML = "VEZ DO ADVERSÁRIO";
 
             if (hpVilao == 0) {
                 img_vilao.classList.add("derrotado");
+                mensagem_centro.innerHTML = "";
 
                 setTimeout(function () {
-                    alert('GANHOU');
+                    mensagem_centro.innerHTML = `VOCÊ GANHOU!!!`;
                     desativarFeiticos();
                 }, 1000);
             } else {
@@ -322,8 +325,6 @@
     }
 
     function trocaTurnoVilao() {
-
-        alert('Troca de Turno');
 
         setTimeout(function () {
 
@@ -383,22 +384,22 @@
             } else {
                 heroi_energia.className = "barra-cheia"
             }
-            
+
             heroi_hp.innerHTML = `${hpHeroi}`;
             heroi_magia.innerHTML = `${magiaHeroi}`;
 
             if (hpHeroi == 0) {
                 img_heroi.classList.add("derrotado");
+                mensagem_centro.innerHTML = "VOCÊ PERDEU...";
 
                 setTimeout(function () {
-                    alert('PERDEU');
                     tela_final_fase.classList.remove("escondido");
                 }, 1000);
             } else {
 
                 setTimeout(function () {
 
-                    alert('SUA VEZ')
+                    mensagem_centro.innerHTML = "SUA VEZ!";
                     ativarFeiticos()
                 }, 1000);
 
@@ -433,6 +434,7 @@
     function fecharBalao() {
         clearInterval(intervaloDialogo);
         img_balao.classList.add("escondido");
+        mensagem_centro.innerHTML = `SUA VEZ!`
         ativarFeiticos()
     }
 
