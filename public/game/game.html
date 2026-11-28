@@ -330,6 +330,17 @@
             hpHeroi -= listaFeiticoDanoVilao[0]
             magiaHeroi -= listaFeiticoMagiaVilao[0]
 
+            if (magiaHeroi < 0) {
+                magiaHeroi = 0;
+            }
+            if (energiaHeroi < 0) {
+                energiaHeroi = 0;
+            }
+
+            if (hpHeroi < 0) {
+                hpHeroi = 0;
+            }
+
             if (hpHeroi <= 0) {
                 heroi_hp.className = "barra-zerada"
             } else if (hpHeroi <= 25) {
@@ -372,13 +383,7 @@
             } else {
                 heroi_energia.className = "barra-cheia"
             }
-
-
-
-            if (hpHeroi < 0) {
-                hpHeroi = 0;
-            }
-
+            
             heroi_hp.innerHTML = `${hpHeroi}`;
             heroi_magia.innerHTML = `${magiaHeroi}`;
 
