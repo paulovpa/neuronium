@@ -111,7 +111,7 @@ function enviarLogin(email, senha) {
             if (resposta.ok) {
                 resposta.json().then(function (json) {
                     // guarda quem entrou; js/sessao.js lê esses dados nas páginas internas
-                    sessionStorage.ID_USUARIO = json.id;
+                    sessionStorage.ID_USUARIO = json.idUsuario;
                     sessionStorage.NOME_USUARIO = json.nome;
                     sessionStorage.EMAIL_USUARIO = json.email;
 

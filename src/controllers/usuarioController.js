@@ -18,7 +18,7 @@ function autenticar(req, res) {
                     if (resultadoAutenticar.length == 1) {
                         // devolve só o necessário para a sessão (a senha nunca volta ao navegador)
                         res.json({
-                            id: resultadoAutenticar[0].id,
+                            idUsuario: resultadoAutenticar[0].idUsuario,
                             nome: resultadoAutenticar[0].nome,
                             email: resultadoAutenticar[0].email
                         });

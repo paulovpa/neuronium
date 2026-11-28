@@ -6,7 +6,7 @@ function autenticar(email, senha) {
 
     // busca o usuário que tenha exatamente esse e-mail e essa senha
     var instrucaoSql = `
-        SELECT id, nome, email FROM usuario WHERE email = ${mysql.escape(email)} AND senha = ${mysql.escape(senha)};
+        SELECT idUsuario, nome, email FROM usuario WHERE email = ${mysql.escape(email)} AND senha = ${mysql.escape(senha)};
     `;
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);

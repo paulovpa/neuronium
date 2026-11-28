@@ -20,14 +20,13 @@ USE neuronium;
 --   senha : gravada em texto puro (decisão do projeto acadêmico)
 -- ---------------------------------------------------------
 CREATE TABLE usuario (
-	id INT PRIMARY KEY AUTO_INCREMENT,
+	idUsuario INT PRIMARY KEY AUTO_INCREMENT,
 	nome VARCHAR(60) NOT NULL,
-	email VARCHAR(100) NOT NULL,
+	email VARCHAR(100) NOT NULL UNIQUE,
 	senha VARCHAR(50) NOT NULL,
-	dtCadastro DATETIME DEFAULT CURRENT_TIMESTAMP,
-	CONSTRAINT uq_usuario_email UNIQUE (email)
+	dtCadastro DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
 -- Consultas úteis para conferir os cadastros:
 -- SELECT * FROM usuario;
--- SELECT id, nome, email FROM usuario WHERE email = 'seuemail@exemplo.com';
+-- SELECT idUsuario, nome, email FROM usuario WHERE email = 'seuemail@exemplo.com';
