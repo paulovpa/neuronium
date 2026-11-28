@@ -97,6 +97,16 @@
                     </button>
                 </div>
 
+                <div id="tela_final_ganhou" class="escondido">
+
+                    <div id="final_vitoria"></div>
+                    <div id="final_detalhes"></div>
+
+                    <button id="botao_avancar_fase" onclick="avancarFase()">
+                        <span>PRÓXIMA FASE</span>
+                    </button>
+                </div>
+
                 <div id="mensagem_centro"></div>
 
 
@@ -291,9 +301,15 @@
                 mensagem_centro.innerHTML = "";
 
                 setTimeout(function () {
-                    mensagem_centro.innerHTML = `VOCÊ GANHOU!!!`;
+                    mensagem_centro.innerHTML = `VOCÊ VENCEU!!!`;
                     desativarFeiticos();
                 }, 1000);
+
+                setTimeout(function () {
+                    tela_final_ganhou.classList.remove("escondido");
+                    mostrarResultado();
+                }, 1000);
+
             } else {
 
                 desativarFeiticos()
@@ -413,6 +429,14 @@
     }
 
     function mostrarResultado() {
+        final_vitoria.innerHTML = `VITÓRIA!<br>`
+        final_detalhes.innerHTML = `
+        Você venceu o adversário<br>
+        `
+    }
+
+    function avancarFase() {
+
 
     }
 

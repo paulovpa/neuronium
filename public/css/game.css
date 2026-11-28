@@ -54,8 +54,40 @@
     display: none;
 }
 
+#tela_final_ganhou {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 20px;
+    z-index: 10;
+}
+
+#tela_final_ganhou.escondido {
+    display: none;
+}
+
+#final_vitoria {
+    font-family: 'VT323', Arial, Helvetica, sans-serif;
+    font-size: 80px;
+    font-weight: 600;
+    color: rgb(23, 207, 79);
+}
+
+#final_detalhes {
+    font-family: 'VT323', Arial, Helvetica, sans-serif;
+    font-size: 40px;
+    font-weight: 400;
+    color: white;
+}
+
 #botao_start,
-#botao_tentar {
+#botao_tentar,
+#botao_avancar_fase {
     cursor: pointer;
     background-color: #c09507;
     border: 8px solid #a35413;
@@ -64,7 +96,8 @@
 }
 
 #botao_start span,
-#botao_tentar span {
+#botao_tentar span,
+#botao_avancar_fase span {
     font-family: 'VT323', Arial, Helvetica, sans-serif;
     font-size: 80px;
     font-weight: 600;
@@ -73,19 +106,22 @@
 
 #botao_start,
 #botao_seguinte,
-#botao_tentar {
+#botao_tentar,
+#botao_avancar_fase {
     transition: transform 0.1s ease, filter 0.1s ease;
 }
 
 #botao_start:hover,
 #botao_seguinte:hover,
-#botao_tentar:hover {
+#botao_tentar:hover,
+#botao_avancar_fase:hover {
     filter: brightness(1.1);
 }
 
 #botao_start:active,
 #botao_seguinte:active,
-#botao_tentar:active {
+#botao_tentar:active,
+#botao_avancar_fase:active {
     transform: scale(0.9);
     filter: brightness(0.95);
 }
