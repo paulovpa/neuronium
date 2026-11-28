@@ -39,7 +39,23 @@
     pointer-events: none;
 }
 
-#botao_start {
+#tela_final_fase {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0,0,0,0.7);
+    border-radius:20px;
+    z-index: 10;
+}
+
+#tela_final_fase.escondido {
+    display: none;
+}
+
+#botao_start,
+#botao_tentar {
     cursor: pointer;
     background-color:#c09507; 
     border:8px solid #a35413;
@@ -47,7 +63,8 @@
     user-select: none;
 }
 
-#botao_start span {
+#botao_start span,
+#botao_tentar span {
     font-family: 'VT323', Arial, Helvetica, sans-serif;
     font-size: 80px;
     font-weight: 600;
@@ -55,17 +72,20 @@
 }
 
 #botao_start,
-#botao_seguinte {
+#botao_seguinte,
+#botao_tentar {
     transition: transform 0.1s ease, filter 0.1s ease;
 }
 
 #botao_start:hover,
-#botao_seguinte:hover {
+#botao_seguinte:hover,
+#botao_tentar:hover {
     filter: brightness(1.1);
 }
 
 #botao_start:active,
-#botao_seguinte:active {
+#botao_seguinte:active,
+#botao_tentar:active {
     transform: scale(0.9);
     filter: brightness(0.95);
 }

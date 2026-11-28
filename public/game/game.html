@@ -91,6 +91,12 @@
                     </button>
                 </div>
 
+                <div id="tela_final_fase" class="escondido">
+                    <button id="botao_tentar" onclick="tentarNovamente()">
+                        <span>TENTAR NOVAMENTE</span>
+                    </button>
+                </div>
+
 
                 <div id="heroi">
                     <div class="barras">
@@ -191,6 +197,10 @@
             tela_inicio_fase.classList.add("escondido");
             abrirBalao()
         }, 2000)
+    }
+
+    function tentarNovamente() {
+        location.reload();
     }
 
 
@@ -346,6 +356,7 @@
 
                 setTimeout(function () {
                     alert('PERDEU');
+                    tela_final_fase.classList.remove("escondido");
                 }, 1000);
             } else {
 
