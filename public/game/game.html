@@ -335,17 +335,31 @@
     function ativarFeiticos() {
         feiticos.className = "feiticos_on"
 
-        feitico_1.disabled = false;
-        feitico_2.disabled = false;
-        feitico_3.disabled = false;
+        atualizarFeiticos();
+
+    }
+
+    function atualizarFeiticos () {
+        for(let i = 0; i < feiticos.length; i++) {
+            let botao = document.getElementById(`feitico_${i+1}`);
+
+            botao.disabled = !podeUsar(feiticos[i]);
+        }
+    }
+
+    function podeUsar(feitico) {
+        return hpHeroi >= feitico.requisitoHp
+            && magiaHeroi >= feitico.requisitoMagia
+            && energiaHeroi >= feitico.requisitoEnergia;
     }
 
     function trocaTurnoVilao() {
 
         setTimeout(function () {
 
-            hpHeroi -= listaFeiticoDanoVilao[0]
-            magiaHeroi -= listaFeiticoMagiaVilao[0]
+            hpHeroi -= vilaoAtual.danoHp;
+            magiaHeroi -= vilaoAtual.danoMagia;
+            energiaHeroi -= vilaoAtual.danoEnergia;
 
             if (magiaHeroi < 0) {
                 magiaHeroi = 0;
