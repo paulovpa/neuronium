@@ -229,7 +229,9 @@
             energiaHeroi -= listaFeiticoEnergia[0];
             hpVilao -= listaFeiticoDano[0];
 
-            if (magiaHeroi <= 25) {
+            if (magiaHeroi <= 0) {
+                heroi_magia.className = "barra-zerada"
+            } else if (magiaHeroi <= 25) {
                 heroi_magia.className = "barra-critica"
             } else if (magiaHeroi <= 50) {
                 heroi_magia.className = "barra-baixa"
@@ -241,7 +243,9 @@
                 heroi_magia.className = "barra-cheia"
             }
 
-            if (energiaHeroi <= 25) {
+            if (energiaHeroi <= 0) {
+                heroi_energia.className = "barra-zerada"
+            } else if (energiaHeroi <= 25) {
                 heroi_energia.className = "barra-critica"
             } else if (energiaHeroi <= 50) {
                 heroi_energia.className = "barra-baixa"
@@ -318,7 +322,9 @@
             hpHeroi -= listaFeiticoDanoVilao[0]
             magiaHeroi -= listaFeiticoMagiaVilao[0]
 
-            if (hpHeroi <= 25) {
+            if (hpHeroi <= 0) {
+                heroi_hp.className = "barra-zerada"
+            } else if (hpHeroi <= 25) {
                 heroi_hp.className = "barra-critica"
             } else if (hpHeroi <= 50) {
                 heroi_hp.className = "barra-baixa"
@@ -331,7 +337,9 @@
             }
 
 
-            if (magiaHeroi <= 25) {
+            if (magiaHeroi <= 0) {
+                heroi_magia.className = "barra-zerada"
+            } else if (magiaHeroi <= 25) {
                 heroi_magia.className = "barra-critica"
             } else if (magiaHeroi <= 50) {
                 heroi_magia.className = "barra-baixa"
@@ -342,6 +350,21 @@
             } else {
                 heroi_magia.className = "barra-cheia"
             }
+
+            if (energiaHeroi <= 0) {
+                heroi_energia.className = "barra-zerada"
+            } else if (energiaHeroi <= 25) {
+                heroi_energia.className = "barra-critica"
+            } else if (energiaHeroi <= 50) {
+                heroi_energia.className = "barra-baixa"
+            } else if (energiaHeroi <= 75) {
+                heroi_energia.className = "barra-media"
+            } else if (energiaHeroi < 100) {
+                heroi_energia.className = "barra-alta"
+            } else {
+                heroi_energia.className = "barra-cheia"
+            }
+
 
 
             if (hpHeroi < 0) {
