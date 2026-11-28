@@ -90,8 +90,8 @@
                         <span>START</span>
                     </button>
                 </div>
-                
-                <div id="tela_final_fase" class="escondido">
+
+                <div id="tela_final_perdeu" class="escondido">
                     <button id="botao_tentar" onclick="tentarNovamente()">
                         <span>TENTAR NOVAMENTE</span>
                     </button>
@@ -283,7 +283,7 @@
             heroi_magia.innerHTML = `${magiaHeroi}`;
             heroi_energia.innerHTML = `${energiaHeroi}`;
             vilao_hp.innerHTML = `${hpVilao}`;
-            
+
             mensagem_centro.innerHTML = "VEZ DO ADVERSÁRIO";
 
             if (hpVilao == 0) {
@@ -393,7 +393,7 @@
                 mensagem_centro.innerHTML = "VOCÊ PERDEU...";
 
                 setTimeout(function () {
-                    tela_final_fase.classList.remove("escondido");
+                    tela_final_perdeu.classList.remove("escondido");
                 }, 1000);
             } else {
 
