@@ -86,7 +86,7 @@
             <div id="div_game">
 
                 <div id="tela_inicio_fase">
-                    <button id="botao_play" onclick="iniciarFase()">
+                    <button id="botao_start" onclick="iniciarFase()">
                         <span>START</span>
                     </button>
                 </div>
@@ -184,7 +184,7 @@
 
 
     function iniciarFase() {
-        botao_play.disabled = true;
+        botao_start.disabled = true;
         tela_inicio_fase.classList.add("sumindo");
 
         setTimeout(function () {

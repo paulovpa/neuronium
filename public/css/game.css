@@ -39,7 +39,7 @@
     pointer-events: none;
 }
 
-#botao_play {
+#botao_start {
     cursor: pointer;
     background-color:#c09507; 
     border:8px solid #a35413;
@@ -47,7 +47,7 @@
     user-select: none;
 }
 
-#botao_play span {
+#botao_start span {
     font-family: 'VT323', Arial, Helvetica, sans-serif;
     font-size: 80px;
     font-weight: 600;
