@@ -96,3 +96,26 @@ main h2 {
     font-weight: 300;
     color: var(--elem-secundaria);
 }
+
+/* -----------------------------
+|  LINHA DE INDICADORES (KPIs)   |
+--------------------------------*/
+
+/* 3 colunas do mesmo tamanho: partidas, tempo e pontos.
+   O grid já deixa os cards da mesma linha com a mesma altura. */
+#dash_kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* -----------------------------
+|  LINHA DE DESTAQUES            |
+--------------------------------*/
+
+/* 2 colunas do mesmo tamanho: vilão mais enfrentado e feitiço mais usado */
+#dash_destaques {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
