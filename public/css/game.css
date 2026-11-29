@@ -163,6 +163,7 @@
 
 #img_vilao {
     transition: opacity 1.5s ease;
+    position: relative;
 }
 
 #img_vilao.derrotado {
@@ -173,6 +174,20 @@
     opacity: 0;
 }
 
+#titulo_vilao {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+}
+
+#nome_vilao {
+    font-family: 'VT323', Arial, Helvetica, sans-serif;
+    font-size: 36px;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: white;
+}
 
 .barras {
     display: grid;
