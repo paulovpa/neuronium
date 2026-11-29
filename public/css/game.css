@@ -63,6 +63,18 @@
     color: white;
 }
 
+#grimorio_dica span {
+    font-family: 'VT323', Arial, Helvetica, sans-serif;
+    padding: 10px;
+    font-size: 24px;
+    font-weight: 400;
+    color: white;
+}
+
+#grimorio_dica {
+    width: 700px;
+}
+
 #grimorio_colunas {
     display: flex;
     gap: 30px;
