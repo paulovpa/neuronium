@@ -610,6 +610,7 @@
                 img_heroi.classList.add("derrotado");
                 mensagem_centro.innerHTML = "FEITIÇO ERRADO...";
                 desativarFeiticos();
+                salvarPartida(0)
 
                 setTimeout(function () {
                     final_derrota.innerHTML = `Dica para enfrentar ${vilaoAtual.nome}: <br> ${vilaoAtual.descricao}`;
@@ -621,6 +622,8 @@
             if (hpVilao == 0) {
                 img_vilao.classList.add("derrotado");
                 mensagem_centro.innerHTML = "";
+
+                salvarPartida(1)
 
                 setTimeout(function () {
                     mensagem_centro.innerHTML = `VOCÊ VENCEU!!!`;
@@ -677,6 +680,7 @@
         if (disponiveis == 0) {
             img_heroi.classList.add("derrotado");
             mensagem_centro.innerHTML = "ACABOU SUA MAGIA E ENERGIA...";
+            salvarPartida(0);
 
             setTimeout(function () {
                 final_derrota.innerHTML = `Dica para enfrentar ${vilaoAtual.nome}: <br> ${vilaoAtual.descricao}`;
@@ -766,6 +770,7 @@
             if (hpHeroi == 0) {
                 img_heroi.classList.add("derrotado");
                 mensagem_centro.innerHTML = "VOCÊ PERDEU...";
+                salvarPartida(0)
 
                 setTimeout(function () {
                     final_derrota.innerHTML = `Dica para enfrentar ${vilaoAtual.nome}: <br> ${vilaoAtual.descricao}`;
@@ -844,4 +849,47 @@
         }, 50)
 
     }
+
+    function salvarPartida(vitoria) {
+        if (idPartida == null) {
+            console.log("Partida não foi iniciada no banco.");
+            return;
+        }
+
+        let usos = [];
+        for (let i = 0; i < listaFeiticos.length; i++) {
+            if (usosFeiticos[i] > 0) {
+                usos.push({
+                    idFeitico: listaFeiticos[i].idFeitico,
+                    quantidade: usosFeiticos[i]
+                });
+            }
+        }
+
+        fetch("/partidas/finalizarPartida", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                idPartida: idPartida,
+                vitoria: vitoria,
+                hpRestante: hpHeroi,
+                usos: usos
+            })
+        })
+            .then(function (resposta) {
+                if (!resposta.ok) {
+                    throw "Erro ao finalizar partida: " + resposta.status;
+                }
+                return resposta.json();
+            })
+            .then(function (json) {
+                console.log("Partida finalizada. Pontos: ", json.pontosExp);
+            })
+            .catch(function (erro) {
+                console.log(erro);
+            });
+    }
+
+
+
 </script>
