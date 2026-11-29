@@ -142,3 +142,54 @@ main h2 {
     width: 100%;
     max-height: 300px;
 }
+
+/* -----------------------------
+|  NOTEBOOK (até 1280px)         |
+--------------------------------*/
+
+/* as linhas continuam com as mesmas colunas; só os textos e os espaços diminuem */
+@media (max-width: 1280px) {
+
+    main {
+        padding: 32px;
+    }
+
+    main h1 {
+        font-size: 30px;
+    }
+
+    .dash_card {
+        padding: 20px;
+    }
+
+    .dash_card_valor {
+        font-size: 28px;
+    }
+}
+
+/* -----------------------------
+|  CELULAR (até 768px)           |
+--------------------------------*/
+
+/* o menu lateral já fica compacto pelo global.css; aqui as linhas viram 1 coluna */
+@media (max-width: 768px) {
+
+    /* volta ao padding pequeno que o global.css usa no celular */
+    main {
+        padding: 10px;
+    }
+
+    main h1 {
+        font-size: 26px;
+    }
+
+    main h2 {
+        font-size: 16px;
+    }
+
+    #dash_kpis,
+    #dash_destaques,
+    #dash_graficos {
+        grid-template-columns: 1fr;
+    }
+}
