@@ -220,16 +220,14 @@
     background-color: green;
 }
 
-
-
 #vilao_hp.barra-media {
-    width: 50%;
+    width: 75%;
     height: 20px;
     background-color: rgb(150, 124, 11);
 }
 
 #vilao_hp.barra-baixa {
-    width: 20%;
+    width: 50%;
     height: 20px;
     background-color: rgb(158, 114, 19);
 }
