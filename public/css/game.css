@@ -189,6 +189,7 @@
     position: absolute;
     inset: 0;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     background-color: rgba(0, 0, 0, 0.7);
@@ -198,6 +199,16 @@
 
 #tela_final_perdeu.escondido {
     display: none;
+}
+
+#final_derrota {
+    width: 800px;
+    max-height: 500px;
+    padding: 20px;
+    font-family: 'VT323', Arial, Helvetica, sans-serif;
+    font-size: 40px;
+    font-weight: 400;
+    color: white;
 }
 
 #tela_final_ganhou {

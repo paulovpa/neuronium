@@ -92,6 +92,7 @@
                 </div>
 
                 <div id="tela_final_perdeu" class="escondido">
+                    <span id="final_derrota"></span>
                     <button id="botao_tentar" onclick="tentarNovamente()">
                         <span>TENTAR NOVAMENTE</span>
                     </button>
@@ -509,6 +510,7 @@
                 desativarFeiticos();
 
                 setTimeout(function () {
+                    final_derrota.innerHTML = `Dica para enfrentar ${vilaoAtual.nome}: <br> ${vilaoAtual.descricao}`;
                     tela_final_perdeu.classList.remove("escondido");
                 }, 1000);
                 return;
@@ -575,6 +577,7 @@
             mensagem_centro.innerHTML = "ACABOU SUA MAGIA E ENERGIA...";
 
             setTimeout(function () {
+                final_derrota.innerHTML = `Dica para enfrentar ${vilaoAtual.nome}: <br> ${vilaoAtual.descricao}`;
                 tela_final_perdeu.classList.remove("escondido");
 
             }, 1000)
@@ -658,6 +661,7 @@
                 mensagem_centro.innerHTML = "VOCÊ PERDEU...";
 
                 setTimeout(function () {
+                    final_derrota.innerHTML = `Dica para enfrentar ${vilaoAtual.nome}: <br> ${vilaoAtual.descricao}`;
                     tela_final_perdeu.classList.remove("escondido");
                 }, 1000);
             } else {
