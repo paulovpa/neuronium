@@ -225,11 +225,40 @@ function buscarFeiticosContraVilao(req, res) {
         });
 }
 
+function buscarPartidas(req, res) {
+    var idUsuario = Number(req.params.idUsuario);
+    var periodo = req.query.periodo || "todos";
+    var data = req.query.data || "";
+
+    if (!idValido(idUsuario)) {
+        res.status(400).send("idUsuario precisa ser um número válido.");
+        return;
+    }
+    if (!periodoValido(periodo, data)) {
+        res.status(400).send("Período ou data inválidos.");
+        return;
+    }
+
+    dashboardModel.buscarPartidas(idUsuario, periodo, data)
+        .then(function (resultado) {
+            if (resultado.length == 0) {
+                res.status(204).send(); // nenhuma partida no período
+                return;
+            }
+            res.status(200).json(resultado);
+        })
+        .catch(function (erro) {
+            console.log("\nHouve um erro ao buscar as partidas! Erro: ", erro.sqlMessage);
+            res.status(500).json(erro.sqlMessage);
+        });
+}
+
 module.exports = {
     buscarResumo,
     buscarVilaoMaisEnfrentado,
     buscarFeiticosMaisUsados,
     buscarRankingViloes,
     buscarResumoVilao,
-    buscarFeiticosContraVilao
+    buscarFeiticosContraVilao,
+    buscarPartidas
 };

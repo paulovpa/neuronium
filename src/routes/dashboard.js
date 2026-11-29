@@ -27,4 +27,8 @@ router.get("/vilao/:idUsuario/:idVilao/feiticos", function (req, res) {
     dashboardController.buscarFeiticosContraVilao(req, res);
 });
 
+router.get("/partidas/:idUsuario", function (req, res) {
+    dashboardController.buscarPartidas(req, res);
+});
+
 module.exports = router;

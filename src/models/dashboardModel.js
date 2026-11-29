@@ -110,11 +110,33 @@ function buscarFeiticosContraVilao(idUsuario, idVilao, periodo, data) {
     return database.executar(instrucaoSql);
 }
 
+function buscarPartidas(idUsuario, periodo, data) {
+    var instrucaoSql = `
+        SELECT p.idPartida,
+            DATE_FORMAT(p.dtHoraInicio, '%d/%m/%Y %H:%i') AS dataHora,
+            v.nome AS vilao,
+            IFNULL(SUM(uf.quantidade), 0) AS feiticosUsados,
+            p.vitoria,
+            p.pontosExp,
+            SEC_TO_TIME(TIMESTAMPDIFF(SECOND, p.dtHoraInicio, p.dtHoraFinal)) AS duracao
+        FROM partida p
+        JOIN vilao v ON v.idVilao = p.fkVilao
+        LEFT JOIN usoFeitico uf ON uf.fkPartida = p.idPartida
+        WHERE p.fkUsuario = ${idUsuario} AND p.dtHoraFinal IS NOT NULL
+        ${montarFiltroPeriodo(periodo, data)}
+        GROUP BY p.idPartida, v.nome, p.vitoria, p.pontosExp, p.dtHoraInicio, p.dtHoraFinal
+        ORDER BY p.dtHoraInicio DESC;`;
+
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
 module.exports = {
     buscarResumo,
     buscarVilaoMaisEnfrentado,
     buscarFeiticosMaisUsados,
     buscarRankingViloes,
     buscarResumoVilao,
-    buscarFeiticosContraVilao
+    buscarFeiticosContraVilao,
+    buscarPartidas
 };
