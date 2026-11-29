@@ -200,6 +200,129 @@ main {
 }
 
 /* -----------------------------
+|  BOTÃO "VER TODOS"             |
+--------------------------------*/
+
+/* o botão fica no canto superior direito do card do vilão */
+#dash_destaques .dash_card {
+    position: relative;
+}
+
+#botao_ver_todos {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    height: 32px;
+    padding: 0px 12px;
+    background-color: var(--elem-primaria);
+    border: 2px solid #d9c7ab;
+    border-radius: 12px;
+    color: var(--elem-secundaria);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#botao_ver_todos:hover {
+    background-color: var(--fundo-primario);
+}
+
+/* -----------------------------
+|  POP-UP DO RANKING             |
+--------------------------------*/
+
+/* fundo escurecido que cobre a tela inteira, com a caixa no centro */
+#ranking_tela {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(1, 14, 22, 0.6);
+    z-index: 20; /* fica por cima do menu lateral e da dashboard */
+}
+
+#ranking_tela.escondido {
+    display: none;
+}
+
+/* a caixa segue o padrão dos cards: branca, borda bege, cantos de 20px e sombra */
+#ranking_caixa {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 520px;
+    max-width: 90vw;
+    max-height: 80vh;
+    padding: 24px;
+    background-color: var(--elem-primaria);
+    border: 2px solid #d9c7ab;
+    border-radius: 20px;
+    box-shadow: 0 6px 18px rgba(1, 14, 22, 0.25);
+}
+
+#botao_ranking_fechar {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    background: none;
+    border: none;
+    color: var(--elem-secundaria);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+#ranking_titulo {
+    font-family: 'Playfair Display', Helvetica, sans-serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 26px;
+    color: var(--elem-secundaria);
+}
+
+/* com muitos vilões, a lista rola por dentro da caixa */
+#ranking_lista {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+}
+
+/* cada linha: posição | nome | números */
+.ranking_linha {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    border: 2px solid #d9c7ab;
+    border-radius: 12px;
+    color: var(--elem-secundaria);
+    text-decoration: none;
+}
+
+.ranking_linha:hover {
+    background-color: var(--fundo-primario);
+}
+
+.ranking_posicao {
+    font-weight: 700;
+}
+
+.ranking_nome {
+    font-family: 'Playfair Display', Helvetica, sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.ranking_numeros {
+    font-size: 13px;
+}
+
+/* -----------------------------
 |  NOTEBOOK (até 1280px)         |
 --------------------------------*/
 

@@ -115,6 +115,7 @@
 
         <section id="dash_destaques">
             <div class="dash_card">
+                <button id="botao_ver_todos" onclick="abrirRanking()">Ver todos</button>
                 <span class="dash_card_titulo">Vilão mais enfrentado</span>
                 <span class="dash_card_valor" id="destaque_vilao">Mr. Depois</span>
                 <span class="dash_card_detalhe" id="destaque_vilao_vezes">5 duelos</span>
@@ -137,9 +138,40 @@
             </div>
         </section>
     </main>
+
+    <div id="ranking_tela" class="escondido">
+        <div id="ranking_caixa">
+            <button id="botao_ranking_fechar" onclick="fecharRanking()" title="Fechar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 id="ranking_titulo">Vilões enfrentados</h3>
+
+            <div id="ranking_lista">
+                <a class="ranking_linha" href="dashboard_vilao.html?idVilao=1">
+                    <span class="ranking_posicao">1º</span>
+                    <span class="ranking_nome">Mr. Depois</span>
+                    <span class="ranking_numeros">5 duelos - 3 vitórias</span>
+                </a>
+                <a class="ranking_linha" href="dashboard_vilao.html?idVilao=7">
+                    <span class="ranking_posicao">2º</span>
+                    <span class="ranking_nome">Empedrado</span>
+                    <span class="ranking_numeros">3 duelos - 1 vitória</span>
+                </a>
+            </div>
+        </div>
+    </div>
 </body>
 
 <script>
+
+    function abrirRanking() {
+        ranking_tela.classList.remove("escondido");
+    }
+
+    function fecharRanking() {
+        ranking_tela.classList.add("escondido");
+    }
 
     let periodoSelecionado = "todos";
     let dataSelecionada = "";
@@ -162,10 +194,9 @@
             return;
         }
 
-        dataSelecionada = filtro_data.value; // formato do input: 2026-11-29
+        dataSelecionada = filtro_data.value;
         periodoSelecionado = "dia";
 
-        // mostra o dia na lista no formato brasileiro: 29/11/2026
         let partes = dataSelecionada.split("-");
         opcao_dia.innerHTML = `${partes[2]}/${partes[1]}/${partes[0]}`;
         opcao_dia.hidden = false;
