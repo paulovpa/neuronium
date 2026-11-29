@@ -15,4 +15,16 @@ router.get("/feiticosMaisUsados/:idUsuario", function (req, res) {
     dashboardController.buscarFeiticosMaisUsados(req, res);
 });
 
+router.get("/ranking/:idUsuario", function (req, res) {
+    dashboardController.buscarRankingViloes(req, res);
+});
+
+router.get("/vilao/:idUsuario/:idVilao", function (req, res) {
+    dashboardController.buscarResumoVilao(req, res);
+});
+
+router.get("/vilao/:idUsuario/:idVilao/feiticos", function (req, res) {
+    dashboardController.buscarFeiticosContraVilao(req, res);
+});
+
 module.exports = router;

@@ -60,8 +60,61 @@ function buscarFeiticosMaisUsados(idUsuario, periodo, data) {
     return database.executar(instrucaoSql);
 }
 
+function buscarRankingViloes(idUsuario, periodo, data) {
+    var instrucaoSql = `
+        SELECT v.idVilao, v.nome AS vilao, v.imagem,
+            COUNT(*) AS duelos,
+            IFNULL(SUM(p.vitoria), 0) AS vitorias
+        FROM partida p
+        JOIN vilao v ON v.idVilao = p.fkVilao
+        WHERE p.fkUsuario = ${idUsuario} AND p.dtHoraFinal IS NOT NULL
+        ${montarFiltroPeriodo(periodo, data)}
+        GROUP BY v.idVilao, v.nome, v.imagem
+        ORDER BY duelos DESC, vitorias DESC;`;
+
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
+function buscarResumoVilao(idUsuario, idVilao, periodo, data) {
+    var instrucaoSql = `
+        SELECT v.nome AS vilao, v.imagem,
+            COUNT(p.idPartida) AS duelos,
+            IFNULL(SUM(p.vitoria), 0) AS vitorias,
+            COUNT(p.idPartida) - IFNULL(SUM(p.vitoria), 0) AS derrotas,
+            SEC_TO_TIME(ROUND(IFNULL(AVG(TIMESTAMPDIFF(SECOND, p.dtHoraInicio, p.dtHoraFinal)), 0))) AS tempoMedio
+        FROM vilao v
+        LEFT JOIN partida p ON p.fkVilao = v.idVilao
+            AND p.fkUsuario = ${idUsuario}
+            AND p.dtHoraFinal IS NOT NULL
+            ${montarFiltroPeriodo(periodo, data)}
+        WHERE v.idVilao = ${idVilao}
+        GROUP BY v.idVilao, v.nome, v.imagem;`;
+
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
+function buscarFeiticosContraVilao(idUsuario, idVilao, periodo, data) {
+    var instrucaoSql = `
+        SELECT f.nome AS feitico, f.tipo, SUM(uf.quantidade) AS vezesUsado
+        FROM usoFeitico uf
+        JOIN partida p ON p.idPartida = uf.fkPartida
+        JOIN feitico f ON f.idFeitico = uf.fkFeitico
+        WHERE p.fkUsuario = ${idUsuario} AND p.fkVilao = ${idVilao}
+        ${montarFiltroPeriodo(periodo, data)}
+        GROUP BY f.idFeitico, f.nome, f.tipo
+        ORDER BY vezesUsado DESC;`;
+
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
 module.exports = {
     buscarResumo,
     buscarVilaoMaisEnfrentado,
-    buscarFeiticosMaisUsados
+    buscarFeiticosMaisUsados,
+    buscarRankingViloes,
+    buscarResumoVilao,
+    buscarFeiticosContraVilao
 };

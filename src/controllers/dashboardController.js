@@ -26,7 +26,6 @@ function dataValida(data) {
   );
 }
 
-
 function periodoValido(periodo, data) {
   if (periodo == "dia") {
     return dataValida(data);
@@ -57,7 +56,7 @@ function buscarResumo(req, res) {
   dashboardModel
     .buscarResumo(idUsuario, periodo, data)
     .then(function (resultado) {
-      res.status(200).json(resultado[0]); 
+      res.status(200).json(resultado[0]);
     })
     .catch(function (erro) {
       console.log(
@@ -132,8 +131,105 @@ function buscarFeiticosMaisUsados(req, res) {
     });
 }
 
+function buscarRankingViloes(req, res) {
+  var idUsuario = Number(req.params.idUsuario);
+  var periodo = req.query.periodo || "todos";
+  var data = req.query.data || "";
+
+  if (!idValido(idUsuario)) {
+    res.status(400).send("idUsuario precisa ser um número válido.");
+    return;
+  }
+  if (!periodoValido(periodo, data)) {
+    res.status(400).send("Período ou data inválidos.");
+    return;
+  }
+
+  dashboardModel
+    .buscarRankingViloes(idUsuario, periodo, data)
+    .then(function (resultado) {
+      if (resultado.length == 0) {
+        res.status(204).send();
+        return;
+      }
+      res.status(200).json(resultado);
+    })
+    .catch(function (erro) {
+      console.log(
+        "\nHouve um erro ao buscar o ranking de vilões! Erro: ",
+        erro.sqlMessage,
+      );
+      res.status(500).json(erro.sqlMessage);
+    });
+}
+
+function buscarResumoVilao(req, res) {
+  var idUsuario = Number(req.params.idUsuario);
+  var idVilao = Number(req.params.idVilao);
+  var periodo = req.query.periodo || "todos";
+  var data = req.query.data || "";
+
+  if (!idValido(idUsuario) || !idValido(idVilao)) {
+    res.status(400).send("idUsuario e idVilao precisam ser números válidos.");
+    return;
+  }
+  if (!periodoValido(periodo, data)) {
+    res.status(400).send("Período ou data inválidos.");
+    return;
+  }
+
+  dashboardModel
+    .buscarResumoVilao(idUsuario, idVilao, periodo, data)
+    .then(function (resultado) {
+      if (resultado.length == 0) {
+        res.status(404).send("Vilão não encontrado.");
+        return;
+      }
+      res.status(200).json(resultado[0]);
+    })
+    .catch(function (erro) {
+      console.log(
+        "\nHouve um erro ao buscar o resumo do vilão! Erro: ",
+        erro.sqlMessage,
+      );
+      res.status(500).json(erro.sqlMessage);
+    });
+}
+
+function buscarFeiticosContraVilao(req, res) {
+    var idUsuario = Number(req.params.idUsuario);
+    var idVilao = Number(req.params.idVilao);
+    var periodo = req.query.periodo || "todos";
+    var data = req.query.data || "";
+
+    if (!idValido(idUsuario) || !idValido(idVilao)) {
+        res.status(400).send("idUsuario e idVilao precisam ser números válidos.");
+        return;
+    }
+    if (!periodoValido(periodo, data)) {
+        res.status(400).send("Período ou data inválidos.");
+        return;
+    }
+
+    dashboardModel.buscarFeiticosContraVilao(idUsuario, idVilao, periodo, data)
+        .then(function (resultado) {
+            if (resultado.length == 0) {
+                res.status(204).send(); // nenhum feitiço usado contra o vilão no período
+                return;
+            }
+            res.status(200).json(resultado);
+        })
+        .catch(function (erro) {
+            console.log("\nHouve um erro ao buscar os feitiços contra o vilão! Erro: ", erro.sqlMessage);
+            res.status(500).json(erro.sqlMessage);
+        });
+}
+
 module.exports = {
     buscarResumo,
     buscarVilaoMaisEnfrentado,
-    buscarFeiticosMaisUsados
+    buscarFeiticosMaisUsados,
+    buscarRankingViloes,
+    buscarResumoVilao,
+    buscarFeiticosContraVilao
 };
