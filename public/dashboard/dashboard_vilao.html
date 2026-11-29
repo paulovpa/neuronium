@@ -72,16 +72,14 @@
 
     </nav>
 
-    <!-- o id dash_vilao deixa esta página sempre em coluna, sem o grid do notebook da dashboard geral -->
     <main id="dash_vilao">
 
-        <!-- cabeçalho: imagem e nome do vilão, período aplicado e botão de voltar -->
         <div id="vilao_cabecalho">
-            <img id="vilao_imagem" src="../assets/game/viloes/mr-depois.gif" alt="Vilão">
+            <img id="vilao_imagem" src="../assets/game/vilao.gif" alt="Vilão">
 
             <div id="vilao_titulos">
-                <h1 id="vilao_nome">Mr. Depois</h1>
-                <h2 id="vilao_periodo">Período: Todo o período</h2>
+                <h1 id="vilao_nome">Carregando...</h1>
+                <h2 id="vilao_periodo">Período: -</h2>
             </div>
 
             <a id="botao_voltar" href="dashboard.html">
@@ -93,15 +91,15 @@
         <section id="dash_kpis">
             <div class="dash_card">
                 <span class="dash_card_titulo">Duelos</span>
-                <span class="dash_card_valor" id="kpi_duelos">5</span>
+                <span class="dash_card_valor" id="kpi_duelos">-</span>
             </div>
             <div class="dash_card">
                 <span class="dash_card_titulo">Vitórias</span>
-                <span class="dash_card_valor" id="kpi_vitorias">3</span>
+                <span class="dash_card_valor" id="kpi_vitorias">-</span>
             </div>
             <div class="dash_card">
                 <span class="dash_card_titulo">Tempo médio de partida</span>
-                <span class="dash_card_valor" id="kpi_tempo_medio">00:02:14</span>
+                <span class="dash_card_valor" id="kpi_tempo_medio">-</span>
             </div>
         </section>
 
@@ -117,5 +115,85 @@
         </section>
     </main>
 </body>
+
+<script>
+
+    let parametrosUrl = new URLSearchParams(window.location.search);
+
+    let idVilao = Number(parametrosUrl.get("idVilao"));
+    let periodoSelecionado = parametrosUrl.get("periodo") || "todos";
+    let dataSelecionada = parametrosUrl.get("data") || "";
+
+    let vitorias = 0;
+    let derrotas = 0;
+
+    function montarFiltro() {
+        return `?periodo=${periodoSelecionado}&data=${dataSelecionada}`;
+    }
+
+    function textoDoPeriodo() {
+        if (periodoSelecionado == "hoje") {
+            return "Hoje";
+        } else if (periodoSelecionado == "7") {
+            return "Últimos 7 dias";
+        } else if (periodoSelecionado == "15") {
+            return "Últimos 15 dias";
+        } else if (periodoSelecionado == "30") {
+            return "Últimos 30 dias";
+        } else if (periodoSelecionado == "dia") {
+            let partes = dataSelecionada.split("-");
+            return `${partes[2]}/${partes[1]}/${partes[0]}`;
+        } else {
+            return "Todo o período";
+        }
+    }
+
+    function buscarResumoVilao() {
+        fetch(`/dashboard/vilao/${sessionStorage.ID_USUARIO}/${idVilao}${montarFiltro()}`)
+            .then(function (resposta) {
+                if (resposta.status == 404) {
+                    window.location.href = "dashboard.html";
+                    return null;
+                }
+                if (!resposta.ok) {
+                    throw "Erro ao buscar o resumo do vilão: " + resposta.status;
+                }
+                return resposta.json();
+            })
+            .then(function (resumo) {
+                if (resumo == null) {
+                    return;
+                }
+
+                vilao_nome.innerHTML = resumo.vilao;
+                vilao_imagem.src = resumo.imagem;
+                vilao_imagem.alt = resumo.vilao;
+
+                kpi_duelos.innerHTML = resumo.duelos;
+                kpi_vitorias.innerHTML = resumo.vitorias;
+                kpi_tempo_medio.innerHTML = resumo.tempoMedio;
+
+                vitorias = Number(resumo.vitorias);
+                derrotas = Number(resumo.derrotas);
+
+                if (resumo.duelos == 0) {
+                    vilao_periodo.innerHTML = `Período: ${textoDoPeriodo()} - nenhum duelo contra este vilão neste período`;
+                } else {
+                    vilao_periodo.innerHTML = `Período: ${textoDoPeriodo()}`;
+                }
+            })
+            .catch(function (erro) {
+                console.log(erro);
+                vilao_nome.innerHTML = "Não foi possível carregar o vilão";
+            });
+    }
+    
+    if (Number.isInteger(idVilao) && idVilao > 0) {
+        buscarResumoVilao();
+    } else {
+        window.location.href = "dashboard.html";
+    }
+
+</script>
 
 </html>
