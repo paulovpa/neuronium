@@ -322,6 +322,8 @@
     let listaFeiticos = [];
 
     let idPartida = null;
+    let usosFeiticos = [0, 0, 0];
+
 
     function iniciarFase() {
         botao_start.disabled = true;
@@ -507,6 +509,8 @@
         let feitico = listaFeiticos[indice];
 
         if (podeUsar(feitico) && hpVilao > 0) {
+
+            usosFeiticos[indice]++;
 
             hpHeroi += feitico.valorHp;
             magiaHeroi += feitico.valorMagia;
