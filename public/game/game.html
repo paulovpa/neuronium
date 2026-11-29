@@ -136,18 +136,18 @@
                     <div id="feiticos" class="feiticos_off">
 
 
-                        <button id="feitico_1" onclick="usarCafeinus()">
+                        <button id="feitico_1" onclick="usarFeitico(0)">
                             <span>Cafeinus</span>
                             <img width="100px" src="../assets/game/itens/cafe.webp">
 
                         </button>
 
-                        <button id="feitico_2" onclick="usarMeditus()">
+                        <button id="feitico_2" onclick="usarFeitico(1)">
                             <span>Meditus</span>
                             <img width="50px" src="../assets/game/itens/meditus.png">
                         </button>
 
-                        <button id="feitico_3" onclick="usarScrollum()">
+                        <button id="feitico_3" onclick="usarFeitico(2)">
                             <span>Scrollum</span>
                             <img width="70px" src="../assets/game/itens/scrollum.png">
                         </button>
@@ -192,11 +192,7 @@
     let hpVilao = 0;
     let hpVilaoInicial = 0;
 
-    let listaFeitico = ['cafeinus', 'meditus', 'scrollum'];
-    let listaFeiticoHp = ['25', '25', '25'];
-    let listaFeiticoMagia = ['25', '25', '25'];
-    let listaFeiticoEnergia = ['25', '25', '25'];
-    let listaFeiticoDano = ['50', '50', '50'];
+    let listaFeiticos = [];
 
 
     function iniciarFase() {
@@ -218,6 +214,7 @@
                 hpVilao = vilaoAtual.inicialHp;
                 hpVilaoInicial = vilaoAtual.inicialHp; // base fixa do hp para o percentual
                 atualizarBarraVilao();
+                carregarFeiticos();
 
                 console.log("Vilão sorteado! Se prepare para enfrentar ", vilaoAtual.nome);
 
@@ -244,13 +241,35 @@
             vilao_hp.className = "barra-critica";
         } else if (percentual <= 50) {
             vilao_hp.className = "barra-baixa";
-        } else if(percentual <= 75) {
+        } else if (percentual <= 75) {
             vilao_hp.className = "barra-media";
         } else {
             vilao_hp.className = "barra-cheia";
         }
 
         vilao_hp.innerHTML = `${hpVilao}`;
+    }
+
+    function carregarFeiticos() {
+        fetch(`/feiticos/vilao/${vilaoAtual.idVilao}`)
+            .then(function (resposta) {
+                if (!resposta.ok) {
+                    throw "Erro ao buscar feitiços: " + resposta.status;
+                }
+                return resposta.json();
+            })
+            .then(function (feiticosDoVilao) {
+                listaFeiticos = feiticosDoVilao;
+
+                feitico_1.innerHTML = listaFeiticos[0].nome;
+                feitico_2.innerHTML = listaFeiticos[1].nome;
+                feitico_3.innerHTML = listaFeiticos[2].nome;
+
+            })
+            .catch(function (erro) {
+                console.log(erro);
+                mensagem_centro.innerHTML = "NÃO FOI POSSÍVEL CARREGAR OS FEITIÇOS"
+            });
     }
 
     function tentarNovamente() {
@@ -274,14 +293,15 @@
         }
     }
 
-    function usarCafeinus() {
+    function usarFeitico(indice) {
+        let feitico = listaFeiticos[indice];
 
-        if (magiaHeroi >= listaFeiticoMagia[0] && hpVilao > 0) {
+        if (podeUsar(feitico) && hpVilao > 0) {
 
-
-            magiaHeroi -= listaFeiticoMagia[0];
-            energiaHeroi -= listaFeiticoEnergia[0];
-            hpVilao -= listaFeiticoDano[0];
+            hpHeroi += feitico.valorHp;
+            magiaHeroi += feitico.valorMagia;
+            energiaHeroi += feitico.valorEnergia;
+            hpVilao -= feitico.efeitoDano;
 
             if (magiaHeroi < 0) {
                 magiaHeroi = 0;
@@ -289,10 +309,35 @@
             if (energiaHeroi < 0) {
                 energiaHeroi = 0;
             }
+            if (hpHeroi < 0) {
+                hpHeroi = 0;
+            }
+            if (hpHeroi > 100) {
+                hpHeroi = 100;
+            }
+            if (magiaHeroi > 100) {
+                magiaHeroi = 100;
+            }
+            if (energiaHeroi > 100) {
+                energiaHeroi = 100;
+            }
             if (hpVilao < 0) {
                 hpVilao = 0;
             }
 
+            if (hpHeroi <= 0) {
+                heroi_hp.className = "barra-zerada"
+            } else if (hpHeroi <= 25) {
+                heroi_hp.className = "barra-critica"
+            } else if (hpHeroi <= 50) {
+                heroi_hp.className = "barra-baixa"
+            } else if (hpHeroi <= 75) {
+                heroi_hp.className = "barra-media"
+            } else if (hpHeroi < 100) {
+                heroi_hp.className = "barra-alta"
+            } else {
+                heroi_hp.className = "barra-cheia"
+            }
 
             if (magiaHeroi <= 0) {
                 heroi_magia.className = "barra-zerada"
@@ -325,11 +370,23 @@
 
             atualizarBarraVilao();
 
-
+            heroi_hp.innerHTML = `${hpHeroi}`;
             heroi_magia.innerHTML = `${magiaHeroi}`;
             heroi_energia.innerHTML = `${energiaHeroi}`;
 
+
             mensagem_centro.innerHTML = "VEZ DO ADVERSÁRIO";
+
+            if (hpHeroi == 0) {
+                img_heroi.classList.add("derrotado");
+                mensagem_centro.innerHTML = "FEITIÇO ERRADO...";
+                desativarFeiticos();
+
+                setTimeout(function () {
+                    tela_final_perdeu.classList.remove("escondido");
+                }, 1000);
+                return;
+            }
 
             if (hpVilao == 0) {
                 img_vilao.classList.add("derrotado");
