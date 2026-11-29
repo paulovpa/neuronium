@@ -188,7 +188,9 @@
     let magiaHeroi = 100;
     let energiaHeroi = 100;
 
-    let hpVilao = 100;
+    let vilaoAtual = null;
+    let hpVilao = 0;
+    let hpVilaoInicial = 0;
 
     let listaFeitico = ['cafeinus', 'meditus', 'scrollum'];
     let listaFeiticoHp = ['25', '25', '25'];
@@ -196,19 +198,59 @@
     let listaFeiticoEnergia = ['25', '25', '25'];
     let listaFeiticoDano = ['50', '50', '50'];
 
-    let listaFeiticoVilao = ['scrollum infinitus', 'desfocus', 'procrastinus'];
-    let listaFeiticoDanoVilao = ['25', '25', '25'];
-    let listaFeiticoMagiaVilao = ['25', '25', '25'];
-
 
     function iniciarFase() {
         botao_start.disabled = true;
-        tela_inicio_fase.classList.add("sumindo");
 
-        setTimeout(function () {
-            tela_inicio_fase.classList.add("escondido");
-            abrirBalao()
-        }, 2000)
+        fetch("/viloes")
+            .then(function (resposta) {
+                if (!resposta.ok) {
+                    throw "Erro ao buscar vilões: " + resposta.status;
+                }
+                return resposta.json(); // ao buscar a resposta o return pega a resposta e transforma em json e manda pro then ler
+            })
+            .then(function (listaViloes) {
+
+                let indice = Math.floor(Math.random() * listaViloes.length);
+
+                vilaoAtual = listaViloes[indice];
+
+                hpVilao = vilaoAtual.inicialHp;
+                hpVilaoInicial = vilaoAtual.inicialHp; // base fixa do hp para o percentual
+                atualizarBarraVilao();
+
+                console.log("Vilão sorteado! Se prepare para enfrentar ", vilaoAtual.nome);
+
+                tela_inicio_fase.classList.add("sumindo");
+
+                setTimeout(function () {
+                    tela_inicio_fase.classList.add("escondido");
+                    abrirBalao()
+                }, 2000);
+            })
+            .catch(function (erro) {
+                console.log(erro);
+                mensagem_centro.innerHTML = "NÃO FOI POSSÍVEL CARREGAR O VILÃO";
+                botao_start.disabled = false;
+            });
+
+
+    }
+
+    function atualizarBarraVilao() {
+        let percentual = (hpVilao / hpVilaoInicial) * 100;
+
+        if (percentual <= 25) {
+            vilao_hp.className = "barra-critica";
+        } else if (percentual <= 50) {
+            vilao_hp.className = "barra-baixa";
+        } else if(percentual <= 75) {
+            vilao_hp.className = "barra-media";
+        } else {
+            vilao_hp.className = "barra-cheia";
+        }
+
+        vilao_hp.innerHTML = `${hpVilao}`;
     }
 
     function tentarNovamente() {
@@ -281,18 +323,11 @@
             }
 
 
-            if (hpVilao <= 25) {
-                vilao_hp.className = "barra-critica"
-            } else if (hpVilao <= 75) {
-                vilao_hp.className = "barra-media"
-            } else {
-                vilao_hp.className = "barra-cheia"
-            }
+            atualizarBarraVilao();
 
 
             heroi_magia.innerHTML = `${magiaHeroi}`;
             heroi_energia.innerHTML = `${energiaHeroi}`;
-            vilao_hp.innerHTML = `${hpVilao}`;
 
             mensagem_centro.innerHTML = "VEZ DO ADVERSÁRIO";
 
@@ -339,9 +374,9 @@
 
     }
 
-    function atualizarFeiticos () {
-        for(let i = 0; i < feiticos.length; i++) {
-            let botao = document.getElementById(`feitico_${i+1}`);
+    function atualizarFeiticos() {
+        for (let i = 0; i < feiticos.length; i++) {
+            let botao = document.getElementById(`feitico_${i + 1}`);
 
             botao.disabled = !podeUsar(feiticos[i]);
         }
@@ -454,15 +489,7 @@
 
     }
 
-
-    let listaDialogo = [
-        "Você será derrotado hoje, Potter!"
-    ];
-
-
     let intervaloDialogo;
-    let dialogoAtual = 0;
-
 
     function abrirBalao() {
         img_balao.classList.remove("escondido");
@@ -478,7 +505,7 @@
 
 
     function digitarBalao() {
-        let texto = listaDialogo[0];
+        let texto = vilaoAtual.dialogoVilao;
         let i = 0;
 
         clearInterval(intervaloDialogo);
