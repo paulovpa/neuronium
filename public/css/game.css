@@ -155,6 +155,7 @@
 
 #img_vilao img {
     width: 400px;
+    max-height: 350px;
     margin-top: 150px;
     transform: translate(10px);
     user-select: none;
@@ -172,6 +173,10 @@
 
 #img_heroi.derrotado {
     opacity: 0;
+}
+
+#aparencia_vilao {
+    padding: 10px;
 }
 
 #titulo_vilao {
