@@ -236,6 +236,9 @@
 }
 
 #final_detalhes {
+    width: 800px;
+    max-height: 500px;
+    padding: 20px;
     font-family: 'VT323', Arial, Helvetica, sans-serif;
     font-size: 40px;
     font-weight: 400;
