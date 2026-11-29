@@ -1,0 +1,14 @@
+/* =========================================================
+   DASHBOARD (estatísticas das partidas do Mentalis)
+   Usa as variáveis da paleta definidas em global.css.
+
+   Paleta da página:
+   - fundo da página:  var(--fundo-primario)    #f0e4d3
+   - fundo dos cards:  var(--elem-primaria)     #ffffff
+   - textos:           var(--elem-secundaria)   #1C2B40
+   - borda dos cards:  #d9c7ab (bege mais escuro que o fundo)
+
+   Padrão dos cards do site: cantos de 20px e
+   sombra 0 6px 18px rgba(1, 14, 22, 0.25).
+   Títulos em Playfair Display itálico, textos em Inter.
+   ========================================================= */

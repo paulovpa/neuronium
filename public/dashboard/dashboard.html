@@ -8,8 +8,8 @@
     <script src="../js/sessao.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
     <link rel="stylesheet" href="./../css/global.css">
-    <link rel="stylesheet" href="./../css/index.css">
-    
+    <link rel="stylesheet" href="./../css/dashboard.css">
+
 
 
 </head>
@@ -76,6 +76,47 @@
     </nav>
     <main>
 
+        <h1>Painel do Mago</h1>
+        <h2>Estatíticas das Partidas Jogadas</h2>
+
+        <section id="dash_kpis">
+            <div class="dash_card">
+                <span class="dash_card_titulo">Partidas jogadas</span>
+                <span class="dash_card_valor" id="kpi_partidas">12</span>
+            </div>
+            <div class="dash_card">
+                <span class="dash_card_titulo">Tempo jogado</span>
+                <span class="dash_card_valor" id="kpi_tempo">00:42:10</span>
+            </div>
+            <div class="dash_card">
+                <span class="dash_card_titulo">Pontos de experiência</span>
+                <span class="dash_card_valor" id="kpi_pontos">1350</span>
+            </div>
+        </section>
+
+        <section id="dash_destaques">
+            <div class="dash_card">
+                <span class="dash_card_titulo">Vilão mais enfrentado</span>
+                <span class="dash_card_valor" id="destaque_vilao">Mr. Depois</span>
+                <span class="dash_card_detalhe" id="destaque_vilao_vezes">5 duelos</span>
+            </div>
+            <div class="dash_card">
+                <span class="dash_card_titulo">Feitiço mais usado</span>
+                <span class="dash_card_valor" id="destaque_feitico">Meditus</span>
+                <span class="dash_card_detalhe" id="destaque_feitico_vezes">9 usos</span>
+            </div>
+        </section>
+
+        <section id="dash_graficos">
+            <div class="dash_card">
+                <span class="dash_card_titulo">Vitórias × derrotas</span>
+                <canvas id="grafico_resultado"></canvas>
+            </div>
+            <div class="dash_card">
+                <span class="dash_card_titulo">Top 5 feitiços</span>
+                <canvas id="grafico_feiticos"></canvas>
+            </div>
+        </section>
     </main>
 </body>
 
