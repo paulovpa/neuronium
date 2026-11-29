@@ -168,10 +168,25 @@ main h2 {
 }
 
 /* -----------------------------
+|  TABLET (até 1024px)           |
+--------------------------------*/
+
+/* o menu lateral ainda está largo até 768px: com 3 colunas, o tempo jogado
+   não caberia no card. A partir daqui, cada card ocupa a linha inteira. */
+@media (max-width: 1024px) {
+
+    #dash_kpis,
+    #dash_destaques,
+    #dash_graficos {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* -----------------------------
 |  CELULAR (até 768px)           |
 --------------------------------*/
 
-/* o menu lateral já fica compacto pelo global.css; aqui as linhas viram 1 coluna */
+/* o menu lateral já fica compacto pelo global.css; aqui só os espaços e os textos diminuem */
 @media (max-width: 768px) {
 
     /* volta ao padding pequeno que o global.css usa no celular */
@@ -185,11 +200,5 @@ main h2 {
 
     main h2 {
         font-size: 16px;
-    }
-
-    #dash_kpis,
-    #dash_destaques,
-    #dash_graficos {
-        grid-template-columns: 1fr;
     }
 }
