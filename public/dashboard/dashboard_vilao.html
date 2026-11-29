@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
     <link rel="stylesheet" href="./../css/global.css">
     <link rel="stylesheet" href="./../css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body>
@@ -181,15 +182,99 @@
                 } else {
                     vilao_periodo.innerHTML = `Período: ${textoDoPeriodo()}`;
                 }
+
+                desenharGraficoResultado();
             })
             .catch(function (erro) {
                 console.log(erro);
                 vilao_nome.innerHTML = "Não foi possível carregar o vilão";
             });
     }
-    
+
+    function buscarFeiticosContraVilao() {
+        fetch(`/dashboard/vilao/${sessionStorage.ID_USUARIO}/${idVilao}/feiticos${montarFiltro()}`)
+            .then(function (resposta) {
+                if (!resposta.ok) {
+                    throw "Erro ao buscar os feitiços contra o vilão: " + resposta.status;
+                }
+                if (resposta.status == 204) {
+                    return [];
+                }
+                return resposta.json();
+            })
+            .then(function (feiticos) {
+                desenharGraficoFeiticos(feiticos);
+            })
+            .catch(function (erro) {
+                console.log(erro);
+            });
+    }
+
+
+    function desenharGraficoResultado() {
+        new Chart(grafico_resultado_vilao, {
+            type: "doughnut",
+            data: {
+                labels: ["Vitórias", "Derrotas"],
+                datasets: [{
+                    data: [vitorias, derrotas],
+                    backgroundColor: ["#315B46", "#702D3C"]
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: { position: "bottom" }
+                }
+            }
+        });
+    }
+
+    function desenharGraficoFeiticos(feiticos) {
+        let nomes = [];
+        let quantidades = [];
+        let cores = [];
+
+        for (let i = 0; i < feiticos.length; i++) {
+            nomes.push([feiticos[i].feitico, feiticos[i].tipo]);
+            quantidades.push(Number(feiticos[i].vezesUsado));
+
+            if (feiticos[i].tipo == "ataque") {
+                cores.push("#1C2B40");
+            } else if (feiticos[i].tipo == "utilidade") {
+                cores.push("#D9B27D");
+            } else {
+                cores.push("#702D3C");
+            }
+        }
+
+        new Chart(grafico_feiticos_vilao, {
+            type: "bar",
+            data: {
+                labels: nomes,
+                datasets: [{
+                    label: "Vezes usado",
+                    data: quantidades,
+                    backgroundColor: cores,
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { precision: 0 }
+                    }
+                }
+            }
+        });
+    }
+
     if (Number.isInteger(idVilao) && idVilao > 0) {
         buscarResumoVilao();
+        buscarFeiticosContraVilao();
     } else {
         window.location.href = "dashboard.html";
     }
