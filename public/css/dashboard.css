@@ -61,6 +61,62 @@ main h2 {
 }
 
 /* -----------------------------
+|  FILTRO DO PERÍODO             |
+--------------------------------*/
+
+/* o filtro fica no canto superior direito do main, por cima do layout,
+   sem ocupar uma linha própria */
+main {
+    position: relative;
+}
+
+#dash_filtro {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* a lista e o botão do calendário seguem o mesmo visual dos cards */
+#filtro_periodo,
+#botao_calendario {
+    height: 40px;
+    background-color: var(--elem-primaria);
+    border: 2px solid #d9c7ab;
+    border-radius: 12px;
+    color: var(--elem-secundaria);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#filtro_periodo {
+    padding: 0px 12px;
+}
+
+#botao_calendario {
+    width: 40px;
+    font-size: 18px;
+}
+
+/* o input de data fica invisível embaixo do botão:
+   o botão abre o calendário dele, que aparece nessa posição */
+#filtro_calendario {
+    position: relative;
+}
+
+#filtro_data {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    border: none;
+}
+
+/* -----------------------------
 |  CARD BASE                     |
 --------------------------------*/
 
@@ -173,6 +229,18 @@ main h2 {
         font-size: 30px;
     }
 
+    /* o filtro acompanha o padding menor do main */
+    #dash_filtro {
+        top: 24px;
+        right: 24px;
+    }
+
+    /* o título e o subtítulo deixam espaço à direita para o filtro não ficar por cima */
+    main h1,
+    main h2 {
+        padding-right: 320px;
+    }
+
     main section {
         margin-top: 20px;
     }
@@ -211,6 +279,17 @@ main h2 {
     /* desfaz o grid do notebook: as linhas voltam a ficar uma embaixo da outra */
     main {
         display: flex;
+    }
+
+    /* o filtro sai do canto e entra no fluxo, logo abaixo do subtítulo */
+    #dash_filtro {
+        position: static;
+        margin-top: 16px;
+    }
+
+    main h1,
+    main h2 {
+        padding-right: 0px;
     }
 
     #dash_kpis,

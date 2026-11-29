@@ -79,6 +79,24 @@
         <h1>Estatísticas das Partidas Jogadas</h1>
         <h2>Veja abaixo os dados das suas partidas jogadas no Mentalis Game</h2>
 
+        <div id="dash_filtro">
+            <select id="filtro_periodo" onchange="filtrarPeriodo()">
+                <option value="hoje">Hoje</option>
+                <option value="7">Últimos 7 dias</option>
+                <option value="15">Últimos 15 dias</option>
+                <option value="30">Últimos 30 dias</option>
+                <option value="todos" selected>Todo o período</option>
+                <option value="dia" id="opcao_dia" hidden>Dia escolhido</option>
+            </select>
+
+            <div id="filtro_calendario">
+                <button id="botao_calendario" onclick="abrirCalendario()" title="Escolher um dia">
+                    <i class="fa-regular fa-calendar"></i>
+                </button>
+                <input type="date" id="filtro_data" onchange="filtrarData()">
+            </div>
+        </div>
+
         <section id="dash_kpis">
             <div class="dash_card">
                 <span class="dash_card_titulo">Partidas jogadas</span>
@@ -119,5 +137,52 @@
         </section>
     </main>
 </body>
+
+<script>
+
+    // o filtro começa em "Todo o período"
+    let periodoSelecionado = "todos";
+    let dataSelecionada = "";
+
+    // escolheu um período na lista: o dia do calendário deixa de valer
+    function filtrarPeriodo() {
+        periodoSelecionado = filtro_periodo.value;
+        dataSelecionada = "";
+        filtro_data.value = "";
+        opcao_dia.hidden = true;
+
+        atualizarDashboard();
+    }
+
+    // o ícone abre o calendário do próprio input de data, que fica escondido
+    function abrirCalendario() {
+        filtro_data.showPicker();
+    }
+
+    // escolheu um dia no calendário: a lista passa a mostrar esse dia
+    function filtrarData() {
+        if (filtro_data.value == "") {
+            return;
+        }
+
+        dataSelecionada = filtro_data.value; // formato do input: 2026-11-29
+        periodoSelecionado = "dia";
+
+        // mostra o dia na lista no formato brasileiro: 29/11/2026
+        let partes = dataSelecionada.split("-");
+        opcao_dia.innerHTML = `${partes[2]}/${partes[1]}/${partes[0]}`;
+        opcao_dia.hidden = false;
+        filtro_periodo.value = "dia";
+
+        atualizarDashboard();
+    }
+
+    // por enquanto só mostra o filtro escolhido;
+    // quando os endpoints existirem, é aqui que o fetch vai buscar os dados do período
+    function atualizarDashboard() {
+        console.log("Filtro da dashboard:", periodoSelecionado, dataSelecionada);
+    }
+
+</script>
 
 </html>
