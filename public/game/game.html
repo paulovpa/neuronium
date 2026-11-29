@@ -137,14 +137,14 @@
 
                             <div class="grimorio_atributos">
                                 <div class="grimorio_bonus">
-                                    <h3>BÔNUS</h3>
+                                    <h3>EFEITO</h3>
                                     <span id="grimorio_valor_hp_1">HP: </span>
                                     <span id="grimorio_valor_magia_1">MAGIA: </span>
                                     <span id="grimorio_valor_energia_1">ENERGIA: </span>
                                 </div>
 
                                 <div class="grimorio_custo">
-                                    <h3>CUSTO</h3>
+                                    <h3>REQUISITO</h3>
                                     <span id="grimorio_requisito_hp_1">HP: </span>
                                     <span id="grimorio_requisito_magia_1">MAGIA: </span>
                                     <span id="grimorio_requisito_energia_1">ENERGIA: </span>
@@ -169,14 +169,14 @@
 
                             <div class="grimorio_atributos">
                                 <div class="grimorio_bonus">
-                                    <h3>BÔNUS</h3>
+                                    <h3>EFEITO</h3>
                                     <span id="grimorio_valor_hp_2">HP: </span>
                                     <span id="grimorio_valor_magia_2">MAGIA: </span>
                                     <span id="grimorio_valor_energia_2">ENERGIA: </span>
                                 </div>
 
                                 <div class="grimorio_custo">
-                                    <h3>CUSTO</h3>
+                                    <h3>REQUISITO</h3>
                                     <span id="grimorio_requisito_hp_2">HP: </span>
                                     <span id="grimorio_requisito_magia_2">MAGIA: </span>
                                     <span id="grimorio_requisito_energia_2">ENERGIA: </span>
@@ -193,22 +193,22 @@
                         <div id="grimorio_feitico_3" class="grimorio_feitico_coluna">
                             <div class="grimorio_principal">
                                 <img id="grimorio_icon_3" width="100px" src="../assets/game/itens/cafe.webp">
-                                <h3 id="grimorio_nome_feitico_1">SCROLLUM</h3>
-                                <p id="grimorio_descricao_feitico_1">Rolar o feed dá prazer imediato, mas cada vídeo
+                                <h3 id="grimorio_nome_feitico_3">SCROLLUM</h3>
+                                <p id="grimorio_descricao_feitico_3">Rolar o feed dá prazer imediato, mas cada vídeo
                                     rouba
                                     foco e energia.</p>
                             </div>
 
                             <div class="grimorio_atributos">
                                 <div class="grimorio_bonus">
-                                    <h3>BÔNUS</h3>
+                                    <h3>EFEITO</h3>
                                     <span id="grimorio_valor_hp_3">HP: </span>
                                     <span id="grimorio_valor_magia_3">MAGIA: </span>
                                     <span id="grimorio_valor_energia_3">ENERGIA: </span>
                                 </div>
 
                                 <div class="grimorio_custo">
-                                    <h3>CUSTO</h3>
+                                    <h3>REQUISITO</h3>
                                     <span id="grimorio_requisito_hp_3">HP: </span>
                                     <span id="grimorio_requisito_magia_3">MAGIA: </span>
                                     <span id="grimorio_requisito_energia_3">ENERGIA: </span>
@@ -404,6 +404,55 @@
                 console.log(erro);
                 mensagem_centro.innerHTML = "NÃO FOI POSSÍVEL CARREGAR OS FEITIÇOS"
             });
+    }
+
+    function preencherGrimorio() {
+        // GRIMÓRIO
+
+        grimorio_icon_1.src = listaFeiticos[0].imagem;
+        grimorio_icon_2.src = listaFeiticos[1].imagem;
+        grimorio_icon_3.src = listaFeiticos[2].imagem;
+
+
+        grimorio_nome_feitico_1.innerHTML = listaFeiticos[0].nome;
+        grimorio_nome_feitico_2.innerHTML = listaFeiticos[1].nome;
+        grimorio_nome_feitico_3.innerHTML = listaFeiticos[2].nome;
+
+        grimorio_descricao_feitico_1.innerHTML = listaFeiticos[0].descricao;
+        grimorio_descricao_feitico_2.innerHTML = listaFeiticos[1].descricao;
+        grimorio_descricao_feitico_3.innerHTML = listaFeiticos[2].descricao;
+
+        grimorio_valor_hp_1.innerHTML = `HP: ${listaFeiticos[0].valorHp}`;
+        grimorio_valor_hp_2.innerHTML = `HP: ${listaFeiticos[1].valorHp}`;
+        grimorio_valor_hp_3.innerHTML = `HP: ${listaFeiticos[2].valorHp}`;
+
+        grimorio_valor_magia_1.innerHTML = `MAGIA: ${listaFeiticos[0].valorMagia}`;
+        grimorio_valor_magia_2.innerHTML = `MAGIA: ${listaFeiticos[1].valorMagia}`;
+        grimorio_valor_magia_3.innerHTML = `MAGIA: ${listaFeiticos[2].valorMagia}`;
+
+        grimorio_valor_energia_1.innerHTML = `ENERGIA: ${listaFeiticos[0].valorEnergia}`;
+        grimorio_valor_energia_2.innerHTML = `ENERGIA: ${listaFeiticos[1].valorEnergia}`;
+        grimorio_valor_energia_3.innerHTML = `ENERGIA: ${listaFeiticos[2].valorEnergia}`;
+
+        grimorio_requisito_hp_1.innerHTML = `HP: ${listaFeiticos[0].requisitoHp}`;
+        grimorio_requisito_hp_2.innerHTML = `HP: ${listaFeiticos[1].requisitoHp}`;
+        grimorio_requisito_hp_3.innerHTML = `HP: ${listaFeiticos[2].requisitoHp}`;
+
+        grimorio_requisito_magia_1.innerHTML = `MAGIA: ${listaFeiticos[0].requisitoMagia}`;
+        grimorio_requisito_magia_2.innerHTML = `MAGIA: ${listaFeiticos[1].requisitoMagia}`;
+        grimorio_requisito_magia_3.innerHTML = `MAGIA: ${listaFeiticos[2].requisitoMagia}`;
+
+        grimorio_requisito_energia_1.innerHTML = `ENERGIA: ${listaFeiticos[0].requisitoEnergia}`;
+        grimorio_requisito_energia_2.innerHTML = `ENERGIA: ${listaFeiticos[1].requisitoEnergia}`;
+        grimorio_requisito_energia_3.innerHTML = `ENERGIA: ${listaFeiticos[2].requisitoEnergia}`;
+
+        grimorio_dano_efeito_1.innerHTML = `DANO: ${listaFeiticos[0].efeitoDano}`;
+        grimorio_dano_efeito_2.innerHTML = `DANO: ${listaFeiticos[1].efeitoDano}`;
+        grimorio_dano_efeito_3.innerHTML = `DANO: ${listaFeiticos[2].efeitoDano}`;
+
+
+
+
     }
 
     function tentarNovamente() {
@@ -689,6 +738,7 @@
     }
 
     function abrirGrimorio() {
+        preencherGrimorio();
         grimorio_tela.classList.remove("escondido");
     }
 
