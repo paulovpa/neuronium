@@ -322,6 +322,13 @@ main {
     font-size: 13px;
 }
 
+/* "Carregando...", lista vazia ou erro, no lugar das linhas */
+.ranking_mensagem {
+    padding: 12px;
+    font-size: 14px;
+    color: var(--elem-secundaria);
+}
+
 /* -----------------------------
 |  NOTEBOOK (até 1280px)         |
 --------------------------------*/
