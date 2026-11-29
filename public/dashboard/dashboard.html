@@ -140,11 +140,9 @@
 
 <script>
 
-    // o filtro começa em "Todo o período"
     let periodoSelecionado = "todos";
     let dataSelecionada = "";
 
-    // escolheu um período na lista: o dia do calendário deixa de valer
     function filtrarPeriodo() {
         periodoSelecionado = filtro_periodo.value;
         dataSelecionada = "";
@@ -154,12 +152,10 @@
         atualizarDashboard();
     }
 
-    // o ícone abre o calendário do próprio input de data, que fica escondido
     function abrirCalendario() {
         filtro_data.showPicker();
     }
 
-    // escolheu um dia no calendário: a lista passa a mostrar esse dia
     function filtrarData() {
         if (filtro_data.value == "") {
             return;
@@ -177,11 +173,96 @@
         atualizarDashboard();
     }
 
-    // por enquanto só mostra o filtro escolhido;
-    // quando os endpoints existirem, é aqui que o fetch vai buscar os dados do período
-    function atualizarDashboard() {
-        console.log("Filtro da dashboard:", periodoSelecionado, dataSelecionada);
+    let vitorias = 0;
+    let derrotas = 0;
+    let listaTopFeiticos = [];
+
+    function montarFiltro() {
+        return `?periodo=${periodoSelecionado}&data=${dataSelecionada}`;
     }
+
+    function atualizarDashboard() {
+        buscarResumo();
+        buscarVilaoMaisEnfrentado();
+        buscarFeiticosMaisUsados();
+    }
+
+    function buscarResumo() {
+        fetch(`/dashboard/resumo/${sessionStorage.ID_USUARIO}${montarFiltro()}`)
+            .then(function (resposta) {
+                if (!resposta.ok) {
+                    throw "Erro ao buscar o resumo: " + resposta.status;
+                }
+                return resposta.json();
+            })
+            .then(function (resumo) {
+                kpi_partidas.innerHTML = resumo.partidasJogadas;
+                kpi_tempo.innerHTML = resumo.tempoJogado;
+                kpi_pontos.innerHTML = resumo.pontosGanhos;
+
+                vitorias = Number(resumo.vitorias);
+                derrotas = Number(resumo.derrotas);
+            })
+            .catch(function (erro) {
+                console.log(erro);
+            });
+    }
+
+    function buscarVilaoMaisEnfrentado() {
+        fetch(`/dashboard/vilaoMaisEnfrentado/${sessionStorage.ID_USUARIO}${montarFiltro()}`)
+            .then(function (resposta) {
+                if (!resposta.ok) {
+                    throw "Erro ao buscar o vilão mais enfrentado: " + resposta.status;
+                }
+                if (resposta.status == 204) {
+                    return null;
+                }
+                return resposta.json();
+            })
+            .then(function (vilao) {
+                if (vilao == null) {
+                    destaque_vilao.innerHTML = "-";
+                    destaque_vilao_vezes.innerHTML = "Nenhum duelo no período";
+                    return;
+                }
+                destaque_vilao.innerHTML = vilao.vilao;
+                destaque_vilao_vezes.innerHTML = `${vilao.vezesEnfrentado} duelos`;
+            })
+            .catch(function (erro) {
+                console.log(erro);
+            });
+    }
+
+    function buscarFeiticosMaisUsados() {
+        fetch(`/dashboard/feiticosMaisUsados/${sessionStorage.ID_USUARIO}${montarFiltro()}`)
+            .then(function (resposta) {
+                if (!resposta.ok) {
+                    throw "Erro ao buscar os feitiços mais usados: " + resposta.status;
+                }
+                if (resposta.status == 204) {
+                    return [];
+                }
+                return resposta.json();
+            })
+            .then(function (feiticos) {
+                listaTopFeiticos = feiticos;
+
+                if (feiticos.length == 0) {
+                    destaque_feitico.innerHTML = "-";
+                    destaque_feitico_vezes.innerHTML = "Nenhum feitiço usado no período";
+                    return;
+                }
+                destaque_feitico.innerHTML = feiticos[0].feitico;
+                destaque_feitico_vezes.innerHTML = `${feiticos[0].vezesUsado} usos`;
+            })
+            .catch(function (erro) {
+                console.log(erro);
+            });
+    }
+
+    atualizarDashboard();
+
+
 
 </script>
 
