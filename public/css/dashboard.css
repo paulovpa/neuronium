@@ -88,7 +88,6 @@ main h2 {
     font-size: 36px;
     font-weight: 700;
     color: var(--elem-secundaria);
-    overflow-wrap: anywhere; /* nome longo de vilão ou feitiço quebra a linha em vez de vazar do card */
 }
 
 .dash_card_detalhe {
@@ -118,4 +117,28 @@ main h2 {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 24px;
+}
+
+/* -----------------------------
+|  LINHA DE GRÁFICOS             |
+--------------------------------*/
+
+/* 2 colunas do mesmo tamanho: rosca de vitórias e barras do Top 5 */
+#dash_graficos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+/* altura fixa nos cards de gráfico, para o Chart.js não esticar a página */
+#dash_graficos .dash_card {
+    height: 380px;
+}
+
+/* o gráfico ocupa a largura do card e no máximo 300px de altura:
+   dentro dos 380px do card ainda cabem o título, o gap e o padding.
+   O Chart.js respeita o max-height do canvas ao desenhar. */
+#dash_graficos canvas {
+    width: 100%;
+    max-height: 300px;
 }
