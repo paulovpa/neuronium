@@ -432,10 +432,26 @@
     }
 
     function atualizarFeiticos() {
-        for (let i = 0; i < feiticos.length; i++) {
+        let disponiveis = 0;
+
+        for (let i = 0; i < listaFeiticos.length; i++) {
             let botao = document.getElementById(`feitico_${i + 1}`);
 
-            botao.disabled = !podeUsar(feiticos[i]);
+            botao.disabled = !podeUsar(listaFeiticos[i]);
+
+            if (podeUsar(listaFeiticos[i])) {
+                disponiveis++
+            }
+        }
+
+        if (disponiveis == 0) {
+            img_heroi.classList.add("derrotado");
+            mensagem_centro.innerHTML = "SEM FOCO E ENERGIA PARA LANÇAR FEITIÇOS";
+
+            setTimeout(function () {
+                tela_final_perdeu.classList.remove("escondido");
+
+            }, 1000)
         }
     }
 
