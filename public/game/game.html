@@ -321,6 +321,7 @@
 
     let listaFeiticos = [];
 
+    let idPartida = null;
 
     function iniciarFase() {
         botao_start.disabled = true;
@@ -345,6 +346,7 @@
                 hpVilaoInicial = vilaoAtual.inicialHp; // base fixa do hp para o percentual
                 atualizarBarraVilao();
                 carregarFeiticos();
+                iniciarPartida();
 
                 console.log("Vilão sorteado! Se prepare para enfrentar ", vilaoAtual.nome);
 
@@ -405,6 +407,31 @@
                 mensagem_centro.innerHTML = "NÃO FOI POSSÍVEL CARREGAR OS FEITIÇOS"
             });
     }
+
+    function iniciarPartida() {
+        fetch("/partidas/iniciarPartida", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                idUsuario: sessionStorage.ID_USUARIO,
+                idVilao: vilaoAtual.idVilao
+            })
+        })
+            .then(function (resposta) {
+                if (!resposta.ok) {
+                    throw "Erro ao iniciar partida: " + resposta.status;
+                }
+                return resposta.json();
+            })
+            .then(function (json) {
+                idPartida = json.idPartida;
+                console.log("Partida iniciada no banco: ", idPartida);
+            })
+            .catch(function (erro) {
+                console.log(erro);
+            });
+    }
+
 
     function preencherGrimorio() {
         // GRIMÓRIO
