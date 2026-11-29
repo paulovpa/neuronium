@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
     <link rel="stylesheet" href="./../css/global.css">
     <link rel="stylesheet" href="./../css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 
 
@@ -177,6 +178,68 @@
     let derrotas = 0;
     let listaTopFeiticos = [];
 
+    let graficoResultado = null;
+    let graficoFeiticos = null;
+
+    function desenharGraficoResultado() {
+        if (graficoResultado != null) {
+            graficoResultado.destroy();
+        }
+
+        graficoResultado = new Chart(grafico_resultado, {
+            type: "doughnut",
+            data: {
+                labels: ["Vitórias", "Derrotas"],
+                datasets: [{
+                    data: [vitorias, derrotas],
+                    backgroundColor: ["#315B46", "#702D3C"]
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: { position: "bottom" }
+                }
+            }
+        });
+    }
+
+    function desenharGraficoFeiticos() {
+        if (graficoFeiticos != null) {
+            graficoFeiticos.destroy();
+        }
+
+        let nomes = [];
+        let quantidades = [];
+        for (let i = 0; i < listaTopFeiticos.length; i++) {
+            nomes.push(listaTopFeiticos[i].feitico);
+            quantidades.push(Number(listaTopFeiticos[i].vezesUsado));
+        }
+
+        graficoFeiticos = new Chart(grafico_feiticos, {
+            type: "bar",
+            data: {
+                labels: nomes,
+                datasets: [{
+                    label: "Vezes usado",
+                    data: quantidades,
+                    backgroundColor: "#1C2B40",
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { precision: 0 }
+                    }
+                }
+            }
+        });
+    }
+
     function montarFiltro() {
         return `?periodo=${periodoSelecionado}&data=${dataSelecionada}`;
     }
@@ -202,6 +265,8 @@
 
                 vitorias = Number(resumo.vitorias);
                 derrotas = Number(resumo.derrotas);
+
+                desenharGraficoResultado();
             })
             .catch(function (erro) {
                 console.log(erro);
@@ -246,6 +311,8 @@
             })
             .then(function (feiticos) {
                 listaTopFeiticos = feiticos;
+                desenharGraficoFeiticos();
+
 
                 if (feiticos.length == 0) {
                     destaque_feitico.innerHTML = "-";
