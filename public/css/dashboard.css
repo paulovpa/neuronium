@@ -12,3 +12,50 @@
    sombra 0 6px 18px rgba(1, 14, 22, 0.25).
    Títulos em Playfair Display itálico, textos em Inter.
    ========================================================= */
+
+/* -----------------------------
+|  FUNDO DA PÁGINA               |
+--------------------------------*/
+
+/* na dashboard o fundo é só o bege da marca, sem a imagem do global.css
+   (este arquivo só é carregado aqui, então não muda as outras páginas) */
+body {
+    background: var(--fundo-primario);
+}
+
+/* -----------------------------
+|  ÁREA PRINCIPAL                |
+--------------------------------*/
+
+/* o margin-left que abre espaço para o menu lateral continua vindo do global.css */
+main {
+    flex: 1; /* o body é flex: o main ocupa toda a largura que sobra ao lado do menu */
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+}
+
+/* o mesmo espaço entre o cabeçalho e cada uma das três linhas de cards */
+main section {
+    margin-top: 28px;
+}
+
+/* -----------------------------
+|  CABEÇALHO                     |
+--------------------------------*/
+
+/* mesmo estilo do título da Minha Jornada */
+main h1 {
+    font-family: 'Playfair Display', Helvetica, sans-serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 36px;
+    color: var(--elem-secundaria);
+}
+
+main h2 {
+    margin-top: 4px;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--elem-secundaria);
+}
