@@ -330,6 +330,52 @@ main {
 }
 
 /* -----------------------------
+|  PÁGINA DO VILÃO               |
+--------------------------------*/
+
+/* cabeçalho: imagem | nome e período | botão voltar */
+#vilao_cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* a imagem fica num quadro no padrão dos cards */
+#vilao_imagem {
+    width: 96px;
+    height: 96px;
+    padding: 8px;
+    object-fit: contain; /* os gifs têm tamanhos diferentes: todos cabem inteiros no quadro */
+    background-color: var(--elem-primaria);
+    border: 2px solid #d9c7ab;
+    border-radius: 20px;
+}
+
+/* nome e período ocupam o espaço do meio e empurram o botão para a direita */
+#vilao_titulos {
+    flex: 1;
+}
+
+#botao_voltar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0px 16px;
+    background-color: var(--elem-primaria);
+    border: 2px solid #d9c7ab;
+    border-radius: 12px;
+    color: var(--elem-secundaria);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#botao_voltar:hover {
+    background-color: var(--fundo-primario);
+}
+
+/* -----------------------------
 |  NOTEBOOK (até 1280px)         |
 --------------------------------*/
 
@@ -396,6 +442,22 @@ main {
     #dash_graficos canvas {
         max-height: 230px;
     }
+
+    /* a página do vilão tem só KPIs e gráficos: continua em coluna, sem o grid */
+    main#dash_vilao {
+        display: flex;
+    }
+
+    /* na página do vilão não há filtro no canto, então o título não precisa de espaço à direita */
+    #dash_vilao h1,
+    #dash_vilao h2 {
+        padding-right: 0px;
+    }
+
+    #vilao_imagem {
+        width: 72px;
+        height: 72px;
+    }
 }
 
 /* -----------------------------
@@ -447,5 +509,10 @@ main {
 
     main h2 {
         font-size: 16px;
+    }
+
+    /* no celular, o botão voltar desce para a linha de baixo se não couber */
+    #vilao_cabecalho {
+        flex-wrap: wrap;
     }
 }
