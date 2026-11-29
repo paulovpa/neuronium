@@ -252,7 +252,7 @@
                     </div>
 
                     <div id="img_heroi">
-                        <img width="300" src="../assets/game/heroi.gif" draggable="false">
+                        <img id="aparencia_heroi" width="300" src="../assets/game/heroi.gif" draggable="false">
                     </div>
 
                     <div id="feiticos" class="feiticos_off">
@@ -551,6 +551,21 @@
             }
 
 
+            if (feitico.efeitoDano > 0) {
+                aparencia_vilao.classList.add('dano')
+                setTimeout(function () {
+                    aparencia_vilao.classList.remove('dano')
+                }, 100)
+            }
+
+            if (feitico.tipo.includes('armadilha')) {
+                aparencia_heroi.classList.add('dano')
+                setTimeout(function () {
+                    aparencia_heroi.classList.remove('dano')
+                }, 100)
+            }
+
+
             atualizarBarraVilao();
 
             heroi_hp.innerHTML = `${hpHeroi}`;
@@ -711,6 +726,11 @@
             heroi_hp.innerHTML = `${hpHeroi}`;
             heroi_magia.innerHTML = `${magiaHeroi}`;
             heroi_energia.innerHTML = `${energiaHeroi}`;
+
+            aparencia_heroi.classList.add('dano')
+            setTimeout(function () {
+                aparencia_heroi.classList.remove('dano')
+            }, 100)
 
             if (hpHeroi == 0) {
                 img_heroi.classList.add("derrotado");

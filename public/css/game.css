@@ -350,13 +350,17 @@
     opacity: 0;
 }
 
+#img_heroi {
+    transition: opacity 1.5s ease;
+    position: relative;
+}
 #img_heroi.derrotado {
     opacity: 0;
 }
 
-#aparencia_vilao {
-    padding: 10px;
-}
+
+
+
 
 #titulo_vilao {
     position: absolute;
@@ -372,6 +376,20 @@
     font-weight: 500;
     color: white;
 }
+
+#aparencia_vilao {
+    padding: 10px;
+}
+
+#aparencia_vilao.dano {
+    filter:brightness(8);
+}
+
+#aparencia_heroi.dano {
+    filter:brightness(15);
+}
+
+
 
 .barras {
     display: grid;
