@@ -72,10 +72,8 @@
 
     </nav>
 
-    <!-- o id dash_partidas deixa esta página sempre em coluna, sem o grid do notebook da dashboard geral -->
     <main id="dash_partidas">
 
-        <!-- cabeçalho: título, período aplicado e botão de voltar -->
         <div id="partidas_cabecalho">
             <div id="partidas_titulos">
                 <h1>Histórico de Partidas</h1>
@@ -89,43 +87,110 @@
         </div>
 
         <section id="partidas_tabela_card" class="dash_card">
-            <!-- a área da tabela tem altura máxima: com muitas partidas, a rolagem fica aqui dentro -->
             <div id="partidas_tabela_area">
-                <table id="partidas_tabela">
-                    <thead>
-                        <tr>
-                            <th>Data</th>
-                            <th>Vilão</th>
-                            <th>Feitiços usados</th>
-                            <th>Resultado</th>
-                            <th>Pontos de experiência</th>
-                            <th>Duração</th>
-                        </tr>
-                    </thead>
+                <div id="partidas_tabela">
+                    <div id="partidas_colunas" class="partidas_grade">
+                        <span>Data</span>
+                        <span>Vilão</span>
+                        <span>Feitiços usados</span>
+                        <span>Resultado</span>
+                        <span>Pontos de experiência</span>
+                        <span>Duração</span>
+                    </div>
 
-                    <!-- linhas de exemplo: na próxima etapa, as linhas são montadas com os dados do banco -->
-                    <tbody id="partidas_linhas">
-                        <tr>
-                            <td>29/11/2026 18:02</td>
-                            <td>Empedrado</td>
-                            <td>4</td>
-                            <td><span class="resultado_derrota">Derrota</span></td>
-                            <td>0</td>
-                            <td>00:00:29</td>
-                        </tr>
-                        <tr>
-                            <td>29/11/2026 18:01</td>
-                            <td>Perfecta</td>
-                            <td>4</td>
-                            <td><span class="resultado_vitoria">Vitória</span></td>
-                            <td>200</td>
-                            <td>00:00:22</td>
-                        </tr>
-                    </tbody>
-                </table>
+                    <div id="partidas_linhas"></div>
+                </div>
+
+                <p id="partidas_mensagem"></p>
             </div>
         </section>
     </main>
 </body>
+
+<script>
+
+    let parametrosUrl = new URLSearchParams(window.location.search);
+
+    let periodoSelecionado = parametrosUrl.get("periodo") || "todos";
+    let dataSelecionada = parametrosUrl.get("data") || "";
+
+    function montarFiltro() {
+        return `?periodo=${periodoSelecionado}&data=${dataSelecionada}`;
+    }
+
+    function textoDoPeriodo() {
+        if (periodoSelecionado == "hoje") {
+            return "Hoje";
+        } else if (periodoSelecionado == "7") {
+            return "Últimos 7 dias";
+        } else if (periodoSelecionado == "15") {
+            return "Últimos 15 dias";
+        } else if (periodoSelecionado == "30") {
+            return "Últimos 30 dias";
+        } else if (periodoSelecionado == "dia") {
+            let partes = dataSelecionada.split("-");
+            return `${partes[2]}/${partes[1]}/${partes[0]}`;
+        } else {
+            return "Todo o período";
+        }
+    }
+
+    function mostrarMensagem(texto) {
+        partidas_linhas.innerHTML = "";
+        partidas_mensagem.innerHTML = texto;
+    }
+
+    function buscarPartidas() {
+        mostrarMensagem("Carregando...");
+
+        fetch(`/dashboard/partidas/${sessionStorage.ID_USUARIO}${montarFiltro()}`)
+            .then(function (resposta) {
+                if (!resposta.ok) {
+                    throw "Erro ao buscar as partidas: " + resposta.status;
+                }
+                if (resposta.status == 204) {
+                    return [];
+                }
+                return resposta.json();
+            })
+            .then(function (partidas) {
+                if (partidas.length == 0) {
+                    mostrarMensagem("Nenhuma partida neste período");
+                    return;
+                }
+
+                let linhas = "";
+                for (let i = 0; i < partidas.length; i++) {
+
+                    let resultado = "";
+                    if (partidas[i].vitoria == 1) {
+                        resultado = `<span class="resultado_vitoria">Vitória</span>`;
+                    } else {
+                        resultado = `<span class="resultado_derrota">Derrota</span>`;
+                    }
+
+                    linhas += `
+                        <div class="partidas_linha partidas_grade">
+                            <span>${partidas[i].dataHora}</span>
+                            <span>${partidas[i].vilao}</span>
+                            <span>${partidas[i].feiticosUsados}</span>
+                            <span>${resultado}</span>
+                            <span>${partidas[i].pontosExp}</span>
+                            <span>${partidas[i].duracao}</span>
+                        </div>`;
+                }
+                partidas_linhas.innerHTML = linhas;
+                partidas_mensagem.innerHTML = ""; 
+            })
+            .catch(function (erro) {
+                console.log(erro);
+                mostrarMensagem("Não foi possível carregar as partidas.");
+            });
+    }
+
+    partidas_periodo.innerHTML = `Período: ${textoDoPeriodo()}`;
+    buscarPartidas();
+
+</script>
 
 </html>

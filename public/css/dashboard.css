@@ -405,29 +405,34 @@ main {
 }
 
 #partidas_tabela {
-    width: 100%;
-    border-collapse: collapse; /* as bordas das células viram uma linha só */
     color: var(--elem-secundaria);
 }
 
-#partidas_tabela th {
-    position: sticky; /* o cabeçalho da tabela fica fixo no topo enquanto as linhas rolam */
-    top: 0;
+/* cada linha (a dos títulos e a de cada partida) é um grid com as mesmas 6 colunas,
+   assim os dados ficam alinhados embaixo do título de cada coluna */
+.partidas_grade {
+    display: grid;
+    grid-template-columns: 1.3fr 1.3fr 1fr 1fr 1.2fr 1fr;
+    gap: 12px;
     padding: 10px 12px;
+}
+
+/* a linha dos títulos fica fixa no topo enquanto as partidas rolam */
+#partidas_colunas {
+    position: sticky;
+    top: 0;
     background-color: var(--elem-primaria);
     border-bottom: 2px solid #d9c7ab;
     font-size: 13px;
     font-weight: 600;
-    text-align: left;
 }
 
-#partidas_tabela td {
-    padding: 10px 12px;
+.partidas_linha {
     border-bottom: 1px solid var(--fundo-primario);
     font-size: 14px;
 }
 
-#partidas_tabela tbody tr:hover {
+.partidas_linha:hover {
     background-color: var(--fundo-primario);
 }
 
@@ -442,10 +447,12 @@ main {
     color: #702D3C;
 }
 
-/* "Carregando...", sem partidas ou erro, numa linha que ocupa a tabela toda */
-.partidas_mensagem {
-    padding: 16px 12px;
+/* "Carregando...", sem partidas ou erro, num parágrafo embaixo da tabela */
+#partidas_mensagem {
+    margin-top: 12px;
+    padding: 0px 12px;
     font-size: 14px;
+    color: var(--elem-secundaria);
 }
 
 /* -----------------------------
@@ -598,8 +605,8 @@ main {
         overflow-x: auto;
     }
 
-    #partidas_tabela th,
-    #partidas_tabela td {
-        white-space: nowrap; /* cada célula numa linha só, sem quebrar a data ou o nome */
+    /* a tabela mantém uma largura mínima: no celular, ela rola para os lados em vez de espremer as colunas */
+    #partidas_tabela {
+        min-width: 720px;
     }
 }
