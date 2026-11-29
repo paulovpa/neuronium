@@ -102,6 +102,7 @@
 
                     <div id="final_vitoria"></div>
                     <div id="final_detalhes"></div>
+                    <div id="final_pontos"></div>
 
                     <button id="botao_avancar_fase" onclick="avancarFase()">
                         <span>PRÓXIMA FASE</span>
@@ -884,6 +885,10 @@
             })
             .then(function (json) {
                 console.log("Partida finalizada. Pontos: ", json.pontosExp);
+
+                if (vitoria == 1) {
+                    final_pontos.innerHTML = `XP DA PARTIDA: +${json.pontosExp}`;
+                }
             })
             .catch(function (erro) {
                 console.log(erro);

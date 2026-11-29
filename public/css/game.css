@@ -258,6 +258,13 @@
     color: white;
 }
 
+#final_pontos {
+    font-family: 'VT323', Arial, Helvetica, sans-serif;
+    font-size: 40px;
+    font-weight: 400;
+    color: rgb(233, 200, 94);
+}
+
 #botao_start,
 #botao_tentar,
 #botao_avancar_fase {
