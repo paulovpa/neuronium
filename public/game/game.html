@@ -107,6 +107,120 @@
                     </button>
                 </div>
 
+                <div id="grimorio_tela" class="escondido">
+                    <button id="botao_grimorio_fechar" onclick="fecharGrimorio()">
+                        <img src="../assets/game/icons/botao-fechar.png" alt="Botão para fechar grimório">
+                    </button>
+                    <div id="grimorio_titulo">
+
+                        <h2>GRIMÓRIO DE FEITIÇOS</h2>
+                    </div>
+
+                    <div id="grimorio_colunas">
+
+                        <div id="grimorio_feitico_1" class="grimorio_feitico_coluna">
+                            <div class="grimorio_principal">
+                                <img id="grimorio_icon_1" width="100px" src="../assets/game/itens/cafe.webp">
+                                <h3 id="grimorio_nome_feitico_1">SCROLLUM</h3>
+                                <p id="grimorio_descricao_feitico_1">Rolar o feed dá prazer imediato, mas cada vídeo
+                                    rouba
+                                    foco e energia.</p>
+                            </div>
+
+                            <div class="grimorio_atributos">
+                                <div class="grimorio_bonus">
+                                    <h3>BÔNUS</h3>
+                                    <span id="grimorio_valor_hp_1">HP: </span>
+                                    <span id="grimorio_valor_magia_1">MAGIA: </span>
+                                    <span id="grimorio_valor_energia_1">ENERGIA: </span>
+                                </div>
+
+                                <div class="grimorio_custo">
+                                    <h3>CUSTO</h3>
+                                    <span id="grimorio_requisito_hp_1">HP: </span>
+                                    <span id="grimorio_requisito_magia_1">MAGIA: </span>
+                                    <span id="grimorio_requisito_energia_1">ENERGIA: </span>
+                                </div>
+
+                                <div class="grimorio_dano">
+                                    <h3>DANO</h3>
+                                    <span id="grimorio_dano_efeito_1">+50</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div id="grimorio_feitico_2" class="grimorio_feitico_coluna">
+                            <div class="grimorio_principal">
+                                <img id="grimorio_icon_2" width="100px" src="../assets/game/itens/cafe.webp">
+                                <h3 id="grimorio_nome_feitico_2">SCROLLUM</h3>
+                                <p id="grimorio_descricao_feitico_2">Rolar o feed dá prazer imediato, mas cada vídeo
+                                    rouba
+                                    foco e energia.</p>
+                            </div>
+
+                            <div class="grimorio_atributos">
+                                <div class="grimorio_bonus">
+                                    <h3>BÔNUS</h3>
+                                    <span id="grimorio_valor_hp_2">HP: </span>
+                                    <span id="grimorio_valor_magia_2">MAGIA: </span>
+                                    <span id="grimorio_valor_energia_2">ENERGIA: </span>
+                                </div>
+
+                                <div class="grimorio_custo">
+                                    <h3>CUSTO</h3>
+                                    <span id="grimorio_requisito_hp_2">HP: </span>
+                                    <span id="grimorio_requisito_magia_2">MAGIA: </span>
+                                    <span id="grimorio_requisito_energia_2">ENERGIA: </span>
+                                </div>
+
+                                <div class="grimorio_dano">
+                                    <h3>DANO</h3>
+                                    <span id="grimorio_dano_efeito_2">+50</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div id="grimorio_feitico_3" class="grimorio_feitico_coluna">
+                            <div class="grimorio_principal">
+                                <img id="grimorio_icon_3" width="100px" src="../assets/game/itens/cafe.webp">
+                                <h3 id="grimorio_nome_feitico_1">SCROLLUM</h3>
+                                <p id="grimorio_descricao_feitico_1">Rolar o feed dá prazer imediato, mas cada vídeo
+                                    rouba
+                                    foco e energia.</p>
+                            </div>
+
+                            <div class="grimorio_atributos">
+                                <div class="grimorio_bonus">
+                                    <h3>BÔNUS</h3>
+                                    <span id="grimorio_valor_hp_3">HP: </span>
+                                    <span id="grimorio_valor_magia_3">MAGIA: </span>
+                                    <span id="grimorio_valor_energia_3">ENERGIA: </span>
+                                </div>
+
+                                <div class="grimorio_custo">
+                                    <h3>CUSTO</h3>
+                                    <span id="grimorio_requisito_hp_3">HP: </span>
+                                    <span id="grimorio_requisito_magia_3">MAGIA: </span>
+                                    <span id="grimorio_requisito_energia_3">ENERGIA: </span>
+                                </div>
+
+                                <div class="grimorio_dano">
+                                    <h3>DANO</h3>
+                                    <span id="grimorio_dano_efeito_3">+50</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <button id="botao_grimorio" onclick="abrirGrimorio()">
+                    <span id="nome_grimorio">Grimório</span>
+                    <img src="../assets/game/icons/grimorio-livro.png" alt="Grimório de feitiços">
+                </button>
+
                 <div id="mensagem_centro"></div>
 
 
@@ -561,6 +675,14 @@
 
 
 
+    }
+
+    function abrirGrimorio() {
+        grimorio_tela.classList.remove("escondido");
+    }
+
+    function fecharGrimorio() {
+        grimorio_tela.classList.add("escondido");
     }
 
     function mostrarResultado() {
