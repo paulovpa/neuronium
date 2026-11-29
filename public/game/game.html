@@ -135,22 +135,23 @@
 
                     <div id="feiticos" class="feiticos_off">
 
-
                         <button id="feitico_1" onclick="usarFeitico(0)">
-                            <span>Cafeinus</span>
-                            <img width="100px" src="../assets/game/itens/cafe.webp">
+                            <span id="nome_feitico_1">Cafeinus</span>
+                            <img id="icon_feitico_1" width="100px" src="../assets/game/itens/cafe.webp">
 
                         </button>
 
                         <button id="feitico_2" onclick="usarFeitico(1)">
-                            <span>Meditus</span>
-                            <img width="50px" src="../assets/game/itens/meditus.png">
+                            <span id="nome_feitico_2">Meditus</span>
+                            <img id="icon_feitico_2" width="100px" src="../assets/game/itens/meditus.png">
                         </button>
 
                         <button id="feitico_3" onclick="usarFeitico(2)">
-                            <span>Scrollum</span>
-                            <img width="70px" src="../assets/game/itens/scrollum.png">
+                            <span id="nome_feitico_3">Scrollum</span>
+                            <img id="icon_feitico_3" width="100px" src="../assets/game/itens/scrollum.png">
                         </button>
+
+
 
                     </div>
                 </div>
@@ -262,10 +263,14 @@
             })
             .then(function (feiticosDoVilao) {
                 listaFeiticos = feiticosDoVilao;
+                icon_feitico_1.src = listaFeiticos[0].imagem;
+                icon_feitico_2.src = listaFeiticos[1].imagem;
+                icon_feitico_3.src = listaFeiticos[2].imagem;
 
-                feitico_1.innerHTML = listaFeiticos[0].nome;
-                feitico_2.innerHTML = listaFeiticos[1].nome;
-                feitico_3.innerHTML = listaFeiticos[2].nome;
+
+                nome_feitico_1.innerHTML = listaFeiticos[0].nome;
+                nome_feitico_2.innerHTML = listaFeiticos[1].nome;
+                nome_feitico_3.innerHTML = listaFeiticos[2].nome;
 
             })
             .catch(function (erro) {
