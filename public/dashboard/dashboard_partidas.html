@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neuronium | Histórico de Partidas</title>
+    <script src="../js/sessao.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="./../css/global.css">
+    <link rel="stylesheet" href="./../css/dashboard.css">
+</head>
+
+<body>
+    <nav id="menu_lateral">
+        <div id="menu_conteudo">
+            <div id="logo_nome">
+                <h1>Neuronium</h1>
+            </div>
+            <div id="usuario">
+                <img src="./../assets/imgs/avatar_01.jpeg" id="usuario_avatar" alt="Avatar">
+
+                <p id="usuario_infos">
+                    <span class="item-descricao">
+                        Paulo
+                    </span>
+                    <span class="item-descricao">
+                        Mago Soberano
+                    </span>
+                </p>
+            </div>
+
+            <ul id="menu_itens">
+                <li class="menu-item">
+                    <a href="../index.html">
+                        <i class="fa-solid fa-house"></i>
+                        <span class="item-descricao">
+                            Início
+                        </span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="../game/game.html">
+                        <i class="fa-brands fa-fort-awesome"></i>
+                        <span class="item-descricao">
+                            Mentalis Game
+                        </span>
+                    </a>
+                </li>
+                <li class="menu-item active">
+                    <a href="../dashboard/dashboard.html">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span class="item-descricao">
+                            Dashboard
+                        </span>
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+
+        <div id="logout">
+            <button id="botao_logout" onclick="limparSessao()">
+                <span>
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <span class="item-descricao">
+                        Logout
+                    </span>
+                </span>
+            </button>
+        </div>
+
+    </nav>
+
+    <!-- o id dash_partidas deixa esta página sempre em coluna, sem o grid do notebook da dashboard geral -->
+    <main id="dash_partidas">
+
+        <!-- cabeçalho: título, período aplicado e botão de voltar -->
+        <div id="partidas_cabecalho">
+            <div id="partidas_titulos">
+                <h1>Histórico de Partidas</h1>
+                <h2 id="partidas_periodo">Período: -</h2>
+            </div>
+
+            <a id="botao_voltar" href="dashboard.html">
+                <i class="fa-solid fa-arrow-left"></i>
+                Voltar
+            </a>
+        </div>
+
+        <section id="partidas_tabela_card" class="dash_card">
+            <!-- a área da tabela tem altura máxima: com muitas partidas, a rolagem fica aqui dentro -->
+            <div id="partidas_tabela_area">
+                <table id="partidas_tabela">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Vilão</th>
+                            <th>Feitiços usados</th>
+                            <th>Resultado</th>
+                            <th>Pontos de experiência</th>
+                            <th>Duração</th>
+                        </tr>
+                    </thead>
+
+                    <!-- linhas de exemplo: na próxima etapa, as linhas são montadas com os dados do banco -->
+                    <tbody id="partidas_linhas">
+                        <tr>
+                            <td>29/11/2026 18:02</td>
+                            <td>Empedrado</td>
+                            <td>4</td>
+                            <td><span class="resultado_derrota">Derrota</span></td>
+                            <td>0</td>
+                            <td>00:00:29</td>
+                        </tr>
+                        <tr>
+                            <td>29/11/2026 18:01</td>
+                            <td>Perfecta</td>
+                            <td>4</td>
+                            <td><span class="resultado_vitoria">Vitória</span></td>
+                            <td>200</td>
+                            <td>00:00:22</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

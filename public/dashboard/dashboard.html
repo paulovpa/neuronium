@@ -100,6 +100,7 @@
 
         <section id="dash_kpis">
             <div class="dash_card">
+                <button id="botao_ver_partidas" onclick="abrirPartidas()">Ver todas</button>
                 <span class="dash_card_titulo">Partidas jogadas</span>
                 <span class="dash_card_valor" id="kpi_partidas">12</span>
             </div>
@@ -161,6 +162,11 @@
 
     function fecharRanking() {
         ranking_tela.classList.add("escondido");
+    }
+
+    // leva para o histórico de partidas com o mesmo filtro de período na URL
+    function abrirPartidas() {
+        window.location.href = `dashboard_partidas.html${montarFiltro()}`;
     }
 
     function buscarRanking() {

@@ -200,18 +200,32 @@ main {
 }
 
 /* -----------------------------
-|  BOTÃO "VER TODOS"             |
+|  BOTÕES "VER TODOS" E "VER TODAS" |
 --------------------------------*/
 
-/* o botão fica no canto superior direito do card do vilão */
-#dash_destaques .dash_card {
+/* os botões ficam presos a um canto do card */
+#dash_destaques .dash_card,
+#dash_kpis .dash_card {
     position: relative;
 }
 
+/* "Ver todos" fica no canto superior direito do card do vilão */
 #botao_ver_todos {
-    position: absolute;
     top: 16px;
     right: 16px;
+}
+
+/* "Ver todas" fica no canto inferior direito do card de partidas:
+   nos 5 cards lado a lado do notebook, em cima ele ficaria por cima do título */
+#botao_ver_partidas {
+    bottom: 16px;
+    right: 16px;
+}
+
+/* o visual é o mesmo nos dois botões */
+#botao_ver_todos,
+#botao_ver_partidas {
+    position: absolute;
     height: 32px;
     padding: 0px 12px;
     background-color: var(--elem-primaria);
@@ -223,7 +237,8 @@ main {
     cursor: pointer;
 }
 
-#botao_ver_todos:hover {
+#botao_ver_todos:hover,
+#botao_ver_partidas:hover {
     background-color: var(--fundo-primario);
 }
 
@@ -333,8 +348,10 @@ main {
 |  PÁGINA DO VILÃO               |
 --------------------------------*/
 
-/* cabeçalho: imagem | nome e período | botão voltar */
-#vilao_cabecalho {
+/* cabeçalho: imagem | nome e período | botão voltar
+   (o histórico de partidas usa o mesmo cabeçalho, sem a imagem) */
+#vilao_cabecalho,
+#partidas_cabecalho {
     display: flex;
     align-items: center;
     gap: 20px;
@@ -352,7 +369,8 @@ main {
 }
 
 /* nome e período ocupam o espaço do meio e empurram o botão para a direita */
-#vilao_titulos {
+#vilao_titulos,
+#partidas_titulos {
     flex: 1;
 }
 
@@ -373,6 +391,61 @@ main {
 
 #botao_voltar:hover {
     background-color: var(--fundo-primario);
+}
+
+/* -----------------------------
+|  HISTÓRICO DE PARTIDAS         |
+--------------------------------*/
+
+/* a área da tabela ocupa a altura da tela menos o cabeçalho da página;
+   com muitas partidas, a rolagem acontece aqui dentro e a página não rola */
+#partidas_tabela_area {
+    max-height: calc(100vh - 240px);
+    overflow-y: auto;
+}
+
+#partidas_tabela {
+    width: 100%;
+    border-collapse: collapse; /* as bordas das células viram uma linha só */
+    color: var(--elem-secundaria);
+}
+
+#partidas_tabela th {
+    position: sticky; /* o cabeçalho da tabela fica fixo no topo enquanto as linhas rolam */
+    top: 0;
+    padding: 10px 12px;
+    background-color: var(--elem-primaria);
+    border-bottom: 2px solid #d9c7ab;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+}
+
+#partidas_tabela td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--fundo-primario);
+    font-size: 14px;
+}
+
+#partidas_tabela tbody tr:hover {
+    background-color: var(--fundo-primario);
+}
+
+/* o resultado usa as mesmas cores da rosca: verde nas vitórias e vinho nas derrotas */
+.resultado_vitoria {
+    font-weight: 700;
+    color: #315B46;
+}
+
+.resultado_derrota {
+    font-weight: 700;
+    color: #702D3C;
+}
+
+/* "Carregando...", sem partidas ou erro, numa linha que ocupa a tabela toda */
+.partidas_mensagem {
+    padding: 16px 12px;
+    font-size: 14px;
 }
 
 /* -----------------------------
@@ -443,14 +516,17 @@ main {
         max-height: 230px;
     }
 
-    /* a página do vilão tem só KPIs e gráficos: continua em coluna, sem o grid */
-    main#dash_vilao {
+    /* as páginas do vilão e do histórico continuam em coluna, sem o grid */
+    main#dash_vilao,
+    main#dash_partidas {
         display: flex;
     }
 
-    /* na página do vilão não há filtro no canto, então o título não precisa de espaço à direita */
+    /* nessas páginas não há filtro no canto, então o título não precisa de espaço à direita */
     #dash_vilao h1,
-    #dash_vilao h2 {
+    #dash_vilao h2,
+    #dash_partidas h1,
+    #dash_partidas h2 {
         padding-right: 0px;
     }
 
@@ -512,7 +588,18 @@ main {
     }
 
     /* no celular, o botão voltar desce para a linha de baixo se não couber */
-    #vilao_cabecalho {
+    #vilao_cabecalho,
+    #partidas_cabecalho {
         flex-wrap: wrap;
+    }
+
+    /* as 6 colunas não cabem no celular: a tabela rola também para os lados */
+    #partidas_tabela_area {
+        overflow-x: auto;
+    }
+
+    #partidas_tabela th,
+    #partidas_tabela td {
+        white-space: nowrap; /* cada célula numa linha só, sem quebrar a data ou o nome */
     }
 }
