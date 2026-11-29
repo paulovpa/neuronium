@@ -56,7 +56,8 @@
     border: none;
     cursor: pointer;
 }
-#grimorio_titulo h2{
+
+#grimorio_titulo h2 {
     font-family: 'VT323', Arial, Helvetica, sans-serif;
     font-size: 48px;
     font-weight: 600;
@@ -151,7 +152,7 @@
 }
 
 #botao_grimorio {
-    
+
     position: absolute;
     bottom: 20px;
     right: 60px;
@@ -314,7 +315,7 @@
     right: 0;
     margin: 0 auto;
     max-width: 350px;
-    max-height: 50px;
+    max-height: 100px;
     width: fit-content;
     height: fit-content;
     display: flex;
@@ -672,4 +673,3 @@
     filter: saturate(0);
     pointer-events: none;
 }
-
