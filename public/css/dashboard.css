@@ -147,23 +147,56 @@ main h2 {
 |  NOTEBOOK (até 1280px)         |
 --------------------------------*/
 
-/* as linhas continuam com as mesmas colunas; só os textos e os espaços diminuem */
+/* em 1280 x 720 a página precisa caber sem rolar:
+   os KPIs e os destaques dividem a mesma linha (5 cards lado a lado),
+   e os espaços, os textos e os gráficos diminuem */
 @media (max-width: 1280px) {
 
+    /* o main vira grid: 3 partes para os KPIs e 2 partes para os destaques,
+       assim os 5 cards ficam com larguras parecidas */
     main {
-        padding: 32px;
+        display: grid;
+        grid-template-columns: 3fr 2fr;
+        column-gap: 16px;
+        align-content: start; /* as linhas ficam no topo, sem esticar */
+        padding: 24px;
+    }
+
+    /* título, subtítulo e gráficos ocupam as duas colunas */
+    main h1,
+    main h2,
+    #dash_graficos {
+        grid-column: 1 / -1;
     }
 
     main h1 {
         font-size: 30px;
     }
 
+    main section {
+        margin-top: 20px;
+    }
+
+    #dash_kpis,
+    #dash_destaques,
+    #dash_graficos {
+        gap: 16px;
+    }
+
     .dash_card {
-        padding: 20px;
+        padding: 16px;
     }
 
     .dash_card_valor {
-        font-size: 28px;
+        font-size: 24px;
+    }
+
+    #dash_graficos .dash_card {
+        height: 300px;
+    }
+
+    #dash_graficos canvas {
+        max-height: 230px;
     }
 }
 
@@ -174,6 +207,11 @@ main h2 {
 /* o menu lateral ainda está largo até 768px: com 3 colunas, o tempo jogado
    não caberia no card. A partir daqui, cada card ocupa a linha inteira. */
 @media (max-width: 1024px) {
+
+    /* desfaz o grid do notebook: as linhas voltam a ficar uma embaixo da outra */
+    main {
+        display: flex;
+    }
 
     #dash_kpis,
     #dash_destaques,
