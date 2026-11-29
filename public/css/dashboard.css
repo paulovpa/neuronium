@@ -59,3 +59,40 @@ main h2 {
     font-weight: 400;
     color: var(--elem-secundaria);
 }
+
+/* -----------------------------
+|  CARD BASE                     |
+--------------------------------*/
+
+/* todos os cards da página usam esta classe; os ids ficam livres para o fetch */
+.dash_card {
+    display: flex;
+    flex-direction: column; /* título em cima, valor no meio, detalhe embaixo */
+    gap: 8px;
+    padding: 24px;
+    background-color: var(--elem-primaria);
+    border: 2px solid #d9c7ab; /* bege mais escuro que o fundo, para o card se destacar */
+    border-radius: 20px;
+    box-shadow: 0 6px 18px rgba(1, 14, 22, 0.25);
+}
+
+/* os 3 textos têm a mesma cor e se diferenciam pelo tamanho, peso e fonte */
+.dash_card_titulo {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--elem-secundaria);
+}
+
+.dash_card_valor {
+    font-family: 'Playfair Display', Helvetica, sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--elem-secundaria);
+    overflow-wrap: anywhere; /* nome longo de vilão ou feitiço quebra a linha em vez de vazar do card */
+}
+
+.dash_card_detalhe {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--elem-secundaria);
+}
