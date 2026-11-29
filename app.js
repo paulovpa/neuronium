@@ -24,6 +24,7 @@ var empresasRouter = require("./src/routes/empresas");
 var viloesRouter = require("./src/routes/viloes");
 var feiticosRouter = require("./src/routes/feiticos");
 var partidasRouter = require("./src/routes/partidas");
+var dashboardRouter = require("./src/routes/dashboard");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -40,6 +41,7 @@ app.use("/empresas", empresasRouter);
 app.use("/viloes", viloesRouter);
 app.use("/feiticos", feiticosRouter);
 app.use("/partidas", partidasRouter);
+app.use("/dashboard", dashboardRouter);
 
 
 app.listen(PORTA_APP, function () {
