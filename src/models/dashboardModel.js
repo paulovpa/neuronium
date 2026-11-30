@@ -62,14 +62,14 @@ function buscarFeiticosMaisUsados(idUsuario, periodo, data) {
 
 function buscarRankingViloes(idUsuario, periodo, data) {
     var instrucaoSql = `
-        SELECT v.idVilao, v.nome AS vilao, v.imagem,
+        SELECT v.idVilao, v.nome AS vilao, v.imagem, v.descricao,
             COUNT(*) AS duelos,
             IFNULL(SUM(p.vitoria), 0) AS vitorias
         FROM partida p
         JOIN vilao v ON v.idVilao = p.fkVilao
         WHERE p.fkUsuario = ${idUsuario} AND p.dtHoraFinal IS NOT NULL
         ${montarFiltroPeriodo(periodo, data)}
-        GROUP BY v.idVilao, v.nome, v.imagem
+        GROUP BY v.idVilao, v.nome, v.imagem, v.descricao
         ORDER BY duelos DESC, vitorias DESC;`;
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
