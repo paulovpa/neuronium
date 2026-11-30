@@ -409,6 +409,205 @@ main.conexao {
 }
 
 /* -----------------------------
+|  SEÇÃO HARRY POTTER E NEURO    |
+--------------------------------*/
+
+/* fundo bege para separar das seções escuras de cima e de baixo;
+   os textos passam para os tons escuros da paleta */
+#secao-mundo-mente {
+    background: var(--fundo-primario);
+}
+
+#secao-mundo-mente h2,
+#secao-mundo-mente h3,
+#secao-mundo-mente p {
+    color: var(--elem-secundaria);
+}
+
+/* o dourado claro some no bege, então o rótulo usa o dourado mais escuro */
+#secao-mundo-mente .secao-rotulo {
+    color: #7A5A2E;
+}
+
+.titulo-mundo-mente {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* 2 cards por linha: ícone à esquerda e o texto ao lado */
+.grade-mundo-mente {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.card-mundo-mente {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 28px;
+    border: 1px solid rgba(122, 90, 46, 0.4);
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.35);
+}
+
+/* ícone dentro de um círculo escuro, no dourado da marca */
+.card-mundo-mente i {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background-color: var(--elem-secundaria);
+    color: var(--titulo-primaria-light);
+    font-size: 20px;
+}
+
+.card-mundo-mente h3 {
+    font-family: 'Playfair Display', Helvetica, sans-serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 26px;
+}
+
+.conceito-mundo-mente {
+    display: block;
+    margin: 4px 0 10px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #7A5A2E;
+}
+
+#secao-mundo-mente .card-mundo-mente p {
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+/* -----------------------------
+|  SEÇÃO DE FECHAMENTO           |
+--------------------------------*/
+
+/* tudo centralizado, como um encerramento da página */
+.conteudo-fechamento {
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+}
+
+.botoes-fechamento {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+/* -----------------------------
+|  SEÇÃO ODS DA ONU              |
+--------------------------------*/
+
+/* fundo bege depois do fechamento escuro; textos nos tons escuros da paleta */
+#secao-ods {
+    background: var(--fundo-primario);
+}
+
+#secao-ods h2,
+#secao-ods h3,
+#secao-ods p,
+#secao-ods li,
+#secao-ods blockquote {
+    color: var(--elem-secundaria);
+}
+
+/* o dourado claro some no bege, então o rótulo usa o dourado mais escuro */
+#secao-ods .secao-rotulo {
+    color: #7A5A2E;
+}
+
+.titulo-ods {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+}
+
+/* um lado para cada ODS */
+.grade-ods {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+}
+
+.card-ods {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 32px;
+    border: 1px solid rgba(122, 90, 46, 0.4);
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.35);
+}
+
+/* ícone oficial do ODS, quadrado e com as bordas arredondadas */
+.card-ods img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.card-ods h3 {
+    font-family: 'Playfair Display', Helvetica, sans-serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 26px;
+    text-align: center;
+}
+
+/* a meta da ONU em destaque, com a linha dourada à esquerda */
+.meta-ods {
+    margin: 0;
+    padding: 12px 16px;
+    border-left: 3px solid #7A5A2E;
+    background-color: rgba(122, 90, 46, 0.08);
+    border-radius: 0 12px 12px 0;
+    font-size: 15px;
+    line-height: 1.6;
+    font-style: italic;
+}
+
+.meta-ods strong {
+    font-style: normal;
+    color: #7A5A2E;
+}
+
+/* motivos pelos quais o Neuronium se encaixa no ODS */
+.motivos-ods {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-self: stretch;
+}
+
+.motivos-ods li {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.motivos-ods li::marker {
+    color: #7A5A2E;
+}
+
+/* -----------------------------
 |  NAVEGAÇÃO                     |
 --------------------------------*/
 
@@ -437,6 +636,15 @@ html {
 
     /* os cards de feitiço ficam um embaixo do outro, para o texto não ficar espremido */
     .grade-feiticos {
+        grid-template-columns: 1fr;
+    }
+
+    .grade-mundo-mente {
+        grid-template-columns: 1fr;
+    }
+
+    /* um ODS embaixo do outro */
+    .grade-ods {
         grid-template-columns: 1fr;
     }
 }
