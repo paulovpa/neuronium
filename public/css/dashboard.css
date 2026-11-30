@@ -134,7 +134,7 @@ main {
 
 /* os 3 textos têm a mesma cor e se diferenciam pelo tamanho, peso e fonte */
 .dash_card_titulo {
-    font-size: 14px;
+    font-size: 20px;
     font-weight: 600;
     color: var(--elem-secundaria);
 }
@@ -679,6 +679,129 @@ main {
     #vilao_imagem {
         width: 72px;
         height: 72px;
+    }
+
+    /* ---- DASHBOARD GERAL NO NOTEBOOK ----
+       mesmo desenho do desktop (3 KPIs, 2 destaques e 2 gráficos, um embaixo do outro),
+       com todas as medidas em 2/3 do tamanho do desktop, para caber em 1280 x 720 sem rolar.
+       O menu lateral não muda. */
+
+    /* desfaz a linha de 5 cards: as linhas voltam a ficar uma embaixo da outra */
+    #dash_geral {
+        display: flex;
+        padding: 27px;
+    }
+
+    #dash_geral h1 {
+        font-size: 24px;
+        padding-right: 0px;
+    }
+
+    #dash_geral h2 {
+        margin-top: 3px;
+        font-size: 12px;
+        padding-right: 0px;
+    }
+
+    #dash_geral section {
+        margin-top: 19px;
+    }
+
+    #dash_geral #dash_kpis,
+    #dash_geral #dash_destaques,
+    #dash_geral #dash_graficos {
+        gap: 16px;
+    }
+
+    #dash_geral .dash_card {
+        gap: 5px;
+        padding: 16px;
+        border-radius: 13px;
+    }
+
+    #dash_geral .dash_card_titulo {
+        font-size: 13px;
+    }
+
+    #dash_geral .dash_card_valor {
+        font-size: 24px;
+    }
+
+    #dash_geral .dash_card_detalhe {
+        font-size: 10px;
+    }
+
+    /* filtro no canto */
+    #dash_geral #dash_filtro {
+        top: 27px;
+        right: 27px;
+        gap: 5px;
+    }
+
+    #dash_geral #filtro_periodo,
+    #dash_geral #botao_calendario {
+        height: 27px;
+        border-radius: 8px;
+        font-size: 10px;
+    }
+
+    #dash_geral #filtro_periodo {
+        padding: 0px 8px;
+    }
+
+    #dash_geral #botao_calendario {
+        width: 27px;
+        font-size: 12px;
+    }
+
+    /* botões "Ver todas", "Ver todos" e a etiqueta do alerta */
+    #dash_geral #botao_ver_todos,
+    #dash_geral #botao_ver_partidas,
+    #dash_geral #botao_alerta {
+        height: 21px;
+        padding: 0px 8px;
+        border-radius: 8px;
+        font-size: 9px;
+    }
+
+    #dash_geral #botao_ver_todos,
+    #dash_geral #botao_alerta {
+        top: 11px;
+        right: 11px;
+    }
+
+    #dash_geral #botao_ver_partidas {
+        bottom: 11px;
+        right: 11px;
+    }
+
+    /* gráficos */
+    #dash_geral #dash_graficos .dash_card {
+        height: 250px;
+    }
+
+    #dash_geral #dash_graficos canvas {
+        max-height: 195px;
+    }
+
+    #dash_geral #rosca_conteudo {
+        gap: 11px;
+    }
+
+    #dash_geral #taxa_centro {
+        font-size: 19px;
+    }
+
+    #dash_geral #rosca_legenda {
+        gap: 5px;
+        font-size: 10px;
+    }
+
+    #dash_geral .legenda_cor {
+        width: 8px;
+        height: 8px;
+        margin-right: 4px;
+        border-radius: 2px;
     }
 }
 

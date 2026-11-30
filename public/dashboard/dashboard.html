@@ -75,7 +75,7 @@
         </div>
 
     </nav>
-    <main>
+    <main id="dash_geral">
 
         <h1>Estatísticas das Partidas Jogadas</h1>
         <h2>Veja abaixo os dados das suas partidas jogadas no Mentalis Game</h2>
@@ -200,6 +200,12 @@
 </body>
 
 <script>
+
+    // no notebook, os textos dos eixos do gráfico de barras ficam em 2/3 do tamanho padrão (12px),
+    // acompanhando as outras medidas da dashboard
+    if (window.innerWidth <= 1280) {
+        Chart.defaults.font.size = 8;
+    }
 
     function abrirRanking() {
         ranking_tela.classList.remove("escondido");
