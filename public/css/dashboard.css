@@ -264,8 +264,9 @@ main {
 |  BOTÕES "VER TODOS" E "VER TODAS" |
 --------------------------------*/
 
-/* os botões ficam presos a um canto do card */
+/* os botões (e a etiqueta do alerta) ficam presos a um canto do card */
 #dash_destaques .dash_card,
+#dash_graficos .dash_card,
 #dash_kpis .dash_card {
     position: relative;
 }
@@ -304,11 +305,12 @@ main {
 }
 
 /* -----------------------------
-|  POP-UP DO RANKING             |
+|  POP-UPS DO RANKING E DA DICA  |
 --------------------------------*/
 
 /* fundo escurecido que cobre a tela inteira, com a caixa no centro */
-#ranking_tela {
+#ranking_tela,
+#dica_tela {
     position: fixed;
     inset: 0;
     display: flex;
@@ -318,12 +320,14 @@ main {
     z-index: 20; /* fica por cima do menu lateral e da dashboard */
 }
 
-#ranking_tela.escondido {
+#ranking_tela.escondido,
+#dica_tela.escondido {
     display: none;
 }
 
 /* a caixa segue o padrão dos cards: branca, borda bege, cantos de 20px e sombra */
-#ranking_caixa {
+#ranking_caixa,
+#dica_caixa {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -338,7 +342,8 @@ main {
     box-shadow: 0 6px 18px rgba(1, 14, 22, 0.25);
 }
 
-#botao_ranking_fechar {
+#botao_ranking_fechar,
+#botao_dica_fechar {
     position: absolute;
     top: 16px;
     right: 16px;
@@ -351,7 +356,8 @@ main {
     cursor: pointer;
 }
 
-#ranking_titulo {
+#ranking_titulo,
+#dica_titulo {
     font-family: 'Playfair Display', Helvetica, sans-serif;
     font-style: italic;
     font-weight: 500;
@@ -403,6 +409,78 @@ main {
     padding: 12px;
     font-size: 14px;
     color: var(--elem-secundaria);
+}
+
+/* -----------------------------
+|  ALERTA DA TAXA DE VITÓRIAS    |
+--------------------------------*/
+
+/* a etiqueta fica no canto superior direito do card da rosca,
+   na cor vinho das derrotas, para se ligar ao gráfico */
+#botao_alerta {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    height: 32px;
+    padding: 0px 12px;
+    background-color: var(--elem-primaria);
+    border: 2px solid #702D3C;
+    border-radius: 12px;
+    color: #702D3C;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#botao_alerta:hover {
+    background-color: var(--fundo-primario);
+}
+
+#botao_alerta.escondido {
+    display: none;
+}
+
+#dica_vilao {
+    font-size: 15px;
+    color: var(--elem-secundaria);
+}
+
+/* o nome do vilão em destaque dentro da frase */
+#dica_vilao_nome {
+    font-weight: 700;
+}
+
+/* a dica neurocientífica fica num bloco bege, separado do resto */
+#dica_texto {
+    display: flex;
+    gap: 10px;
+    padding: 12px 16px;
+    background-color: var(--fundo-primario);
+    border-radius: 12px;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--elem-secundaria);
+}
+
+/* o link para a página do vilão segue o visual do botão "Voltar" */
+#dica_link {
+    align-self: flex-start; /* o link fica do tamanho do texto, e não da largura da caixa */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0px 16px;
+    background-color: var(--elem-primaria);
+    border: 2px solid #d9c7ab;
+    border-radius: 12px;
+    color: var(--elem-secundaria);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#dica_link:hover {
+    background-color: var(--fundo-primario);
 }
 
 /* -----------------------------

@@ -130,9 +130,12 @@
 
         <section id="dash_graficos">
             <div class="dash_card">
+                <button id="botao_alerta" onclick="abrirDica()">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span id="alerta_taxa">45%</span> - Ver dica
+                </button>
                 <span class="dash_card_titulo">Vitórias × derrotas</span>
 
-                <!-- rosca com a porcentagem no centro | legenda à direita -->
                 <div id="rosca_conteudo">
                     <div id="rosca_area">
                         <canvas id="grafico_resultado"></canvas>
@@ -169,6 +172,31 @@
             <div id="ranking_lista"></div>
         </div>
     </div>
+
+    <div id="dica_tela" class="escondido">
+        <div id="dica_caixa">
+            <button id="botao_dica_fechar" onclick="fecharDica()" title="Fechar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 id="dica_titulo">Sua taxa de vitórias está em <span id="dica_taxa">45%</span></h3>
+
+            <p id="dica_vilao">
+                O vilão que mais te derrotou foi <span id="dica_vilao_nome">Madrugante</span>:
+                <span id="dica_vilao_numeros">1 vitória em 4 duelos</span>.
+            </p>
+
+            <p id="dica_texto">
+                <i class="fa-regular fa-lightbulb"></i>
+                <span id="dica_descricao">Dormir mal prejudica a atenção, as decisões e a memória.</span>
+            </p>
+
+            <a id="dica_link" href="dashboard_vilao.html?idVilao=2">
+                Ver desempenho contra <span id="dica_link_nome">Madrugante</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
 </body>
 
 <script>
@@ -182,7 +210,14 @@
         ranking_tela.classList.add("escondido");
     }
 
-    // leva para o histórico de partidas com o mesmo filtro de período na URL
+    function abrirDica() {
+        dica_tela.classList.remove("escondido");
+    }
+
+    function fecharDica() {
+        dica_tela.classList.add("escondido");
+    }
+
     function abrirPartidas() {
         window.location.href = `dashboard_partidas.html${montarFiltro()}`;
     }
