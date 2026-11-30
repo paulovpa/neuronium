@@ -530,6 +530,17 @@ main.neurociencia {
     border-radius: 20px 20px 0px 0px;
 }
 
+/* a foto do Marcos é vertical e os rostos ficam no alto:
+   o corte sobe para 20% da altura (o padrão do object-fit é 50%, o meio da foto) */
+.card-marcos img {
+    object-position: 50% 20%;
+}
+
+/* a foto do Pedro também é vertical: no meio ela cortava o rosto na altura dos olhos */
+.card-pedro img {
+    object-position: 50% 15%;
+}
+
 .card-pessoa h3 {
     font-family: 'Playfair Display', Helvetica, sans-serif;
     font-style: italic;
