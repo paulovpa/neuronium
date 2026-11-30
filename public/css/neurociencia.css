@@ -628,4 +628,54 @@ html {
     #botao-neurociencia.botao {
         margin-left: 0;
     }
+
+    /* benefícios: título e descrição ficam um embaixo do outro */
+    .grade-beneficio {
+        grid-template-columns: 1fr;
+    }
+
+    /* nas seções invertidas o título volta para cima e alinhado à esquerda,
+       igual às outras seções */
+    .lado-invertido .titulo-beneficio {
+        order: 0;
+        text-align: left;
+    }
+
+    .lado-invertido .descricao-beneficio {
+        order: 0;
+    }
+
+    /* sem o padding do card, o texto fica alinhado com o título logo acima */
+    .descricao-beneficio {
+        padding: 0;
+    }
+
+    /* slide: setas mais perto do card para sobrar espaço para ele */
+    .slide-inspiracoes {
+        gap: 8px;
+    }
+
+    /* a caixa dos cards ocupa o espaço entre as setas e pode encolher;
+       sem o min-width: 0 ela ficava com os 420px do card e empurrava as setas para fora da tela */
+    #cards_inspiracoes {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .seta-slide {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+    }
+
+    .card-pessoa {
+        padding: 24px;
+    }
+
+    /* a foto acompanha o padding menor do card para continuar encostada nas bordas */
+    .card-pessoa img {
+        margin: -24px -24px 8px;
+        width: calc(100% + 48px);
+        height: 180px;
+    }
 }
