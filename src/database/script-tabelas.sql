@@ -9,10 +9,7 @@ CREATE TABLE usuario (
 	nome VARCHAR(60) NOT NULL,
 	email VARCHAR(100) NOT NULL UNIQUE,
 	senha VARCHAR(50) NOT NULL,
-	nomePersonagem VARCHAR(45),
-	casaHogwarts VARCHAR(45),
-	dtCadastro DATETIME DEFAULT CURRENT_TIMESTAMP,
-	CONSTRAINT chk_casaHogwarts CHECK (casaHogwarts IN ('Grifinória', 'Sonserina', 'Corvinal', 'Lufa-Lufa'))
+	dtCadastro DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE vilao (
@@ -177,8 +174,8 @@ INSERT INTO vilaoFeitico (fkVilao, fkFeitico) VALUES
 (9, 24), (9, 1), (9, 8),
 (10, 25), (10, 26), (10, 27);
 
-INSERT INTO usuario (nome, email, senha, nomePersonagem, casaHogwarts) VALUES
-('Paulo', 'paulo@neuronium.com', 'Paulo123!', 'Potter', 'Grifinória');
+INSERT INTO usuario (nome, email, senha) VALUES
+('Paulo', 'paulo@neuronium.com', 'Paulo123!');
 
 INSERT INTO partida (pontosExp, vitoria, dtHoraInicio, dtHoraFinal, fkUsuario, fkVilao) VALUES
 (150, 1, '2026-11-25 19:00:00', '2026-11-25 19:03:20', 1, 1),
@@ -190,36 +187,34 @@ INSERT INTO usoFeitico (fkPartida, fkFeitico, quantidade) VALUES
 (2, 4, 2), (2, 6, 2),
 (3, 12, 2), (3, 13, 1);
 
-SELECT v.nome AS vilao, COUNT(*) AS vezesEnfrentado
+SELECT idUsuario, nome, email FROM usuario WHERE email = 'paulo@neuronium.com' AND senha = 'Paulo123!';
+
+SELECT idVilao, nome, poder, descricao, inicialHp,
+	danoHp, danoMagia, danoEnergia, dialogoVilao, imagem FROM vilao;
+
+SELECT f.idFeitico, f.nome, f.descricao, f.tipo,
+	f.imagem, f.valorHp, f.valorMagia, f.valorEnergia, f.efeitoDano,
+	f.requisitoHp, f.requisitoMagia, f.requisitoEnergia
+FROM feitico f
+JOIN vilaoFeitico vf ON vf.fkFeitico = f.idFeitico
+WHERE vf.fkVilao = 1;
+
+SELECT
+	COUNT(*) AS partidasJogadas,
+	SEC_TO_TIME(IFNULL(SUM(TIMESTAMPDIFF(SECOND, p.dtHoraInicio, p.dtHoraFinal)), 0)) AS tempoJogado,
+	IFNULL(SUM(p.pontosExp), 0) AS pontosGanhos,
+	IFNULL(SUM(p.vitoria), 0) AS vitorias,
+	COUNT(*) - IFNULL(SUM(p.vitoria), 0) AS derrotas
+FROM partida p
+WHERE p.fkUsuario = 1 AND p.dtHoraFinal IS NOT NULL;
+
+SELECT v.idVilao, v.nome AS vilao, COUNT(*) AS vezesEnfrentado
 FROM partida p
 JOIN vilao v ON v.idVilao = p.fkVilao
 WHERE p.fkUsuario = 1 AND p.dtHoraFinal IS NOT NULL
 GROUP BY v.idVilao, v.nome
 ORDER BY vezesEnfrentado DESC
 LIMIT 1;
-
-SELECT
-	COUNT(*) AS partidasJogadas,
-	IFNULL(SUM(TIMESTAMPDIFF(SECOND, dtHoraInicio, dtHoraFinal)), 0) AS segundosJogados,
-	SEC_TO_TIME(IFNULL(SUM(TIMESTAMPDIFF(SECOND, dtHoraInicio, dtHoraFinal)), 0)) AS tempoJogado,
-	IFNULL(SUM(pontosExp), 0) AS pontosGanhos
-FROM partida
-WHERE fkUsuario = 1 AND dtHoraFinal IS NOT NULL;
-
-SELECT f.nome AS feitico, SUM(uf.quantidade) AS vezesUsado
-FROM usoFeitico uf
-JOIN partida p ON p.idPartida = uf.fkPartida
-JOIN feitico f ON f.idFeitico = uf.fkFeitico
-WHERE p.fkUsuario = 1
-GROUP BY f.idFeitico, f.nome
-ORDER BY vezesUsado DESC
-LIMIT 1;
-
-SELECT
-	IFNULL(SUM(vitoria), 0) AS vitorias,
-	COUNT(*) - IFNULL(SUM(vitoria), 0) AS derrotas
-FROM partida
-WHERE fkUsuario = 1 AND dtHoraFinal IS NOT NULL;
 
 SELECT f.nome AS feitico, SUM(uf.quantidade) AS vezesUsado
 FROM usoFeitico uf
@@ -229,3 +224,46 @@ WHERE p.fkUsuario = 1
 GROUP BY f.idFeitico, f.nome
 ORDER BY vezesUsado DESC
 LIMIT 5;
+
+SELECT v.idVilao, v.nome AS vilao, v.imagem, v.descricao,
+	COUNT(*) AS duelos,
+	IFNULL(SUM(p.vitoria), 0) AS vitorias
+FROM partida p
+JOIN vilao v ON v.idVilao = p.fkVilao
+WHERE p.fkUsuario = 1 AND p.dtHoraFinal IS NOT NULL
+GROUP BY v.idVilao, v.nome, v.imagem, v.descricao
+ORDER BY duelos DESC, vitorias DESC;
+
+SELECT v.nome AS vilao, v.imagem,
+	COUNT(p.idPartida) AS duelos,
+	IFNULL(SUM(p.vitoria), 0) AS vitorias,
+	COUNT(p.idPartida) - IFNULL(SUM(p.vitoria), 0) AS derrotas,
+	SEC_TO_TIME(ROUND(IFNULL(AVG(TIMESTAMPDIFF(SECOND, p.dtHoraInicio, p.dtHoraFinal)), 0))) AS tempoMedio
+FROM vilao v
+LEFT JOIN partida p ON p.fkVilao = v.idVilao
+	AND p.fkUsuario = 1
+	AND p.dtHoraFinal IS NOT NULL
+WHERE v.idVilao = 1
+GROUP BY v.idVilao, v.nome, v.imagem;
+
+SELECT f.nome AS feitico, f.tipo, SUM(uf.quantidade) AS vezesUsado
+FROM usoFeitico uf
+JOIN partida p ON p.idPartida = uf.fkPartida
+JOIN feitico f ON f.idFeitico = uf.fkFeitico
+WHERE p.fkUsuario = 1 AND p.fkVilao = 1
+GROUP BY f.idFeitico, f.nome, f.tipo
+ORDER BY vezesUsado DESC;
+
+SELECT p.idPartida,
+	DATE_FORMAT(p.dtHoraInicio, '%d/%m/%Y %H:%i') AS dataHora,
+	v.nome AS vilao,
+	IFNULL(SUM(uf.quantidade), 0) AS feiticosUsados,
+	p.vitoria,
+	p.pontosExp,
+	SEC_TO_TIME(TIMESTAMPDIFF(SECOND, p.dtHoraInicio, p.dtHoraFinal)) AS duracao
+FROM partida p
+JOIN vilao v ON v.idVilao = p.fkVilao
+LEFT JOIN usoFeitico uf ON uf.fkPartida = p.idPartida
+WHERE p.fkUsuario = 1 AND p.dtHoraFinal IS NOT NULL
+GROUP BY p.idPartida, v.nome, p.vitoria, p.pontosExp, p.dtHoraInicio, p.dtHoraFinal
+ORDER BY p.dtHoraInicio DESC;
