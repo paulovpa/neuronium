@@ -432,6 +432,53 @@ main.neurociencia {
 }
 
 /* -----------------------------
+|  SEÇÕES DE BENEFÍCIOS          |
+--------------------------------*/
+
+/* todas as seções de benefícios usam o bege da marca, igual à de Pavlov;
+   uma se separa da outra só pela linha fina no topo */
+.secao-beneficio {
+    background: var(--fundo-primario);
+    border-top: 1px solid rgba(122, 90, 46, 0.3);
+}
+
+/* no fundo bege os textos passam para os tons escuros da paleta */
+.secao-beneficio h2,
+.secao-beneficio p {
+    color: var(--elem-secundaria);
+}
+
+/* o dourado claro some no bege, então o rótulo usa o dourado mais escuro */
+.secao-beneficio .secao-rotulo {
+    color: #7A5A2E;
+}
+
+/* título de um lado e descrição do outro */
+.grade-beneficio {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(24px, 4vw, 60px);
+    align-items: center;
+}
+
+.titulo-beneficio {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* zigue-zague: nas seções com "lado-invertido" (Estudos e Hábitos)
+   o título vai para a direita e a descrição para a esquerda */
+.lado-invertido .titulo-beneficio {
+    order: 2;
+    text-align: right;
+}
+
+.lado-invertido .descricao-beneficio {
+    order: 1;
+}
+
+/* -----------------------------
 |  NAVEGAÇÃO                     |
 --------------------------------*/
 

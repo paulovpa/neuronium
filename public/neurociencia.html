@@ -17,7 +17,6 @@
 </head>
 
 <body class="pagina-neurociencia">
-    <!-- header pós-login: o nome leva ao início e os links levam às páginas de cada tema -->
     <nav id="menu_principal" class="header-logado">
         <div id="menu_conteudo">
             <div id="logo_nome">
@@ -65,10 +64,8 @@
             </ul>
         </div>
 
-        <!-- ações à direita do header -->
         <div id="menu_acesso">
             <ul>
-                <!-- link provisório: a tela do game ainda será criada -->
                 <li class="menu-item jogar">
                     <a href="#" title="Em breve">
                         <i class="fa-solid fa-wand-magic-sparkles"></i>
@@ -77,7 +74,6 @@
                         </span>
                     </a>
                 </li>
-                <!-- o logout apaga a sessão (js/sessao.js) e volta para a index -->
                 <li class="menu-item sair">
                     <button id="botao_logout" type="button" onclick="limparSessao()">
                         <i class="fa-solid fa-arrow-right-from-bracket"></i>
@@ -90,7 +86,6 @@
         </div>
     </nav>
     <main class="neurociencia">
-        <!-- seção 1: os benefícios no dia a dia -->
         <section id="secao-neuronios" class="secao-tela tom-roxo">
             <div class="secao-conteudo">
                 <div class="grade-neuro">
@@ -118,12 +113,10 @@
             </div>
         </section>
 
-        <!-- seção 2: o que é, quando começou e o grande marco -->
         <section id="secao-pavlov" class="secao-tela">
             <div class="secao-conteudo">
 
                 <article class="card-neuro" id="card-pavlov">
-                    <!-- texto à esquerda e o quadro de Pavlov à direita -->
                     <div class="texto-pavlov">
                         <h2>Ivan Pavlov e o Condicionamento Clássico</h2>
                         <p>
@@ -143,8 +136,112 @@
             </div>
         </section>
 
+        <section id="secao-atividades" class="secao-tela secao-beneficio">
+            <div class="secao-conteudo">
+                <div class="grade-beneficio">
+                    <div class="titulo-beneficio">
+                        <span class="secao-rotulo">Benefício 01</span>
+                        <h2>Atividades Físicas</h2>
+                    </div>
+                    <article class="card-neuro descricao-beneficio">
+                        <p>
+                            A neurociência me ajudou a entender o que acontece no cérebro durante a
+                            musculação e a corrida. A endorfina diminui a sensação de dor e cansaço, a
+                            dopamina traz a satisfação de cumprir o treino e a serotonina melhora o humor
+                            e a disposição ao longo do dia. Esse bem-estar depois do exercício virou uma
+                            âncora: a disciplina que construo no treino passa a me sustentar também nos
+                            estudos, no trabalho e nas outras áreas da vida.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
 
+        <section id="secao-estudos" class="secao-tela secao-beneficio lado-invertido">
+            <div class="secao-conteudo">
+                <div class="grade-beneficio">
+                    <div class="titulo-beneficio">
+                        <span class="secao-rotulo">Benefício 02</span>
+                        <h2>Estudos</h2>
+                    </div>
+                    <article class="card-neuro descricao-beneficio">
+                        <p>
+                            Entendi como o cérebro guarda e consolida memórias, e isso mudou o meu jeito
+                            de estudar. Regular o sono, já que é dormindo que o cérebro organiza o que
+                            aprendeu durante o dia; usar técnicas de memorização; escrever os conceitos
+                            com as minhas palavras; verbalizar o conteúdo enquanto aprendo; e tirar todas
+                            as dúvidas, sem deixar lacunas. Nos idiomas, uso a técnica de shadowing:
+                            repetir o áudio junto com o falante nativo, o que liga as áreas de escuta e de
+                            fala do cérebro e treina pronúncia e ritmo ao mesmo tempo. Cada repetição
+                            reforça os caminhos neurais, e o que era difícil passa a sair com naturalidade.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
 
+        <section id="secao-relacionamentos" class="secao-tela secao-beneficio">
+            <div class="secao-conteudo">
+                <div class="grade-beneficio">
+                    <div class="titulo-beneficio">
+                        <span class="secao-rotulo">Benefício 03</span>
+                        <h2>Relacionamentos</h2>
+                    </div>
+                    <article class="card-neuro descricao-beneficio">
+                        <p>
+                            A neurociência me ajudou a entender as relações humanas pelo que acontece no
+                            cérebro. A gratidão ativa o sistema de recompensa e fortalece os vínculos;
+                            manter as amizades com contato frequente cria conexões duradouras; o cérebro
+                            reage à linguagem corporal antes mesmo das palavras, então um olhar ou um gesto
+                            mudam a forma como somos recebidos. E a confiança nasce do reforço positivo:
+                            quando estamos com pessoas de quem gostamos, o cérebro libera serotonina e
+                            associa aquela companhia ao bem-estar.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="secao-habitos" class="secao-tela secao-beneficio lado-invertido">
+            <div class="secao-conteudo">
+                <div class="grade-beneficio">
+                    <div class="titulo-beneficio">
+                        <span class="secao-rotulo">Benefício 04</span>
+                        <h2>Hábitos</h2>
+                    </div>
+                    <article class="card-neuro descricao-beneficio">
+                        <p>
+                            Aprendi que repetir um hábito todos os dias, de 21 a 66 dias e de forma bem
+                            sustentada, faz com que ele comece a se tornar natural. É um dos exemplos da
+                            neuroplasticidade: o cérebro se reorganiza conforme o que praticamos. Por isso
+                            sempre podemos treinar o corpo para os comportamentos que desejamos, seja na
+                            busca de recompensas, numa dieta, num esporte ou nos estudos. A
+                            neuroplasticidade está sempre lá.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="secao-musica" class="secao-tela secao-beneficio">
+            <div class="secao-conteudo">
+                <div class="grade-beneficio">
+                    <div class="titulo-beneficio">
+                        <span class="secao-rotulo">Benefício 05</span>
+                        <h2>Música</h2>
+                    </div>
+                    <article class="card-neuro descricao-beneficio">
+                        <p>
+                            A música, o canto e os instrumentos têm grande influência no estado mental:
+                            liberam dopamina e serotonina e trazem a sensação de bem-estar. Quando percebo
+                            que consegui cantar ou tocar certo, o cérebro recebe esse retorno na hora, e
+                            esse feedback constante me motiva a continuar praticando e cultivando esse
+                            estado mental.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
 
     </main>
 </body>
