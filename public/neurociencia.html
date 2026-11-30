@@ -243,7 +243,103 @@
             </div>
         </section>
 
+        <section id="secao-inspiracoes" class="secao-tela secao-beneficio">
+            <div class="secao-conteudo">
+                <div class="titulo-inspiracoes">
+                    <span class="secao-rotulo">Inspirações</span>
+                    <h2>Quem me apresentou ao cérebro</h2>
+                    <p>
+                        Com eles entendi o funcionamento do cérebro em situações específicas, criei
+                        consciência da mente e do corpo e desenvolvi técnicas para lidar melhor com várias
+                        situações. Conhecer o cérebro é como ter o manual do próprio corpo humano.
+                    </p>
+                </div>
+
+                <div class="slide-inspiracoes">
+                    <button class="seta-slide" type="button" aria-label="Pessoa anterior" onclick="voltarPessoa()">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <div id="cards_inspiracoes">
+                        <div class="card-pessoa">
+                            <img src="assets/imgs/inspiracoes/rafael-gratta.jpg" alt="Rafael Gratta">
+                            <h3>Rafael Gratta</h3>
+                            <span class="area-pessoa">Médico</span>
+                            <p>
+                                Me mostrou como sono, alimentação, exercício e hormônios trabalham juntos
+                                no cérebro, e que cuidar do corpo é a base para ter foco, disposição e
+                                equilíbrio emocional.
+                            </p>
+                        </div>
+
+                        <div class="card-pessoa">
+                            <img src="assets/imgs/inspiracoes/marcos-lacerda.jpg" alt="Marcos Lacerda">
+                            <h3>Marcos Lacerda</h3>
+                            <span class="area-pessoa">Psicólogo</span>
+                            <p>
+                                Me ajudou a entender as emoções e o comportamento, a olhar com mais
+                                consciência para os meus pensamentos e a lidar melhor com a ansiedade e
+                                com as relações do dia a dia.
+                            </p>
+                        </div>
+
+                        <div class="card-pessoa">
+                            <img src="assets/imgs/inspiracoes/pedro-calabrez.jpg" alt="Pedro Calabrez">
+                            <h3>Pedro Calabrez</h3>
+                            <span class="area-pessoa">Neurocientista</span>
+                            <p>
+                                Me apresentou como o cérebro decide, presta atenção e cria memórias, e
+                                como os vieses e as emoções influenciam nossas escolhas, mostrando que
+                                conhecer o cérebro ajuda a viver melhor.
+                            </p>
+                        </div>
+                    </div>
+
+                    <button class="seta-slide" type="button" aria-label="Próxima pessoa" onclick="avancarPessoa()">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
     </main>
+
+    <script>
+        var cardsPessoas = document.getElementsByClassName('card-pessoa');
+        var cardAtual = 0;
+
+        function mostrarPessoa() {
+            for (var i = 0; i < cardsPessoas.length; i++) {
+                if (i == cardAtual) {
+                    cardsPessoas[i].style.display = 'flex';
+                } else {
+                    cardsPessoas[i].style.display = 'none';
+                }
+            }
+        }
+
+        function avancarPessoa() {
+            cardAtual = cardAtual + 1;
+
+            if (cardAtual == cardsPessoas.length) {
+                cardAtual = 0;
+            }
+
+            mostrarPessoa();
+        }
+
+        function voltarPessoa() {
+            cardAtual = cardAtual - 1;
+
+            if (cardAtual < 0) {
+                cardAtual = cardsPessoas.length - 1;
+            }
+
+            mostrarPessoa();
+        }
+
+        mostrarPessoa();
+    </script>
 </body>
 
 </html>

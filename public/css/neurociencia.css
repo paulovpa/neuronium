@@ -479,6 +479,93 @@ main.neurociencia {
 }
 
 /* -----------------------------
+|  SEÇÃO INSPIRAÇÕES (SLIDE)     |
+--------------------------------*/
+
+/* título, rótulo e frase de abertura centralizados acima do slide */
+.titulo-inspiracoes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+}
+
+/* seta da esquerda, card no meio e seta da direita */
+.slide-inspiracoes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(16px, 4vw, 48px);
+}
+
+/* o card tem largura fixa para as setas não mudarem de lugar ao trocar de pessoa;
+   o display (flex ou none) é trocado pelo script da página */
+.card-pessoa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 420px;
+    max-width: 100%;
+    padding: 32px;
+    border: 1px solid rgba(122, 90, 46, 0.4);
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.35);
+    text-align: center;
+}
+
+/* foto retangular no topo do card, igual aos cards da página A Conexão:
+   a margem negativa anula o padding do card e a foto encosta nas bordas;
+   o object-fit corta a foto sem achatar */
+.card-pessoa img {
+    margin: -32px -32px 8px;
+    width: calc(100% + 64px);
+    height: 220px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--titulo-primaria-light);
+    border-radius: 20px 20px 0px 0px;
+}
+
+.card-pessoa h3 {
+    font-family: 'Playfair Display', Helvetica, sans-serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 28px;
+    color: var(--elem-secundaria);
+}
+
+/* a área (médico, psicólogo, neurocientista) no mesmo estilo do rótulo das seções */
+.area-pessoa {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #7A5A2E;
+}
+
+/* setas iguais às do carrossel de filmes do Universo Mágico */
+.seta-slide {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--titulo-primaria-light);
+    border-radius: 50%;
+    background-color: var(--fundo-secundario);
+    color: var(--titulo-primaria-light);
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.seta-slide:hover {
+    background-color: var(--elem-secundaria);
+}
+
+/* -----------------------------
 |  NAVEGAÇÃO                     |
 --------------------------------*/
 
