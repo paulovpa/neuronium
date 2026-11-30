@@ -183,6 +183,34 @@ main {
     display: block;
 }
 
+/* Enquadramento das fotos: o object-fit mostra por padrão o meio da foto (50% 50%).
+   O segundo número sobe ou desce o corte para os rostos aparecerem no card:
+   0% mostra o topo da foto e 100% mostra a parte de baixo. */
+.foto-evento-1 {
+    object-position: 50% 20%;
+}
+
+/* a cabeça já está no limite de cima da foto, então o corte vai até o topo */
+.foto-evento-4 {
+    object-position: 50% 0%;
+}
+
+.foto-evento-5 {
+    object-position: 50% 35%;
+}
+
+.foto-evento-7 {
+    object-position: 50% 40%;
+}
+
+.foto-evento-9 {
+    object-position: 50% 35%;
+}
+
+.foto-evento-11 {
+    object-position: 50% 15%;
+}
+
 /* Espaço reservado enquanto eu não coloco a imagem */
 .imagem-vazia {
     width: 100%;
