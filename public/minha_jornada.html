@@ -96,10 +96,6 @@
 
             <div id="jornada">
 
-                <!-- A linha dourada é desenhada pelo CSS (#linha_tempo::before).
-                     Apresentam 10 eventos, onde são visualizados 2 por tela.
-                     O JavaScript coloca os textos dentro dos ids. -->
-
                 <div id="linha_tempo">
 
                 <section class="tela-jornada">
@@ -294,6 +290,27 @@
 
                 </section>
 
+                <!-- EVENTO 11 -->
+                <section class="tela-jornada">
+
+                    <div class="evento evento-esquerda">
+                        <div class="card-jornada">
+                            <h2 id="titulo_evento_11"></h2>
+                            <div class="subtitulo-jornada">
+                                <h3 id="subtitulo_evento_11"></h3>
+                                <span class="separador">·</span>
+                                <h3 id="ano_evento_11"></h3>
+                            </div>
+                            <p id="desc_evento_11"></p>
+                        </div>
+                        <span class="pomo"></span>
+                        <div class="card-jornada-imagem">
+                            <span class="imagem-vazia"><i class="fa-regular fa-image"></i>Espaço para a imagem do evento 11</span>
+                        </div>
+                    </div>
+
+                </section>
+
                 </div>
             </div>
             <button id="botao_jornada">
@@ -307,24 +324,17 @@
 
 </html>
     <script>
-        /* ==========================================================
-           DADOS DA LINHA DO TEMPO (vetores)
-           Cada vetor tem o mesmo nome de uma coluna da tabela 'evento'.
-           A posição [0] de todos os vetores é o evento 1,
-           a posição [1] é o evento 2, e assim por diante até o 10.
-           Por enquanto são dados de demonstração. Quando a API web-data-viz
-           estiver pronta, ela só vai precisar preencher estes vetores.
-           ========================================================== */
 
-        var idEvento = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+        var idEvento = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 
         var tituloEvento = [
             'Era uma vez...',
             'A imaginação tomou conta',
             'O dispositivo mágico',
-            'O livro emprestado',
-            'A primeira releitura',
             'Magia em família',
+            'O óculos',
+            'Reassistindo do zero',
+            'A magia no jogo',
             'O momento difícil',
             'A descoberta da neurociência',
             'A saga com outros olhos',
@@ -335,28 +345,30 @@
             'Aos 6 anos',
             'O fascínio pelo universo',
             'O presente do mago',
-            'Um presente de um amigo',
-            'Entendendo os detalhes',
             'Os três bruxos',
+            'Óculos novo, apelido novo',
+            'Maratona de final de semana',
+            'Desbloqueei o castelo',
             'Onde busquei força',
             'Um vídeo mudou tudo',
             'A magia tem explicação',
-            'Minha formação'
+            'Tudo está conectado'
         ];
 
-        var anoEvento = ['2007', '2008', '2010', '2012', '2014', '2015', '2024', '2025', '2026', '2026'];
+        var anoEvento = ['2007', '2008', '2010', '2015', '2019', '2022', '2023', '2024', '2025', '2026', '2026'];
 
         var descEvento = [
-            'Um garoto que numa noite estrelada foi assistir na TV um filme de jovens bruxos que estudavam num castelo onde qualquer ideia poderia se tornar realidade...esse garoto era ninguém mais, ninguém menos que... eu, Paulo.',
+            'Um garoto que numa noite foi assistir na TV um filme de jovens bruxos que estudavam num castelo onde qualquer ideia poderia se tornar realidade...esse garoto era ninguém mais, ninguém menos que... eu, Paulo.',
             'De tanto gostar dos filmes, fiquei fascinado pelo grande castelo que não parecia ter fim, pelos inúmeros feitiços e a criatividade que existia nesse mundo.',
             'O ano era 2010, e mais um lançamento da saga enchia meu peito de alegria, e dessa vez eu queria assistir sempre que desse vontade, e para isso eu recorri ao meu grande mentor, meu pai, para ter acesso a magia do DVD.',
-            'O livro que um amigo me emprestou e que eu não consegui largar.',
-            'Ao reassistir, comecei a perceber detalhes que tinham passado despercebidos.',
-            'As festas de final de ano com meus primos, brincavamos que eramos bruxos',
-            'Um período difícil da minha vida e como a história me ajudou a seguir em frente.',
-            'O primeiro contato com a neurociência comportamental e o que mudou em mim.',
-            'Quando percebi que muitas "magias" da saga têm uma explicação no cérebro.',
-            'A ideia de juntar as duas paixões em um site para as pessoas próximas.'
+            'As festas de final de ano com meus primos, brincavamos que eramos bruxos, com vassouras e varinhas de artifício',
+            'Eu precisava comprar uma armação de óculos nova, e fiquei motivado a comprar uma armação redonda, e a partir dali meus amigos me apelidaram de Harry Potter',
+            'Tirei um final de semana inteiro para assistir todos os filmes, comecei a perceber detalhes que tinham passado despercebidos.',
+            'Um dos maiores lançamentos de todos os tempos, eu não acreditava que agora eu poderia explorar Hogwarts de ponta a ponta, foi um dos maiores marcos que tive com Harry Potter',
+            'Um "evento canônico" na vida de todo adulto aconteceu na minha vida também, aconteceram várias mudanças ao mesmo tempo, e foi nessa fase onde recorri ao conhecimento da mente',
+            'Através do Pedro Calabrez e Rafael Gratta tive o primeiro contato com a neurociência, a partir dali eu tive consciência de tudo que eu vinha fazendo errado a vida toda, foi um divisor de águas na minha jornada.',
+            'Foi quando percebi que muitas "magias" e artefatos da saga têm uma explicação no cérebro, então consegui criar paralelos e analogias curiosas juntando os dois temas, tudo está conectado',
+            'Tive a ideia de criar a conexão entre as duas paixões em um lugar só, para compartilhar com as pessoas que desejam ter consciência do poder do cérebro.'
         ];
 
 
