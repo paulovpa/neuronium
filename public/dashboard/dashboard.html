@@ -130,7 +130,7 @@
 
         <section id="dash_graficos">
             <div class="dash_card">
-                <button id="botao_alerta" onclick="abrirDica()">
+                <button id="botao_alerta" class="escondido" onclick="abrirDica()">
                     <i class="fa-solid fa-triangle-exclamation"></i>
                     <span id="alerta_taxa">45%</span> - Ver dica
                 </button>
@@ -395,6 +395,64 @@
                 derrotas = Number(resumo.derrotas);
 
                 desenharGraficoResultado();
+                verificarAlerta();
+            })
+            .catch(function (erro) {
+                console.log(erro);
+            });
+    }
+
+
+    function verificarAlerta() {
+        let totalPartidas = vitorias + derrotas;
+
+        if (totalPartidas < 3 || vitorias / totalPartidas * 100 >= 70) {
+            botao_alerta.classList.add("escondido");
+            fecharDica();
+            return;
+        }
+
+        let taxa = Math.round(vitorias / totalPartidas * 100);
+        alerta_taxa.innerHTML = `${taxa}%`;
+        dica_taxa.innerHTML = `${taxa}%`;
+
+        fetch(`/dashboard/ranking/${sessionStorage.ID_USUARIO}${montarFiltro()}`)
+            .then(function (resposta) {
+                if (!resposta.ok) {
+                    throw "Erro ao buscar o ranking para o alerta: " + resposta.status;
+                }
+                if (resposta.status == 204) {
+                    return [];
+                }
+                return resposta.json();
+            })
+            .then(function (viloes) {
+                if (viloes.length == 0) {
+                    return;
+                }
+
+
+                let piorVilao = viloes[0];
+                let piorTaxa = Number(viloes[0].vitorias) / viloes[0].duelos;
+
+                for (let i = 1; i < viloes.length; i++) {
+                    let taxaVilao = Number(viloes[i].vitorias) / viloes[i].duelos;
+
+                    if (taxaVilao < piorTaxa) {
+                        piorVilao = viloes[i];
+                        piorTaxa = taxaVilao;
+                    } else if (taxaVilao == piorTaxa && viloes[i].duelos > piorVilao.duelos) {
+                        piorVilao = viloes[i];
+                    }
+                }
+
+                dica_vilao_nome.innerHTML = piorVilao.vilao;
+                dica_vilao_numeros.innerHTML = `${piorVilao.vitorias} vitórias em ${piorVilao.duelos} duelos`;
+                dica_descricao.innerHTML = piorVilao.descricao;
+                dica_link_nome.innerHTML = piorVilao.vilao;
+                dica_link.href = `dashboard_vilao.html${montarFiltro()}&idVilao=${piorVilao.idVilao}`;
+
+                botao_alerta.classList.remove("escondido");
             })
             .catch(function (erro) {
                 console.log(erro);
