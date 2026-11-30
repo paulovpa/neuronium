@@ -293,45 +293,56 @@ main {
 |  AGRADECIMENTOS                |
 --------------------------------*/
 
-/* última tela da jornada, fora da linha do tempo (a linha dourada não passa por ela);
-   ela também "encaixa" na rolagem, igual às telas dos eventos */
-.tela-agradecimentos {
-    height: var(--altura-tela);
-    scroll-snap-align: start;
+/* seção do quadro: vai de uma borda à outra da tela (a margem negativa anula o padding de 20px do main)
+   e usa o mesmo fundo da primeira seção da página de neurociência */
+.secao-quadro {
     display: flex;
-    align-items: center;
     justify-content: center;
-    padding: 4vh 2vw;
+    margin: 3vh -20px 0 -20px;
+    padding: 6vh 2vw;
+    background: linear-gradient(180deg, var(--fundo-secundario), #1C2B40 65%);
 }
 
-/* painel escuro, no mesmo tom dos cards dos eventos */
-.card-agradecimentos {
+/* quadro com o meu retrato; a altura usa vh para caber na tela em 1920x1080 e 1280x720 */
+.quadro-agradecimentos {
+    display: block;
+    height: 80vh;
+    width: auto;
+    max-width: 100%;
+}
+
+/* seção de agradecimentos em fundo bege, também de uma borda à outra;
+   a margem de baixo anula o padding do main para o bege ir até o fim da página */
+.tela-agradecimentos {
+    scroll-snap-align: start;
+    display: flex;
+    justify-content: center;
+    margin: 0 -20px -20px -20px;
+    padding: 8vh 2vw;
+    background: var(--fundo-primario);
+}
+
+.conteudo-agradecimentos {
     width: 100%;
-    max-height: 100%;
-    overflow-y: auto; /* se a tela for baixa, a lista rola dentro do painel */
-    scrollbar-width: none;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 1.5vh;
-    padding: 4vh 3vw;
-    background-color: #1C2B40;
-    border-radius: 20px;
-    box-shadow: 0 6px 18px rgba(1, 14, 22, 0.25);
     text-align: center;
 }
 
-.card-agradecimentos h2 {
+/* no fundo bege os textos usam os tons escuros da paleta para continuarem legíveis */
+.conteudo-agradecimentos h2 {
     font-family: 'Playfair Display', serif;
     font-style: italic;
     font-weight: 600;
     font-size: clamp(26px, 4.5vh, 48px);
-    color: var(--titulo-primaria-light);
+    color: var(--elem-secundaria);
 }
 
 .descricao-agradecimentos {
     font-size: clamp(14px, 2vh, 20px);
-    color: var(--elem-primaria-hover);
+    color: var(--elem-secundaria);
     margin-bottom: 2vh;
 }
 
@@ -343,12 +354,13 @@ main {
     gap: 6vw;
 }
 
+/* o dourado claro some no bege, então o título do grupo usa o dourado mais escuro */
 .grupo-agradecimentos h3 {
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: var(--titulo-primaria-light);
+    color: #7A5A2E;
     margin-bottom: 1.5vh;
 }
 
@@ -363,7 +375,7 @@ main {
 
 .grupo-agradecimentos li {
     font-size: clamp(13px, 1.9vh, 19px);
-    color: var(--titulo-secundaria);
+    color: var(--elem-secundaria);
 }
 
 /* -----------------------------
@@ -462,9 +474,21 @@ main {
         font-size: 20px;
     }
 
-    /* agradecimentos: os grupos ficam um embaixo do outro e o painel rola por dentro */
+    /* no celular o main tem 10px de padding, então as seções usam -10px para ir de borda a borda */
+    .secao-quadro {
+        margin: 3vh -10px 0 -10px;
+    }
+
+    /* o quadro acompanha a largura da tela, sem passar da altura */
+    .quadro-agradecimentos {
+        height: auto;
+        max-height: 70vh;
+    }
+
+    /* agradecimentos: os grupos ficam um embaixo do outro */
     .tela-agradecimentos {
-        padding: 20px 4px 96px 4px;
+        margin: 0 -10px -10px -10px;
+        padding: 40px 20px;
     }
 
     .grade-agradecimentos {
