@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neuronium | Dashboard do Vilão</title>
+    <script src="../js/sessao.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="./../css/global.css">
+    <link rel="stylesheet" href="./../css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <nav id="menu_lateral">
+        <div id="menu_conteudo">
+            <div id="logo_nome">
+                <h1>Neuronium</h1>
+            </div>
+            <div id="usuario">
+                <img src="./../assets/imgs/avatar_01.jpeg" id="usuario_avatar" alt="Avatar">
+
+                <p id="usuario_infos">
+                    <span class="item-descricao">
+                        Paulo
+                    </span>
+                    <span class="item-descricao">
+                        Mago Soberano
+                    </span>
+                </p>
+            </div>
+
+            <ul id="menu_itens">
+                <li class="menu-item">
+                    <a href="../index.html">
+                        <i class="fa-solid fa-house"></i>
+                        <span class="item-descricao">
+                            Início
+                        </span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="../game/game.html">
+                        <i class="fa-brands fa-fort-awesome"></i>
+                        <span class="item-descricao">
+                            Mentalis Game
+                        </span>
+                    </a>
+                </li>
+                <li class="menu-item active">
+                    <a href="../dashboard/dashboard.html">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span class="item-descricao">
+                            Dashboard
+                        </span>
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+
+        <div id="logout">
+            <button id="botao_logout" onclick="limparSessao()">
+                <span>
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <span class="item-descricao">
+                        Logout
+                    </span>
+                </span>
+            </button>
+        </div>
+
+    </nav>
+
+    <main id="dash_vilao">
+
+        <div id="vilao_cabecalho">
+            <img id="vilao_imagem" src="../assets/game/vilao.gif" alt="Vilão">
+
+            <div id="vilao_titulos">
+                <h1 id="vilao_nome">Carregando...</h1>
+                <h2 id="vilao_periodo">Período: -</h2>
+            </div>
+
+            <a id="botao_voltar" href="dashboard.html">
+                <i class="fa-solid fa-arrow-left"></i>
+                Voltar
+            </a>
+        </div>
+
+        <section id="dash_kpis">
+            <div class="dash_card">
+                <span class="dash_card_titulo">Duelos</span>
+                <span class="dash_card_valor" id="kpi_duelos">-</span>
+            </div>
+            <div class="dash_card">
+                <span class="dash_card_titulo">Vitórias</span>
+                <span class="dash_card_valor" id="kpi_vitorias">-</span>
+            </div>
+            <div class="dash_card">
+                <span class="dash_card_titulo">Tempo médio de partida</span>
+                <span class="dash_card_valor" id="kpi_tempo_medio">-</span>
+            </div>
+        </section>
+
+        <section id="dash_graficos">
+            <div class="dash_card">
+                <span class="dash_card_titulo">Vitórias × derrotas contra o vilão</span>
+                <canvas id="grafico_resultado_vilao"></canvas>
+            </div>
+            <div class="dash_card">
+                <span class="dash_card_titulo">Feitiços usados contra o vilão</span>
+                <canvas id="grafico_feiticos_vilao"></canvas>
+            </div>
+        </section>
+    </main>
+</body>
+
+<script>
+
+    let parametrosUrl = new URLSearchParams(window.location.search);
+
+    let idVilao = Number(parametrosUrl.get("idVilao"));
+    let periodoSelecionado = parametrosUrl.get("periodo") || "todos";
+    let dataSelecionada = parametrosUrl.get("data") || "";
+
+    let vitorias = 0;
+    let derrotas = 0;
+
+    function montarFiltro() {
+        return `?periodo=${periodoSelecionado}&data=${dataSelecionada}`;
+    }
+
+    function textoDoPeriodo() {
+        if (periodoSelecionado == "hoje") {
+            return "Hoje";
+        } else if (periodoSelecionado == "7") {
+            return "Últimos 7 dias";
+        } else if (periodoSelecionado == "15") {
+            return "Últimos 15 dias";
+        } else if (periodoSelecionado == "30") {
+            return "Últimos 30 dias";
+        } else if (periodoSelecionado == "dia") {
+            let partes = dataSelecionada.split("-");
+            return `${partes[2]}/${partes[1]}/${partes[0]}`;
+        } else {
+            return "Todo o período";
+        }
+    }
+
+    function buscarResumoVilao() {
+        fetch(`/dashboard/vilao/${sessionStorage.ID_USUARIO}/${idVilao}${montarFiltro()}`)
+            .then(function (resposta) {
+                if (resposta.status == 404) {
+                    window.location.href = "dashboard.html";
+                    return null;
+                }
+                if (!resposta.ok) {
+                    throw "Erro ao buscar o resumo do vilão: " + resposta.status;
+                }
+                return resposta.json();
+            })
+            .then(function (resumo) {
+                if (resumo == null) {
+                    return;
+                }
+
+                vilao_nome.innerHTML = resumo.vilao;
+                vilao_imagem.src = resumo.imagem;
+                vilao_imagem.alt = resumo.vilao;
+
+                kpi_duelos.innerHTML = resumo.duelos;
+                kpi_vitorias.innerHTML = resumo.vitorias;
+                kpi_tempo_medio.innerHTML = resumo.tempoMedio;
+
+                vitorias = Number(resumo.vitorias);
+                derrotas = Number(resumo.derrotas);
+
+                if (resumo.duelos == 0) {
+                    vilao_periodo.innerHTML = `Período: ${textoDoPeriodo()} - nenhum duelo contra este vilão neste período`;
+                } else {
+                    vilao_periodo.innerHTML = `Período: ${textoDoPeriodo()}`;
+                }
+
+                desenharGraficoResultado();
+            })
+            .catch(function (erro) {
+                console.log(erro);
+                vilao_nome.innerHTML = "Não foi possível carregar o vilão";
+            });
+    }
+
+    function buscarFeiticosContraVilao() {
+        fetch(`/dashboard/vilao/${sessionStorage.ID_USUARIO}/${idVilao}/feiticos${montarFiltro()}`)
+            .then(function (resposta) {
+                if (!resposta.ok) {
+                    throw "Erro ao buscar os feitiços contra o vilão: " + resposta.status;
+                }
+                if (resposta.status == 204) {
+                    return [];
+                }
+                return resposta.json();
+            })
+            .then(function (feiticos) {
+                desenharGraficoFeiticos(feiticos);
+            })
+            .catch(function (erro) {
+                console.log(erro);
+            });
+    }
+
+
+    function desenharGraficoResultado() {
+        new Chart(grafico_resultado_vilao, {
+            type: "doughnut",
+            data: {
+                labels: ["Vitórias", "Derrotas"],
+                datasets: [{
+                    data: [vitorias, derrotas],
+                    backgroundColor: ["#315B46", "#702D3C"]
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: { position: "bottom" }
+                }
+            }
+        });
+    }
+
+    function desenharGraficoFeiticos(feiticos) {
+        let nomes = [];
+        let quantidades = [];
+        let cores = [];
+
+        for (let i = 0; i < feiticos.length; i++) {
+            nomes.push([feiticos[i].feitico, feiticos[i].tipo]);
+            quantidades.push(Number(feiticos[i].vezesUsado));
+
+            if (feiticos[i].tipo == "ataque") {
+                cores.push("#1C2B40");
+            } else if (feiticos[i].tipo == "utilidade") {
+                cores.push("#D9B27D");
+            } else {
+                cores.push("#702D3C");
+            }
+        }
+
+        new Chart(grafico_feiticos_vilao, {
+            type: "bar",
+            data: {
+                labels: nomes,
+                datasets: [{
+                    label: "Vezes usado",
+                    data: quantidades,
+                    backgroundColor: cores,
+                    borderRadius: 8,
+                    maxBarThickness: 80
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { precision: 0 }
+                    }
+                }
+            }
+        });
+    }
+
+    if (Number.isInteger(idVilao) && idVilao > 0) {
+        buscarResumoVilao();
+        buscarFeiticosContraVilao();
+    } else {
+        window.location.href = "dashboard.html";
+    }
+
+</script>
+
+</html>

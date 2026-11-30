@@ -1,0 +1,700 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist+Pixel&family=VT323&display=swap');
+
+#div_game {
+    width: 1200px;
+    height: 680px;
+    margin-left: 40px;
+    display: flex;
+    justify-content: space-between;
+    padding: 60px;
+    border: 2px solid var(--elem-primaria);
+    border-radius: 20px;
+    background-image: url('../assets/game/backgrounds/mountain-night.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    gap: 50px;
+    position: absolute;
+}
+
+#div_area {
+    padding: 50px;
+}
+
+
+#grimorio_tela {
+    position: absolute;
+    width: 1000px;
+    height: 600px;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(46, 18, 6, 0.911);
+    border: 8px solid rgb(105, 78, 112);
+    padding: 20px;
+    z-index: 10;
+    opacity: 1;
+    transition: opacity 1s ease;
+    margin: auto;
+}
+
+#botao_grimorio_fechar img {
+    width: 50px;
+}
+
+#botao_grimorio_fechar {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    margin-right: auto;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+#grimorio_titulo h2 {
+    font-family: 'VT323', Arial, Helvetica, sans-serif;
+    font-size: 48px;
+    font-weight: 600;
+    color: white;
+}
+
+#grimorio_dica span {
+    font-family: 'VT323', Arial, Helvetica, sans-serif;
+    padding: 10px;
+    font-size: 24px;
+    font-weight: 400;
+    color: white;
+}
+
+#grimorio_dica {
+    width: 700px;
+}
+
+#grimorio_colunas {
+    display: flex;
+    gap: 30px;
+}
+
+
+#grimorio_tela p,
+#grimorio_tela span {
+    font-family: 'VT323', Arial, Helvetica, sans-serif;
+    font-weight: 300;
+    color: white;
+}
+
+#grimorio_tela h3 {
+    font-family: 'VT323', Arial, Helvetica, sans-serif;
+    font-weight: 600;
+    color: white;
+}
+
+
+.grimorio_feitico_coluna {
+    border: 6px solid rgb(204, 187, 168);
+    background-color: rgb(102, 94, 69);
+    padding: 15px;
+    gap: 10px;
+    border-radius: 10px;
+
+}
+
+.grimorio_atributos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    border-radius: 5px;
+    border: 1px solid rgba(228, 177, 111, 0.185);
+}
+
+#grimorio_tela .grimorio_bonus h3 {
+    color: rgb(150, 226, 150);
+    font-family: 'VT323', Arial, Helvetica, sans-serif;
+    font-weight: 600;
+}
+
+#grimorio_tela .grimorio_custo h3 {
+    color: rgb(247, 193, 122);
+}
+
+#grimorio_tela .grimorio_dano h3 {
+    color: rgb(247, 126, 122);
+}
+
+.grimorio_principal {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+}
+
+.grimorio_principal img {
+    align-self: center;
+    align-items: center;
+    align-content: center;
+    justify-self: center;
+    justify-content: center;
+    justify-items: center;
+}
+
+#grimorio_tela.escondido {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#botao_grimorio {
+
+    position: absolute;
+    bottom: 20px;
+    right: 60px;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 5;
+}
+
+#botao_grimorio img {
+    width: 100px;
+}
+
+#nome_grimorio {
+    font-family: 'VT323', Arial, Helvetica, sans-serif;
+    font-size: 20px;
+    font-weight: 300;
+    color: white;
+    text-transform: uppercase;
+    background-color: #e9c85e;
+    border: 3px solid #df9917;
+    padding: 5px;
+}
+
+#tela_inicio_fase {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: black;
+    border-radius: 20px;
+    z-index: 10;
+    opacity: 1;
+    transition: opacity 1s ease;
+}
+
+#tela_inicio_fase.sumindo {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#tela_final_perdeu {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 20px;
+    z-index: 10;
+}
+
+#tela_final_perdeu.escondido {
+    display: none;
+}
+
+#final_derrota {
+    width: 800px;
+    max-height: 500px;
+    padding: 20px;
+    font-family: 'VT323', Arial, Helvetica, sans-serif;
+    font-size: 40px;
+    font-weight: 400;
+    color: white;
+}
+
+#tela_final_ganhou {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 20px;
+    z-index: 10;
+}
+
+#tela_final_ganhou.escondido {
+    display: none;
+}
+
+#final_vitoria {
+    font-family: 'VT323', Arial, Helvetica, sans-serif;
+    font-size: 80px;
+    font-weight: 600;
+    color: rgb(23, 207, 79);
+}
+
+#final_detalhes {
+    width: 800px;
+    max-height: 500px;
+    padding: 20px;
+    font-family: 'VT323', Arial, Helvetica, sans-serif;
+    font-size: 40px;
+    font-weight: 400;
+    color: white;
+}
+
+#final_pontos {
+    font-family: 'VT323', Arial, Helvetica, sans-serif;
+    font-size: 40px;
+    font-weight: 400;
+    color: rgb(233, 200, 94);
+}
+
+#botao_start,
+#botao_tentar,
+#botao_avancar_fase {
+    cursor: pointer;
+    background-color: #c09507;
+    border: 8px solid #a35413;
+    padding: 10px;
+    user-select: none;
+}
+
+#botao_start span,
+#botao_tentar span,
+#botao_avancar_fase span {
+    font-family: 'VT323', Arial, Helvetica, sans-serif;
+    font-size: 80px;
+    font-weight: 600;
+    color: white;
+}
+
+#botao_start,
+#botao_seguinte,
+#botao_tentar,
+#botao_avancar_fase,
+#botao_grimorio,
+#botao_grimorio_fechar {
+    transition: transform 0.1s ease, filter 0.1s ease;
+}
+
+#botao_start:hover,
+#botao_seguinte:hover,
+#botao_tentar:hover,
+#botao_avancar_fase:hover,
+#botao_grimorio:hover,
+#botao_grimorio_fechar:hover {
+    filter: brightness(1.1);
+}
+
+#botao_start:active,
+#botao_seguinte:active,
+#botao_tentar:active,
+#botao_avancar_fase:active,
+#botao_grimorio:active,
+#botao_grimorio_fechar:active {
+    transform: scale(0.9);
+    filter: brightness(0.95);
+}
+
+#mensagem_centro {
+    font-family: 'VT323', Arial, Helvetica, sans-serif;
+    color: rgb(170, 118, 20);
+    font-size: 40px;
+    position: absolute;
+    top: 100px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    max-width: 350px;
+    max-height: 100px;
+    width: fit-content;
+    height: fit-content;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+}
+
+#img_heroi img {
+    display: block;
+    width: 500px;
+    margin-top: 90px;
+    transform: translate(-10px);
+    user-select: none;
+}
+
+#img_vilao img {
+    width: 400px;
+    max-height: 350px;
+    margin-top: 150px;
+    transform: translate(10px);
+    user-select: none;
+    position: relative;
+}
+
+#img_vilao {
+    transition: opacity 1.5s ease;
+    position: relative;
+}
+
+#img_vilao.derrotado {
+    opacity: 0;
+}
+
+#img_heroi {
+    transition: opacity 1.5s ease;
+    position: relative;
+}
+#img_heroi.derrotado {
+    opacity: 0;
+}
+
+
+
+
+
+#titulo_vilao {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+}
+
+#nome_vilao {
+    font-family: 'VT323', Arial, Helvetica, sans-serif;
+    font-size: 36px;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: white;
+}
+
+#aparencia_vilao {
+    padding: 10px;
+}
+
+#aparencia_vilao.dano {
+    filter:brightness(8);
+}
+
+#aparencia_heroi.dano {
+    filter:brightness(15);
+}
+
+
+
+.barras {
+    display: grid;
+    grid-template-columns: auto 210px;
+    column-gap: 10px;
+    row-gap: 1px;
+    align-items: center;
+    width: max-content;
+
+}
+
+.barras span,
+.barras div,
+.barras button {
+    font-family: 'VT323', Arial, Helvetica, sans-serif;
+    font-weight: 1000;
+    color: white;
+
+}
+
+.barras span {
+    font-size: 35px;
+}
+
+.barras div {
+    font-size: 20px;
+}
+
+#heroi_hp,
+#heroi_magia,
+#heroi_energia,
+#vilao_hp {
+    transition: width 0.6s ease-out, background-color 0.6s ease-out;
+}
+
+#vilao_hp.barra-cheia {
+    width: 100%;
+    height: 20px;
+    background-color: green;
+}
+
+#vilao_hp.barra-alta {
+    width: 95%;
+    height: 20px;
+    background-color: green;
+}
+
+#vilao_hp.barra-media {
+    width: 75%;
+    height: 20px;
+    background-color: rgb(150, 124, 11);
+}
+
+#vilao_hp.barra-baixa {
+    width: 50%;
+    height: 20px;
+    background-color: rgb(158, 114, 19);
+}
+
+#vilao_hp.barra-critica {
+    width: 5%;
+    height: 20px;
+    background-color: rgb(116, 30, 24);
+}
+
+
+
+#heroi_hp.barra-cheia {
+    width: 100%;
+    height: 20px;
+    background-color: green;
+}
+
+#heroi_hp.barra-alta {
+    width: 95%;
+    height: 20px;
+    background-color: green;
+}
+
+
+
+#heroi_hp.barra-media {
+    width: 75%;
+    height: 20px;
+    background-color: rgb(97, 150, 11);
+}
+
+#heroi_hp.barra-baixa {
+    width: 50%;
+    height: 20px;
+    background-color: rgb(158, 114, 19);
+}
+
+#heroi_hp.barra-critica {
+    width: 25%;
+    height: 20px;
+    background-color: rgb(116, 30, 24);
+}
+
+#heroi_hp.barra-zerada {
+    width: 5%;
+    height: 20px;
+    background-color: rgb(116, 30, 24);
+}
+
+
+
+
+#heroi_magia.barra-cheia {
+    width: 100%;
+    height: 20px;
+    background-color: rgb(12, 155, 173);
+}
+
+#heroi_magia.barra-alta {
+    width: 95%;
+    height: 20px;
+    background-color: rgb(12, 155, 173);
+}
+
+#heroi_magia.barra-media {
+    width: 75%;
+    height: 20px;
+    background-color: rgb(12, 155, 173);
+}
+
+#heroi_magia.barra-baixa {
+    width: 50%;
+    height: 20px;
+    background-color: rgb(12, 155, 173);
+}
+
+#heroi_magia.barra-critica {
+    width: 25%;
+    height: 20px;
+    background-color: rgb(12, 155, 173);
+}
+
+#heroi_magia.barra-zerada {
+    width: 5%;
+    height: 20px;
+    background-color: rgb(12, 155, 173);
+}
+
+
+
+#heroi_energia.barra-cheia {
+    width: 100%;
+    height: 20px;
+    background-color: rgb(199, 165, 16);
+}
+
+#heroi_energia.barra-alta {
+    width: 95%;
+    height: 20px;
+    background-color: rgb(199, 165, 16);
+}
+
+#heroi_energia.barra-media {
+    width: 75%;
+    height: 20px;
+    background-color: rgb(199, 165, 16);
+}
+
+#heroi_energia.barra-baixa {
+    width: 50%;
+    height: 20px;
+    background-color: rgb(199, 165, 16);
+}
+
+#heroi_energia.barra-critica {
+    width: 25%;
+    height: 20px;
+    background-color: rgb(199, 165, 16);
+}
+
+#heroi_energia.barra-zerada {
+    width: 5%;
+    height: 20px;
+    background-color: rgb(199, 165, 16);
+}
+
+.borda-hp,
+.borda-magia,
+.borda-energia {
+    width: 100%;
+    height: 24px;
+    align-self: center;
+    margin-left: 10px;
+    border: 2px solid white;
+}
+
+#vilao .barras {
+    margin-left: auto;
+    margin-right: 0px;
+}
+
+#img_balao {
+    position: absolute;
+    top: 80px;
+    right: 250px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+#img_balao img {
+    display: block;
+    width: 400px;
+    user-select: none;
+}
+
+#img_balao div {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 40px 60px 40px;
+    text-align: center;
+    z-index: 1;
+
+    font-family: 'VT323', Arial, Helvetica, sans-serif;
+    font-size: 28px;
+    color: black;
+
+}
+
+.escondido {
+    display: none;
+}
+
+#botao_seguinte {
+    position: absolute;
+    padding: 10px;
+    bottom: -10px;
+    left: 30px;
+    z-index: 2;
+    pointer-events: auto;
+    cursor: pointer;
+    background-color: rgb(231, 182, 75);
+    border: 6px solid #c09507;
+    font-family: 'VT323', Arial, Helvetica, sans-serif;
+    font-size: 22px;
+    color: rgb(253, 253, 253);
+}
+
+.feiticos_off,
+.feiticos_on {
+    position: absolute;
+    left: 60px;
+    bottom: 20px;
+    display: flex;
+    gap: 16px;
+
+}
+
+.feiticos_off>div,
+.feiticos_off>button,
+.feiticos_on>div,
+.feiticos_on>button {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    cursor: pointer;
+}
+
+
+.feiticos_off span,
+.feiticos_off button,
+.feiticos_on span,
+.feiticos_on button {
+    font-family: 'VT323', Arial, Helvetica, sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: 25px;
+    color: white;
+}
+
+.feiticos_off button,
+.feiticos_on button {
+    background: none;
+    border: none;
+    padding: 0;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+
+}
+
+.feiticos_on button:hover {
+    opacity: 1;
+}
+
+#feitico_2 img {
+    margin-bottom: 10px;
+}
+
+.feiticos_off {
+    opacity: 0.5;
+    filter: saturate(0);
+    pointer-events: none;
+}

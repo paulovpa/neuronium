@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neurociência | Neuronium</title>
+    <script src="js/sessao.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/neurociencia.css">
+
+
+    
+
+
+</head>
+
+<body class="pagina-neurociencia">
+    <nav id="menu_principal" class="header-logado">
+        <div id="menu_conteudo">
+            <div id="logo_nome">
+                <a href="index.html">
+                <h1>Neuronium</h1>
+                </a>
+            </div>
+
+            <ul id="menu_itens">
+                <li class="menu-item">
+                    <a href="universo_magico.html">
+                        <span class="item-descricao">
+                            Universo Mágico
+                        </span>
+                    </a>
+                </li>
+                <li class="menu-item active">
+                    <a href="neurociencia.html">
+                        <span class="item-descricao">
+                            Neurociência
+                        </span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="minha_jornada.html">
+                        <span class="item-descricao">
+                            Jornada
+                        </span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="a_conexao.html">
+                        <span class="item-descricao">
+                            A Conexão
+                        </span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="palacio_mental.html">
+                        <span class="item-descricao">
+                            Palácio Mental
+                        </span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div id="menu_acesso">
+            <ul>
+                <li class="menu-item jogar">
+                    <a href="game/game.html">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span class="item-descricao">
+                            Jogar
+                        </span>
+                    </a>
+                </li>
+                <li class="menu-item sair">
+                    <button id="botao_logout" type="button" onclick="limparSessao()">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span class="item-descricao">
+                            Sair
+                        </span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <main class="neurociencia">
+        <section id="secao-neuronios" class="secao-tela tom-roxo">
+            <div class="secao-conteudo">
+                <div class="grade-neuro">
+                    <div class="painel-quadro" id="painel-neurociencia">
+                        <img src="assets/imgs/cerebro-no-papel.png">
+                    </div>
+
+                    <div class="coluna-neuro">
+                        <div class="titulo-neuro">
+                            <span class="secao-rotulo">Neurociência</span>
+                            <h2>Bilhões de neurônios <br> se conversam e criam <br>quem você é</h2>
+                        </div>
+                        <article class="card-neuro">
+                            <p>
+                                Ao acordar, escolher o que comer,
+                                lembrar de um compromisso, estudar ou praticar algum esporte, o cérebro está
+                                trabalhando. <br><br> Conhecer como ele funciona é um primeiro passo para cuidar
+                                melhor dele, lidar com adversidades, promover o sentimento de bem-estar e
+                                alcançar nossos objetivos de vida.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="secao-pavlov" class="secao-tela">
+            <div class="secao-conteudo">
+
+                <article class="card-neuro" id="card-pavlov">
+                    <div class="texto-pavlov">
+                        <h2>Ivan Pavlov e o Condicionamento Clássico</h2>
+                        <p>
+                            A neurociência comportamental estuda como o cérebro e o sistema nervoso
+                            se relacionam com o que sentimos, aprendemos e fazemos. Um de seus grandes
+                            marcos veio na década de 1890, quando o fisiologista russo Ivan Pavlov
+                            percebeu que cães passavam a salivar só de ouvir um som que antecedia a
+                            comida: era o condicionamento clássico, a prova de que o cérebro aprende
+                            por associação a sons, imagens e experiências passadas.
+                            O termo "neurociência" se consolidou nos anos 1960.
+                        </p>
+                        <span class="marco-neuro">Década de 1890 · Ivan Pavlov · Condicionamento clássico</span>
+                    </div>
+                    <img class="quadro-pavlov" src="assets/imgs/album/quadro-ivan-pavlov.png" alt="Quadro de Ivan Pavlov">
+                </article>
+
+            </div>
+        </section>
+
+        <section id="secao-atividades" class="secao-tela secao-beneficio">
+            <div class="secao-conteudo">
+                <div class="grade-beneficio">
+                    <div class="titulo-beneficio">
+                        <span class="secao-rotulo">Benefício 01</span>
+                        <h2>Atividades Físicas</h2>
+                    </div>
+                    <article class="card-neuro descricao-beneficio">
+                        <p>
+                            A neurociência me ajudou a entender o que acontece no cérebro durante a
+                            musculação e a corrida. A endorfina diminui a sensação de dor e cansaço, a
+                            dopamina traz a satisfação de cumprir o treino e a serotonina melhora o humor
+                            e a disposição ao longo do dia. Esse bem-estar depois do exercício virou uma
+                            âncora: a disciplina que construo no treino passa a me sustentar também nos
+                            estudos, no trabalho e nas outras áreas da vida.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="secao-estudos" class="secao-tela secao-beneficio lado-invertido">
+            <div class="secao-conteudo">
+                <div class="grade-beneficio">
+                    <div class="titulo-beneficio">
+                        <span class="secao-rotulo">Benefício 02</span>
+                        <h2>Estudos</h2>
+                    </div>
+                    <article class="card-neuro descricao-beneficio">
+                        <p>
+                            Entendi como o cérebro guarda e consolida memórias, e isso mudou o meu jeito
+                            de estudar. Regular o sono, já que é dormindo que o cérebro organiza o que
+                            aprendeu durante o dia; usar técnicas de memorização; escrever os conceitos
+                            com as minhas palavras; verbalizar o conteúdo enquanto aprendo; e tirar todas
+                            as dúvidas, sem deixar lacunas. Nos idiomas, uso a técnica de shadowing:
+                            repetir o áudio junto com o falante nativo, o que liga as áreas de escuta e de
+                            fala do cérebro e treina pronúncia e ritmo ao mesmo tempo. Cada repetição
+                            reforça os caminhos neurais, e o que era difícil passa a sair com naturalidade.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="secao-relacionamentos" class="secao-tela secao-beneficio">
+            <div class="secao-conteudo">
+                <div class="grade-beneficio">
+                    <div class="titulo-beneficio">
+                        <span class="secao-rotulo">Benefício 03</span>
+                        <h2>Relacionamentos</h2>
+                    </div>
+                    <article class="card-neuro descricao-beneficio">
+                        <p>
+                            A neurociência me ajudou a entender as relações humanas pelo que acontece no
+                            cérebro. A gratidão ativa o sistema de recompensa e fortalece os vínculos;
+                            manter as amizades com contato frequente cria conexões duradouras; o cérebro
+                            reage à linguagem corporal antes mesmo das palavras, então um olhar ou um gesto
+                            mudam a forma como somos recebidos. E a confiança nasce do reforço positivo:
+                            quando estamos com pessoas de quem gostamos, o cérebro libera serotonina e
+                            associa aquela companhia ao bem-estar.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="secao-habitos" class="secao-tela secao-beneficio lado-invertido">
+            <div class="secao-conteudo">
+                <div class="grade-beneficio">
+                    <div class="titulo-beneficio">
+                        <span class="secao-rotulo">Benefício 04</span>
+                        <h2>Hábitos</h2>
+                    </div>
+                    <article class="card-neuro descricao-beneficio">
+                        <p>
+                            Aprendi que repetir um hábito todos os dias, de 21 a 66 dias e de forma bem
+                            sustentada, faz com que ele comece a se tornar natural. É um dos exemplos da
+                            neuroplasticidade: o cérebro se reorganiza conforme o que praticamos. Por isso
+                            sempre podemos treinar o corpo para os comportamentos que desejamos, seja na
+                            busca de recompensas, numa dieta, num esporte ou nos estudos. A
+                            neuroplasticidade está sempre lá.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="secao-musica" class="secao-tela secao-beneficio">
+            <div class="secao-conteudo">
+                <div class="grade-beneficio">
+                    <div class="titulo-beneficio">
+                        <span class="secao-rotulo">Benefício 05</span>
+                        <h2>Música</h2>
+                    </div>
+                    <article class="card-neuro descricao-beneficio">
+                        <p>
+                            A música, o canto e os instrumentos têm grande influência no estado mental:
+                            liberam dopamina e serotonina e trazem a sensação de bem-estar. Quando percebo
+                            que consegui cantar ou tocar certo, o cérebro recebe esse retorno na hora, e
+                            esse feedback constante me motiva a continuar praticando e cultivando esse
+                            estado mental.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="secao-inspiracoes" class="secao-tela secao-beneficio">
+            <div class="secao-conteudo">
+                <div class="titulo-inspiracoes">
+                    <span class="secao-rotulo">Inspirações</span>
+                    <h2>Quem me apresentou ao cérebro</h2>
+                    <p>
+                        Com eles entendi o funcionamento do cérebro em situações específicas, criei
+                        consciência da mente e do corpo e desenvolvi técnicas para lidar melhor com várias
+                        situações. Conhecer o cérebro é como ter o manual do próprio corpo humano.
+                    </p>
+                </div>
+
+                <div class="slide-inspiracoes">
+                    <button class="seta-slide" type="button" aria-label="Pessoa anterior" onclick="voltarPessoa()">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <div id="cards_inspiracoes">
+                        <div class="card-pessoa">
+                            <img src="assets/imgs/inspiracoes/rafael-gratta.jpg" alt="Rafael Gratta">
+                            <h3>Rafael Gratta</h3>
+                            <span class="area-pessoa">Médico</span>
+                            <p>
+                                Me mostrou como sono, alimentação, exercício e hormônios trabalham juntos
+                                no cérebro, e que cuidar do corpo é a base para ter foco, disposição e
+                                equilíbrio emocional.
+                            </p>
+                        </div>
+
+                        <div class="card-pessoa card-marcos">
+                            <img src="assets/imgs/inspiracoes/marcos-lacerda.jpg" alt="Marcos Lacerda">
+                            <h3>Marcos Lacerda</h3>
+                            <span class="area-pessoa">Psicólogo</span>
+                            <p>
+                                Me ajudou a entender as emoções e o comportamento, a olhar com mais
+                                consciência para os meus pensamentos e a lidar melhor com a ansiedade e
+                                com as relações do dia a dia.
+                            </p>
+                        </div>
+
+                        <div class="card-pessoa card-pedro">
+                            <img src="assets/imgs/inspiracoes/pedro-calabrez.jpg" alt="Pedro Calabrez">
+                            <h3>Pedro Calabrez</h3>
+                            <span class="area-pessoa">Neurocientista</span>
+                            <p>
+                                Me apresentou como o cérebro decide, presta atenção e cria memórias, e
+                                como os vieses e as emoções influenciam nossas escolhas, mostrando que
+                                conhecer o cérebro ajuda a viver melhor.
+                            </p>
+                        </div>
+                    </div>
+
+                    <button class="seta-slide" type="button" aria-label="Próxima pessoa" onclick="avancarPessoa()">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        var cardsPessoas = document.getElementsByClassName('card-pessoa');
+        var cardAtual = 0;
+
+        function mostrarPessoa() {
+            for (var i = 0; i < cardsPessoas.length; i++) {
+                if (i == cardAtual) {
+                    cardsPessoas[i].style.display = 'flex';
+                } else {
+                    cardsPessoas[i].style.display = 'none';
+                }
+            }
+        }
+
+        function avancarPessoa() {
+            cardAtual = cardAtual + 1;
+
+            if (cardAtual == cardsPessoas.length) {
+                cardAtual = 0;
+            }
+
+            mostrarPessoa();
+        }
+
+        function voltarPessoa() {
+            cardAtual = cardAtual - 1;
+
+            if (cardAtual < 0) {
+                cardAtual = cardsPessoas.length - 1;
+            }
+
+            mostrarPessoa();
+        }
+
+        mostrarPessoa();
+    </script>
+</body>
+
+</html>

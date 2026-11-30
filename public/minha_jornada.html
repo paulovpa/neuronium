@@ -5,8 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Minha Jornada | Neuronium</title>
+    <script src="js/sessao.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
     <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/header.css">
     <link rel="stylesheet" href="css/minha_jornada.css">
     
 
@@ -14,88 +16,76 @@
 </head>
 
 <body>
-    <nav id="menu_lateral">
+    <!-- header pós-login: o nome leva ao início e os links levam às páginas de cada tema -->
+    <nav id="menu_principal" class="header-logado">
         <div id="menu_conteudo">
             <div id="logo_nome">
+                <a href="index.html">
                 <h1>Neuronium</h1>
-            </div>
-            <div id="usuario">
-                <img src="assets/imgs/avatar_01.jpeg" id="usuario_avatar" alt="Avatar">
-
-                <p id="usuario_infos">
-                    <span class="item-descricao">
-                        Paulo
-                    </span>
-                    <span class="item-descricao">
-                        Mago Soberano
-                    </span>
-                </p>
+                </a>
             </div>
 
             <ul id="menu_itens">
                 <li class="menu-item">
-                    <a href="inicio.html">
-                        <i class="fa-solid fa-house"></i>
+                    <a href="universo_magico.html">
                         <span class="item-descricao">
-                            Início
-                        </span>
-                    </a>
-                </li>
-                <li class="menu-item active">
-                    <a href="minha_jornada.html">
-                        <i class="fa-regular fa-compass"></i>
-                        <span class="item-descricao">
-                            Minha Jornada
+                            Universo Mágico
                         </span>
                     </a>
                 </li>
                 <li class="menu-item">
-                    <a href="meu_elo.html">
-                        <i class="fa-solid fa-book-bookmark"></i>
+                    <a href="neurociencia.html">
                         <span class="item-descricao">
-                            Meu Elo
+                            Neurociência
+                        </span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="minha_jornada.html">
+                        <span class="item-descricao">
+                            Jornada
+                        </span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="a_conexao.html">
+                        <span class="item-descricao">
+                            A Conexão
                         </span>
                     </a>
                 </li>
                 <li class="menu-item">
                     <a href="palacio_mental.html">
-                        <i class="fa-brands fa-fort-awesome"></i>
                         <span class="item-descricao">
                             Palácio Mental
                         </span>
                     </a>
                 </li>
-                <li class="menu-item">
-                    <a href="dashboard/dashboard.html">
-                        <i class="fa-solid fa-chart-line"></i>
+            </ul>
+        </div>
+
+        <!-- ações à direita do header -->
+        <div id="menu_acesso">
+            <ul>
+                <li class="menu-item jogar">
+                    <a href="game/game.html">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
                         <span class="item-descricao">
-                            Dashboard
+                            Jogar
                         </span>
                     </a>
                 </li>
-                <li class="menu-item">
-                    <a href="praticas.html">
-                        <i class="fa-solid fa-flask"></i>
+                <!-- o logout apaga a sessão (js/sessao.js) e volta para a index -->
+                <li class="menu-item sair">
+                    <button id="botao_logout" type="button" onclick="limparSessao()">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
                         <span class="item-descricao">
-                            Práticas
+                            Sair
                         </span>
-                    </a>
+                    </button>
                 </li>
             </ul>
-
         </div>
-
-        <div id="logout">
-            <button id="botao_logout">
-                <a href="index.html">
-                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                    <span class="item-descricao">
-                        Logout
-                    </span>
-                </a>
-            </button>
-        </div>
-
     </nav>
     <main>
 
@@ -104,10 +94,6 @@
             <div id="titulo_jornada">Minha Jornada</div>
 
             <div id="jornada">
-
-                <!-- A linha dourada é desenhada pelo CSS (#linha_tempo::before).
-                     Apresentam 10 eventos, onde são visualizados 2 por tela.
-                     O JavaScript coloca os textos dentro dos ids. -->
 
                 <div id="linha_tempo">
 
@@ -127,7 +113,7 @@
                         <span class="pomo"></span>
                         <div class="card-jornada-imagem">
 
-                            <img src="assets/imgs/harry-potter-varinha.jpg">
+                            <img class="foto-evento-1" src="assets/imgs/jornada/paulo-bebe.png">
 
                         </div>
                     </div>
@@ -145,7 +131,7 @@
                         </div>
                         <span class="pomo"></span>
                         <div class="card-jornada-imagem">
-                            <img src="assets/imgs/hogwarts-hall-wallpaper.jpg">
+                            <img src="assets/imgs/jornada/hogwarts-castelo.webp">
                         </div>
                     </div>
 
@@ -166,7 +152,7 @@
                         </div>
                         <span class="pomo"></span>
                         <div class="card-jornada-imagem">
-                            <span class="imagem-vazia"><i class="fa-regular fa-image"></i>Espaço para a imagem do evento 3</span>
+                            <img src="assets/imgs/jornada/harry-potter-hp8.jpg">
                         </div>
                     </div>
 
@@ -183,7 +169,7 @@
                         </div>
                         <span class="pomo"></span>
                         <div class="card-jornada-imagem">
-                            <span class="imagem-vazia"><i class="fa-regular fa-image"></i>Espaço para a imagem do evento 4</span>
+                            <img class="foto-evento-4" src="assets/imgs/jornada/renan-hp.png">
                         </div>
                     </div>
 
@@ -204,7 +190,7 @@
                         </div>
                         <span class="pomo"></span>
                         <div class="card-jornada-imagem">
-                            <span class="imagem-vazia"><i class="fa-regular fa-image"></i>Espaço para a imagem do evento 5</span>
+                            <img class="foto-evento-5" src="assets/imgs/jornada/paulo-oculos.jpg">
                         </div>
                     </div>
 
@@ -221,7 +207,7 @@
                         </div>
                         <span class="pomo"></span>
                         <div class="card-jornada-imagem">
-                            <span class="imagem-vazia"><i class="fa-regular fa-image"></i>Espaço para a imagem do evento 6</span>
+                            <img src="assets/imgs/jornada/harry-potter-ultimo.avif">
                         </div>
                     </div>
 
@@ -242,7 +228,7 @@
                         </div>
                         <span class="pomo"></span>
                         <div class="card-jornada-imagem">
-                            <span class="imagem-vazia"><i class="fa-regular fa-image"></i>Espaço para a imagem do evento 7</span>
+                           <img class="foto-evento-7" src="assets/imgs/jornada/hogwarts-jogo.jpg">
                         </div>
                     </div>
 
@@ -259,8 +245,7 @@
                         </div>
                         <span class="pomo"></span>
                         <div class="card-jornada-imagem">
-                            <span class="imagem-vazia"><i class="fa-regular fa-image"></i>Espaço para a imagem do evento 8</span>
-                        </div>
+                            <img src="assets/imgs/jornada/paulo_viagem.JPEG">
                     </div>
 
                 </section>
@@ -280,7 +265,7 @@
                         </div>
                         <span class="pomo"></span>
                         <div class="card-jornada-imagem">
-                            <span class="imagem-vazia"><i class="fa-regular fa-image"></i>Espaço para a imagem do evento 9</span>
+                            <img class="foto-evento-9" src="assets/imgs/jornada/paulo-social.JPEG">
                         </div>
                     </div>
 
@@ -297,18 +282,102 @@
                         </div>
                         <span class="pomo"></span>
                         <div class="card-jornada-imagem">
-                            <span class="imagem-vazia"><i class="fa-regular fa-image"></i>Espaço para a imagem do evento 10</span>
+                            <img src="assets/imgs/jornada/harry-potter-hp4.jpg">
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- EVENTO 11 -->
+                <section class="tela-jornada tela-jornada-final">
+
+                    <div class="evento evento-esquerda">
+                        <div class="card-jornada">
+                            <h2 id="titulo_evento_11"></h2>
+                            <div class="subtitulo-jornada">
+                                <h3 id="subtitulo_evento_11"></h3>
+                                <span class="separador">·</span>
+                                <h3 id="ano_evento_11"></h3>
+                            </div>
+                            <p id="desc_evento_11"></p>
+                        </div>
+                        <span class="pomo"></span>
+                        <div class="card-jornada-imagem">
+                            <img class="foto-evento-11" src="assets/imgs/jornada/paulo-quadro.jpg">
                         </div>
                     </div>
 
                 </section>
 
                 </div>
-            </div>
-            <button id="botao_jornada">
-                <i class="fa-solid fa-angle-down"></i>
-            </button>
 
+                <button id="botao_jornada">
+                    <i class="fa-solid fa-angle-down"></i>
+                </button>
+            </div>
+
+        </section>
+
+        <section class="secao-quadro">
+            <img class="quadro-agradecimentos" src="assets/imgs/album/quadro-paulo.png" alt="Quadro com retrato do Paulo">
+        </section>
+
+        <section class="tela-agradecimentos">
+            <div class="conteudo-agradecimentos">
+                <h2>Hoje eu sou grato</h2>
+                <p class="descricao-agradecimentos">
+                    Essas pessoas tiveram muito impacto na minha vida para o Neuronium existir
+                </p>
+
+                <div class="grade-agradecimentos">
+                    <div class="grupo-agradecimentos">
+                        <h3>Família</h3>
+                        <ul>
+                            <li>Vicente</li>
+                            <li>Raimunda</li>
+                            <li>Antonia</li>
+                            <li>Paolla</li>
+                            <li>Renan</li>
+                            <li>Diego</li>
+                        </ul>
+                    </div>
+
+                    <div class="grupo-agradecimentos">
+                        <h3>Amigos</h3>
+                        <ul>
+                            <li>Ana Carolina</li>
+                            <li>Fabiane</li>
+                            <li>Jessyca</li>
+                            <li>Karoline</li>
+                            <li>Maria Eduarda</li>
+                            <li>Pamela</li>
+                            <li>Pedro</li>
+                            <li>Dênis</li>
+                            <li>Kevin</li>
+                            <li>Nickolas</li>
+                            <li>Fernando Mateus</li>
+                            <li>William Martins</li>
+                            <li>Daniel</li>
+                        </ul>
+                    </div>
+
+                    <div class="grupo-agradecimentos">
+                        <h3>Professores</h3>
+                        <ul>
+                            <li>Marcio</li>
+                            <li>João Pedro</li>
+                            <li>Fernando</li>
+                            <li>Vivian</li>
+                            <li>Pedro</li>
+                            <li>Thiago</li>
+                            <li>Kaline</li>
+                            <li>Claudio Frizzarini</li>
+                            <li>Julia Lima</li>
+                            <li>Maria Fernanda</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
         </section>
 
     </main>
@@ -316,24 +385,17 @@
 
 </html>
     <script>
-        /* ==========================================================
-           DADOS DA LINHA DO TEMPO (vetores)
-           Cada vetor tem o mesmo nome de uma coluna da tabela 'evento'.
-           A posição [0] de todos os vetores é o evento 1,
-           a posição [1] é o evento 2, e assim por diante até o 10.
-           Por enquanto são dados de demonstração. Quando a API web-data-viz
-           estiver pronta, ela só vai precisar preencher estes vetores.
-           ========================================================== */
 
-        var idEvento = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+        var idEvento = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 
         var tituloEvento = [
             'Era uma vez...',
             'A imaginação tomou conta',
             'O dispositivo mágico',
-            'O livro emprestado',
-            'A primeira releitura',
-            'Mágia em família',
+            'Magia em família',
+            'O óculos',
+            'Reassistindo do zero',
+            'A magia no jogo',
             'O momento difícil',
             'A descoberta da neurociência',
             'A saga com outros olhos',
@@ -341,31 +403,33 @@
         ];
 
         var subtituloEvento = [
-            'Aos 6 anos',
+            'A origem',
             'O fascínio pelo universo',
             'O presente do mago',
-            'Um presente de um amigo',
-            'Entendendo os detalhes',
             'Os três bruxos',
+            'Óculos novo, apelido novo',
+            'Maratona de final de semana',
+            'Desbloqueei o castelo',
             'Onde busquei força',
             'Um vídeo mudou tudo',
             'A magia tem explicação',
-            'Minha formação'
+            'Tudo está conectado'
         ];
 
-        var anoEvento = ['2007', '2008', '2010', '2012', '2014', '2015', '2024', '2025', '2026', '2026'];
+        var anoEvento = ['2001', '2007', '2010', '2015', '2019', '2022', '2023', '2024', '2025', '2026', '2026'];
 
         var descEvento = [
-            'Um garoto que numa noite estrelada foi assistir na TV um filme de jovens bruxos que estudavam num castelo onde qualquer ideia poderia se tornar realidade...esse garoto era ninguém mais, ninguém menos que... eu, Paulo.',
+            'Um garoto que mal imaginava que numa noite iria assistir na TV um filme de jovens bruxos que estudavam num castelo onde qualquer ideia poderia se tornar realidade...esse garoto era ninguém mais, ninguém menos que... eu, Paulo.',
             'De tanto gostar dos filmes, fiquei fascinado pelo grande castelo que não parecia ter fim, pelos inúmeros feitiços e a criatividade que existia nesse mundo.',
-            'O ano era 2010, e mais um lançamento da saga enchia meu peito de alegria, e dessa vez eu queria assistir sempre que desse vontade, e para isso eu recorri ao meu grande mentor, meu pai, para ter acesso a mágia do DVD.',
-            'O livro que um amigo me emprestou e que eu não consegui largar.',
-            'Ao reassistir, comecei a perceber detalhes que tinham passado despercebidos.',
-            'As festas de final de ano com meus primos, brincavamos que eramos bruxos',
-            'Um período difícil da minha vida e como a história me ajudou a seguir em frente.',
-            'O primeiro contato com a neurociência comportamental e o que mudou em mim.',
-            'Quando percebi que muitas "magias" da saga têm uma explicação no cérebro.',
-            'A ideia de juntar as duas paixões em um site para as pessoas próximas.'
+            'O ano era 2010, e mais um lançamento da saga enchia meu peito de alegria, e dessa vez eu queria assistir sempre que desse vontade, e para isso eu recorri ao meu grande mentor, meu pai, para ter acesso a magia do DVD.',
+            'As festas de final de ano com meus primos, brincavamos que eramos bruxos, com vassouras e varinhas de artifício',
+            'Eu precisava comprar uma armação de óculos nova, e fiquei motivado a comprar uma armação redonda, e a partir dali meus amigos me apelidaram de Harry Potter',
+            'Tirei um final de semana inteiro para assistir todos os filmes, comecei a perceber detalhes que tinham passado despercebidos.',
+            'Um dos maiores lançamentos de todos os tempos, eu não acreditava que agora eu poderia explorar Hogwarts de ponta a ponta, foi um dos maiores marcos que tive com Harry Potter',
+            'Um "evento canônico" na vida de todo adulto aconteceu na minha vida também, aconteceram várias mudanças ao mesmo tempo, e foi nessa fase onde recorri ao conhecimento da mente',
+            'Através do Pedro Calabrez e Rafael Gratta tive o primeiro contato com a neurociência, a partir dali eu tive consciência de tudo que eu vinha fazendo errado a vida toda, foi um divisor de águas na minha jornada.',
+            'Foi quando percebi que muitas "magias" e artefatos da saga têm uma explicação no cérebro, então consegui criar paralelos e analogias curiosas juntando os dois temas, tudo está conectado',
+            'Tive a ideia de criar a conexão entre as duas paixões em um lugar só, para compartilhar com as pessoas que desejam ter consciência do poder do cérebro.'
         ];
 
 

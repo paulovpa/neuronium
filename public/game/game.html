@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game | Neuronium</title>
+    <script src="../js/sessao.js"></script>
+    <script src="../js/game/batalha.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="./../css/global.css">
+    <link rel="stylesheet" href="./../css/game.css">
+
+    <!-- <link rel="stylesheet" href="./../css/index.css"> -->
+
+
+
+</head>
+
+<body>
+    <nav id="menu_lateral">
+        <div id="menu_conteudo">
+            <div id="logo_nome">
+                <h1>Neuronium</h1>
+            </div>
+            <div id="usuario">
+                <img src="./../assets/imgs/avatar_01.jpeg" id="usuario_avatar" alt="Avatar">
+
+                <p id="usuario_infos">
+                    <span class="item-descricao">
+                        Paulo
+                    </span>
+                    <span class="item-descricao">
+                        Mago Soberano
+                    </span>
+                </p>
+            </div>
+
+            <ul id="menu_itens">
+                <li class="menu-item">
+                    <a href="../index.html">
+                        <i class="fa-solid fa-house"></i>
+                        <span class="item-descricao">
+                            Início
+                        </span>
+                    </a>
+                </li>
+                <li class="menu-item active">
+                    <a href="game.html">
+                        <i class="fa-brands fa-fort-awesome"></i>
+                        <span class="item-descricao">
+                            Mentalis Game
+                        </span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="../dashboard/dashboard.html">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span class="item-descricao">
+                            Dashboard
+                        </span>
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+
+        <div id="logout">
+            <button id="botao_logout" onclick="limparSessao()">
+                <span>
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <span class="item-descricao">
+                        Logout
+                    </span>
+                </span>
+            </button>
+        </div>
+
+    </nav>
+    <main>
+
+
+
+        <div id="div_area">
+
+            <div id="div_game">
+
+                <div id="tela_inicio_fase">
+                    <button id="botao_start" onclick="iniciarFase()">
+                        <span>START</span>
+                    </button>
+                </div>
+
+                <div id="tela_final_perdeu" class="escondido">
+                    <span id="final_derrota"></span>
+                    <button id="botao_tentar" onclick="tentarNovamente()">
+                        <span>TENTAR NOVAMENTE</span>
+                    </button>
+                </div>
+
+                <div id="tela_final_ganhou" class="escondido">
+
+                    <div id="final_vitoria"></div>
+                    <div id="final_detalhes"></div>
+                    <div id="final_pontos"></div>
+
+                    <button id="botao_avancar_fase" onclick="avancarFase()">
+                        <span>PRÓXIMA FASE</span>
+                    </button>
+                </div>
+
+                <div id="grimorio_tela" class="escondido">
+                    <button id="botao_grimorio_fechar" onclick="fecharGrimorio()">
+                        <img src="../assets/game/icons/botao-fechar.png" alt="Botão para fechar grimório">
+                    </button>
+                    <div id="grimorio_titulo">
+
+                        <h2>GRIMÓRIO DE FEITIÇOS</h2>
+                    </div>
+
+                    <div id="grimorio_dica">
+                        <span>Dica: Todo feitiço consome parte da sua magia, alguns feitiços dão dano ao adversário,
+                            outros te ajudam a recuperar magia ou energia.<br>
+                            Alguns feitiços podem te sabotar e consumir seus atributos.</span>
+
+                    </div>
+
+                    <div id="grimorio_colunas">
+
+                        <div id="grimorio_feitico_1" class="grimorio_feitico_coluna">
+                            <div class="grimorio_principal">
+                                <img id="grimorio_icon_1" width="100px" src="../assets/game/itens/cafe.webp">
+                                <h3 id="grimorio_nome_feitico_1">SCROLLUM</h3>
+                                <p id="grimorio_descricao_feitico_1">Rolar o feed dá prazer imediato, mas cada vídeo
+                                    rouba
+                                    foco e energia.</p>
+                            </div>
+
+                            <div class="grimorio_atributos">
+                                <div class="grimorio_bonus">
+                                    <h3>EFEITO</h3>
+                                    <span id="grimorio_valor_hp_1">HP: </span>
+                                    <span id="grimorio_valor_magia_1">MAGIA: </span>
+                                    <span id="grimorio_valor_energia_1">ENERGIA: </span>
+                                </div>
+
+                                <div class="grimorio_custo">
+                                    <h3>REQUISITO</h3>
+                                    <span id="grimorio_requisito_hp_1">HP: </span>
+                                    <span id="grimorio_requisito_magia_1">MAGIA: </span>
+                                    <span id="grimorio_requisito_energia_1">ENERGIA: </span>
+                                </div>
+
+                                <div class="grimorio_dano">
+                                    <h3>DANO</h3>
+                                    <span id="grimorio_dano_efeito_1">+50</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div id="grimorio_feitico_2" class="grimorio_feitico_coluna">
+                            <div class="grimorio_principal">
+                                <img id="grimorio_icon_2" width="100px" src="../assets/game/itens/cafe.webp">
+                                <h3 id="grimorio_nome_feitico_2">SCROLLUM</h3>
+                                <p id="grimorio_descricao_feitico_2">Rolar o feed dá prazer imediato, mas cada vídeo
+                                    rouba
+                                    foco e energia.</p>
+                            </div>
+
+                            <div class="grimorio_atributos">
+                                <div class="grimorio_bonus">
+                                    <h3>EFEITO</h3>
+                                    <span id="grimorio_valor_hp_2">HP: </span>
+                                    <span id="grimorio_valor_magia_2">MAGIA: </span>
+                                    <span id="grimorio_valor_energia_2">ENERGIA: </span>
+                                </div>
+
+                                <div class="grimorio_custo">
+                                    <h3>REQUISITO</h3>
+                                    <span id="grimorio_requisito_hp_2">HP: </span>
+                                    <span id="grimorio_requisito_magia_2">MAGIA: </span>
+                                    <span id="grimorio_requisito_energia_2">ENERGIA: </span>
+                                </div>
+
+                                <div class="grimorio_dano">
+                                    <h3>DANO</h3>
+                                    <span id="grimorio_dano_efeito_2">+50</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div id="grimorio_feitico_3" class="grimorio_feitico_coluna">
+                            <div class="grimorio_principal">
+                                <img id="grimorio_icon_3" width="100px" src="../assets/game/itens/cafe.webp">
+                                <h3 id="grimorio_nome_feitico_3">SCROLLUM</h3>
+                                <p id="grimorio_descricao_feitico_3">Rolar o feed dá prazer imediato, mas cada vídeo
+                                    rouba
+                                    foco e energia.</p>
+                            </div>
+
+                            <div class="grimorio_atributos">
+                                <div class="grimorio_bonus">
+                                    <h3>EFEITO</h3>
+                                    <span id="grimorio_valor_hp_3">HP: </span>
+                                    <span id="grimorio_valor_magia_3">MAGIA: </span>
+                                    <span id="grimorio_valor_energia_3">ENERGIA: </span>
+                                </div>
+
+                                <div class="grimorio_custo">
+                                    <h3>REQUISITO</h3>
+                                    <span id="grimorio_requisito_hp_3">HP: </span>
+                                    <span id="grimorio_requisito_magia_3">MAGIA: </span>
+                                    <span id="grimorio_requisito_energia_3">ENERGIA: </span>
+                                </div>
+
+                                <div class="grimorio_dano">
+                                    <h3>DANO</h3>
+                                    <span id="grimorio_dano_efeito_3">+50</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <button id="botao_grimorio" onclick="abrirGrimorio()">
+                    <span id="nome_grimorio">Grimório</span>
+                    <img src="../assets/game/icons/grimorio-livro.png" alt="Grimório de feitiços">
+                </button>
+
+                <div id="mensagem_centro"></div>
+
+
+                <div id="heroi">
+                    <div class="barras">
+                        <span class="titulo_barra_hp">HP</span>
+                        <div class="borda-hp">
+                            <div id="heroi_hp" class="barra-cheia">100</div>
+                        </div>
+
+                        <span class="titulo_barra_magia">MAGIA</span>
+                        <div class="borda-magia">
+                            <div id="heroi_magia" class="barra-cheia">100</div>
+                        </div>
+
+                        <span class="titulo_barra_energia">ENERGIA</span>
+                        <div class="borda-energia">
+                            <div id="heroi_energia" class="barra-cheia">100</div>
+                        </div>
+
+                    </div>
+
+                    <div id="img_heroi">
+                        <img id="aparencia_heroi" width="300" src="../assets/game/heroi.gif" draggable="false">
+                    </div>
+
+                    <div id="feiticos" class="feiticos_off">
+
+                        <button id="feitico_1" onclick="usarFeitico(0)">
+                            <span id="nome_feitico_1">Cafeinus</span>
+                            <img id="icon_feitico_1" width="100px" src="../assets/game/itens/cafe.webp">
+
+                        </button>
+
+                        <button id="feitico_2" onclick="usarFeitico(1)">
+                            <span id="nome_feitico_2">Meditus</span>
+                            <img id="icon_feitico_2" width="100px" src="../assets/game/itens/meditus.png">
+                        </button>
+
+                        <button id="feitico_3" onclick="usarFeitico(2)">
+                            <span id="nome_feitico_3">Scrollum</span>
+                            <img id="icon_feitico_3" width="100px" src="../assets/game/itens/scrollum.png">
+                        </button>
+
+
+
+                    </div>
+                </div>
+
+                <div id="vilao">
+                    <div class="barras">
+                        <span class="titulo_barra_hp">HP</span>
+                        <div class="borda-hp">
+                            <div id="vilao_hp" class="barra-cheia">100</div>
+                        </div>
+
+                    </div>
+
+
+                    <div id="img_balao" class="escondido">
+                        <div id="balao_texto">Você será derrotado hoje, Potter!</div>
+                        <img src="../assets/game/caixa-dialogo.png" draggable="false">
+                        <button id="botao_seguinte" onclick="fecharBalao()">VAMOS VER</button>
+                    </div>
+
+                    <div id="img_vilao">
+                        <div id="titulo_vilao">
+                            <span id="nome_vilao">Empedrado</span>
+                        </div>
+                        <img width="300" id="aparencia_vilao" src="../assets/game/vilao.gif" draggable="false">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+</body>
+
+</html>
+<script>
+
+    let hpHeroi = 100;
+    let magiaHeroi = 100;
+    let energiaHeroi = 100;
+
+    let vilaoAtual = null;
+    let hpVilao = 0;
+    let hpVilaoInicial = 0;
+
+    let listaFeiticos = [];
+
+    let idPartida = null;
+    let usosFeiticos = [0, 0, 0];
+
+
+    function iniciarFase() {
+        botao_start.disabled = true;
+
+        fetch("/viloes")
+            .then(function (resposta) {
+                if (!resposta.ok) {
+                    throw "Erro ao buscar vilões: " + resposta.status;
+                }
+                return resposta.json(); // ao buscar a resposta o return pega a resposta e transforma em json e manda pro then ler
+            })
+            .then(function (listaViloes) {
+
+                let indice = Math.floor(Math.random() * listaViloes.length);
+
+                vilaoAtual = listaViloes[indice];
+                aparencia_vilao.src = vilaoAtual.imagem;
+                nome_vilao.innerHTML = vilaoAtual.nome;
+
+
+                hpVilao = vilaoAtual.inicialHp;
+                hpVilaoInicial = vilaoAtual.inicialHp; // base fixa do hp para o percentual
+                atualizarBarraVilao();
+                carregarFeiticos();
+                iniciarPartida();
+
+                console.log("Vilão sorteado! Se prepare para enfrentar ", vilaoAtual.nome);
+
+                tela_inicio_fase.classList.add("sumindo");
+
+                setTimeout(function () {
+                    tela_inicio_fase.classList.add("escondido");
+                    abrirBalao()
+                }, 2000);
+            })
+            .catch(function (erro) {
+                console.log(erro);
+                mensagem_centro.innerHTML = "NÃO FOI POSSÍVEL CARREGAR O VILÃO";
+                botao_start.disabled = false;
+            });
+
+
+    }
+
+    function atualizarBarraVilao() {
+        let percentual = (hpVilao / hpVilaoInicial) * 100;
+
+        if (percentual <= 25) {
+            vilao_hp.className = "barra-critica";
+        } else if (percentual <= 50) {
+            vilao_hp.className = "barra-baixa";
+        } else if (percentual <= 75) {
+            vilao_hp.className = "barra-media";
+        } else {
+            vilao_hp.className = "barra-cheia";
+        }
+
+        vilao_hp.innerHTML = `${hpVilao}`;
+    }
+
+    function carregarFeiticos() {
+        fetch(`/feiticos/vilao/${vilaoAtual.idVilao}`)
+            .then(function (resposta) {
+                if (!resposta.ok) {
+                    throw "Erro ao buscar feitiços: " + resposta.status;
+                }
+                return resposta.json();
+            })
+            .then(function (feiticosDoVilao) {
+                listaFeiticos = feiticosDoVilao;
+                icon_feitico_1.src = listaFeiticos[0].imagem;
+                icon_feitico_2.src = listaFeiticos[1].imagem;
+                icon_feitico_3.src = listaFeiticos[2].imagem;
+
+
+                nome_feitico_1.innerHTML = listaFeiticos[0].nome;
+                nome_feitico_2.innerHTML = listaFeiticos[1].nome;
+                nome_feitico_3.innerHTML = listaFeiticos[2].nome;
+
+            })
+            .catch(function (erro) {
+                console.log(erro);
+                mensagem_centro.innerHTML = "NÃO FOI POSSÍVEL CARREGAR OS FEITIÇOS"
+            });
+    }
+
+    function iniciarPartida() {
+        fetch("/partidas/iniciarPartida", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                idUsuario: sessionStorage.ID_USUARIO,
+                idVilao: vilaoAtual.idVilao
+            })
+        })
+            .then(function (resposta) {
+                if (!resposta.ok) {
+                    throw "Erro ao iniciar partida: " + resposta.status;
+                }
+                return resposta.json();
+            })
+            .then(function (json) {
+                idPartida = json.idPartida;
+                console.log("Partida iniciada no banco: ", idPartida);
+            })
+            .catch(function (erro) {
+                console.log(erro);
+            });
+    }
+
+
+    function preencherGrimorio() {
+        // GRIMÓRIO
+
+        grimorio_icon_1.src = listaFeiticos[0].imagem;
+        grimorio_icon_2.src = listaFeiticos[1].imagem;
+        grimorio_icon_3.src = listaFeiticos[2].imagem;
+
+
+        grimorio_nome_feitico_1.innerHTML = listaFeiticos[0].nome;
+        grimorio_nome_feitico_2.innerHTML = listaFeiticos[1].nome;
+        grimorio_nome_feitico_3.innerHTML = listaFeiticos[2].nome;
+
+        grimorio_descricao_feitico_1.innerHTML = listaFeiticos[0].descricao;
+        grimorio_descricao_feitico_2.innerHTML = listaFeiticos[1].descricao;
+        grimorio_descricao_feitico_3.innerHTML = listaFeiticos[2].descricao;
+
+        grimorio_valor_hp_1.innerHTML = `HP: ${listaFeiticos[0].valorHp}`;
+        grimorio_valor_hp_2.innerHTML = `HP: ${listaFeiticos[1].valorHp}`;
+        grimorio_valor_hp_3.innerHTML = `HP: ${listaFeiticos[2].valorHp}`;
+
+        grimorio_valor_magia_1.innerHTML = `MAGIA: ${listaFeiticos[0].valorMagia}`;
+        grimorio_valor_magia_2.innerHTML = `MAGIA: ${listaFeiticos[1].valorMagia}`;
+        grimorio_valor_magia_3.innerHTML = `MAGIA: ${listaFeiticos[2].valorMagia}`;
+
+        grimorio_valor_energia_1.innerHTML = `ENERGIA: ${listaFeiticos[0].valorEnergia}`;
+        grimorio_valor_energia_2.innerHTML = `ENERGIA: ${listaFeiticos[1].valorEnergia}`;
+        grimorio_valor_energia_3.innerHTML = `ENERGIA: ${listaFeiticos[2].valorEnergia}`;
+
+        grimorio_requisito_hp_1.innerHTML = `HP: ${listaFeiticos[0].requisitoHp}`;
+        grimorio_requisito_hp_2.innerHTML = `HP: ${listaFeiticos[1].requisitoHp}`;
+        grimorio_requisito_hp_3.innerHTML = `HP: ${listaFeiticos[2].requisitoHp}`;
+
+        grimorio_requisito_magia_1.innerHTML = `MAGIA: ${listaFeiticos[0].requisitoMagia}`;
+        grimorio_requisito_magia_2.innerHTML = `MAGIA: ${listaFeiticos[1].requisitoMagia}`;
+        grimorio_requisito_magia_3.innerHTML = `MAGIA: ${listaFeiticos[2].requisitoMagia}`;
+
+        grimorio_requisito_energia_1.innerHTML = `ENERGIA: ${listaFeiticos[0].requisitoEnergia}`;
+        grimorio_requisito_energia_2.innerHTML = `ENERGIA: ${listaFeiticos[1].requisitoEnergia}`;
+        grimorio_requisito_energia_3.innerHTML = `ENERGIA: ${listaFeiticos[2].requisitoEnergia}`;
+
+        grimorio_dano_efeito_1.innerHTML = `DANO: ${listaFeiticos[0].efeitoDano}`;
+        grimorio_dano_efeito_2.innerHTML = `DANO: ${listaFeiticos[1].efeitoDano}`;
+        grimorio_dano_efeito_3.innerHTML = `DANO: ${listaFeiticos[2].efeitoDano}`;
+
+
+
+
+    }
+
+    function tentarNovamente() {
+        location.reload();
+    }
+
+
+    function verificarHpHeroi() {
+        if (hpHeroi <= 0) {
+            console.log("Herói derrotado");
+        } else if (hpHeroi < 25) {
+            console.log("Herói com a vida crítica");
+        } else if (hpHeroi < 50) {
+            console.log("Herói com a vida baixa");
+        } else if (hpHeroi < 75) {
+            console.log("Herói com a vida média");
+        } else if (hpHeroi < 100) {
+            console.log("Herói com a vida alta");
+        } else {
+            console.log("Herói com a vida cheia");
+        }
+    }
+
+    function usarFeitico(indice) {
+        let feitico = listaFeiticos[indice];
+
+        if (podeUsar(feitico) && hpVilao > 0) {
+
+            usosFeiticos[indice]++;
+
+            hpHeroi += feitico.valorHp;
+            magiaHeroi += feitico.valorMagia;
+            energiaHeroi += feitico.valorEnergia;
+            hpVilao -= feitico.efeitoDano;
+
+            if (magiaHeroi < 0) {
+                magiaHeroi = 0;
+            }
+            if (energiaHeroi < 0) {
+                energiaHeroi = 0;
+            }
+            if (hpHeroi < 0) {
+                hpHeroi = 0;
+            }
+            if (hpHeroi > 100) {
+                hpHeroi = 100;
+            }
+            if (magiaHeroi > 100) {
+                magiaHeroi = 100;
+            }
+            if (energiaHeroi > 100) {
+                energiaHeroi = 100;
+            }
+            if (hpVilao < 0) {
+                hpVilao = 0;
+            }
+
+            if (hpHeroi <= 0) {
+                heroi_hp.className = "barra-zerada"
+            } else if (hpHeroi <= 25) {
+                heroi_hp.className = "barra-critica"
+            } else if (hpHeroi <= 50) {
+                heroi_hp.className = "barra-baixa"
+            } else if (hpHeroi <= 75) {
+                heroi_hp.className = "barra-media"
+            } else if (hpHeroi < 100) {
+                heroi_hp.className = "barra-alta"
+            } else {
+                heroi_hp.className = "barra-cheia"
+            }
+
+            if (magiaHeroi <= 0) {
+                heroi_magia.className = "barra-zerada"
+            } else if (magiaHeroi <= 25) {
+                heroi_magia.className = "barra-critica"
+            } else if (magiaHeroi <= 50) {
+                heroi_magia.className = "barra-baixa"
+            } else if (magiaHeroi <= 75) {
+                heroi_magia.className = "barra-media"
+            } else if (magiaHeroi < 100) {
+                heroi_magia.className = "barra-alta"
+            } else {
+                heroi_magia.className = "barra-cheia"
+            }
+
+            if (energiaHeroi <= 0) {
+                heroi_energia.className = "barra-zerada"
+            } else if (energiaHeroi <= 25) {
+                heroi_energia.className = "barra-critica"
+            } else if (energiaHeroi <= 50) {
+                heroi_energia.className = "barra-baixa"
+            } else if (energiaHeroi <= 75) {
+                heroi_energia.className = "barra-media"
+            } else if (energiaHeroi < 100) {
+                heroi_energia.className = "barra-alta"
+            } else {
+                heroi_energia.className = "barra-cheia"
+            }
+
+
+            if (feitico.efeitoDano > 0) {
+                aparencia_vilao.classList.add('dano')
+                setTimeout(function () {
+                    aparencia_vilao.classList.remove('dano')
+                }, 100)
+            }
+
+            if (feitico.tipo.includes('armadilha')) {
+                aparencia_heroi.classList.add('dano')
+                setTimeout(function () {
+                    aparencia_heroi.classList.remove('dano')
+                }, 100)
+            }
+
+
+            atualizarBarraVilao();
+
+            heroi_hp.innerHTML = `${hpHeroi}`;
+            heroi_magia.innerHTML = `${magiaHeroi}`;
+            heroi_energia.innerHTML = `${energiaHeroi}`;
+
+
+            mensagem_centro.innerHTML = "VEZ DO ADVERSÁRIO";
+
+            if (hpHeroi == 0) {
+                img_heroi.classList.add("derrotado");
+                mensagem_centro.innerHTML = "FEITIÇO ERRADO...";
+                desativarFeiticos();
+                salvarPartida(0)
+
+                setTimeout(function () {
+                    final_derrota.innerHTML = `Dica para enfrentar ${vilaoAtual.nome}: <br> ${vilaoAtual.descricao}`;
+                    tela_final_perdeu.classList.remove("escondido");
+                }, 1000);
+                return;
+            }
+
+            if (hpVilao == 0) {
+                img_vilao.classList.add("derrotado");
+                mensagem_centro.innerHTML = "";
+
+                salvarPartida(1)
+
+                setTimeout(function () {
+                    mensagem_centro.innerHTML = `VOCÊ VENCEU!!!`;
+                    desativarFeiticos();
+                }, 1000);
+
+                setTimeout(function () {
+                    tela_final_ganhou.classList.remove("escondido");
+                    mostrarResultado();
+                }, 1000);
+
+            } else {
+
+                desativarFeiticos()
+                setTimeout(function () {
+                    trocaTurnoVilao();
+                }, 1000);
+
+
+            }
+
+        }
+
+    }
+
+    function desativarFeiticos() {
+        feiticos.className = "feiticos_off"
+
+        feitico_1.disabled = true;
+        feitico_2.disabled = true;
+        feitico_3.disabled = true;
+    }
+
+    function ativarFeiticos() {
+        feiticos.className = "feiticos_on"
+
+        atualizarFeiticos();
+
+    }
+
+    function atualizarFeiticos() {
+        let disponiveis = 0;
+
+        for (let i = 0; i < listaFeiticos.length; i++) {
+            let botao = document.getElementById(`feitico_${i + 1}`);
+
+            botao.disabled = !podeUsar(listaFeiticos[i]);
+
+            if (podeUsar(listaFeiticos[i])) {
+                disponiveis++
+            }
+        }
+
+        if (disponiveis == 0) {
+            img_heroi.classList.add("derrotado");
+            mensagem_centro.innerHTML = "ACABOU SUA MAGIA E ENERGIA...";
+            salvarPartida(0);
+
+            setTimeout(function () {
+                final_derrota.innerHTML = `Dica para enfrentar ${vilaoAtual.nome}: <br> ${vilaoAtual.descricao}`;
+                tela_final_perdeu.classList.remove("escondido");
+
+            }, 1000)
+        }
+    }
+
+    function podeUsar(feitico) {
+        return hpHeroi >= feitico.requisitoHp
+            && magiaHeroi >= feitico.requisitoMagia
+            && energiaHeroi >= feitico.requisitoEnergia;
+    }
+
+    function trocaTurnoVilao() {
+
+        setTimeout(function () {
+
+            hpHeroi -= vilaoAtual.danoHp;
+            magiaHeroi -= vilaoAtual.danoMagia;
+            energiaHeroi -= vilaoAtual.danoEnergia;
+
+            if (magiaHeroi < 0) {
+                magiaHeroi = 0;
+            }
+            if (energiaHeroi < 0) {
+                energiaHeroi = 0;
+            }
+
+            if (hpHeroi < 0) {
+                hpHeroi = 0;
+            }
+
+            if (hpHeroi <= 0) {
+                heroi_hp.className = "barra-zerada"
+            } else if (hpHeroi <= 25) {
+                heroi_hp.className = "barra-critica"
+            } else if (hpHeroi <= 50) {
+                heroi_hp.className = "barra-baixa"
+            } else if (hpHeroi <= 75) {
+                heroi_hp.className = "barra-media"
+            } else if (hpHeroi < 100) {
+                heroi_hp.className = "barra-alta"
+            } else {
+                heroi_hp.className = "barra-cheia"
+            }
+
+
+            if (magiaHeroi <= 0) {
+                heroi_magia.className = "barra-zerada"
+            } else if (magiaHeroi <= 25) {
+                heroi_magia.className = "barra-critica"
+            } else if (magiaHeroi <= 50) {
+                heroi_magia.className = "barra-baixa"
+            } else if (magiaHeroi <= 75) {
+                heroi_magia.className = "barra-media"
+            } else if (magiaHeroi < 100) {
+                heroi_magia.className = "barra-alta"
+            } else {
+                heroi_magia.className = "barra-cheia"
+            }
+
+            if (energiaHeroi <= 0) {
+                heroi_energia.className = "barra-zerada"
+            } else if (energiaHeroi <= 25) {
+                heroi_energia.className = "barra-critica"
+            } else if (energiaHeroi <= 50) {
+                heroi_energia.className = "barra-baixa"
+            } else if (energiaHeroi <= 75) {
+                heroi_energia.className = "barra-media"
+            } else if (energiaHeroi < 100) {
+                heroi_energia.className = "barra-alta"
+            } else {
+                heroi_energia.className = "barra-cheia"
+            }
+
+            heroi_hp.innerHTML = `${hpHeroi}`;
+            heroi_magia.innerHTML = `${magiaHeroi}`;
+            heroi_energia.innerHTML = `${energiaHeroi}`;
+
+            aparencia_heroi.classList.add('dano')
+            setTimeout(function () {
+                aparencia_heroi.classList.remove('dano')
+            }, 100)
+
+            if (hpHeroi == 0) {
+                img_heroi.classList.add("derrotado");
+                mensagem_centro.innerHTML = "VOCÊ PERDEU...";
+                salvarPartida(0)
+
+                setTimeout(function () {
+                    final_derrota.innerHTML = `Dica para enfrentar ${vilaoAtual.nome}: <br> ${vilaoAtual.descricao}`;
+                    tela_final_perdeu.classList.remove("escondido");
+                }, 1000);
+            } else {
+
+                setTimeout(function () {
+
+                    mensagem_centro.innerHTML = "SUA VEZ!";
+                    ativarFeiticos()
+                }, 1000);
+
+
+            }
+
+        }, 2000);
+
+
+
+    }
+
+    function abrirGrimorio() {
+        preencherGrimorio();
+        grimorio_tela.classList.remove("escondido");
+    }
+
+    function fecharGrimorio() {
+        grimorio_tela.classList.add("escondido");
+    }
+
+    function mostrarResultado() {
+        final_vitoria.innerHTML = `VITÓRIA!<br>`
+        final_detalhes.innerHTML = `
+        Você venceu ${vilaoAtual.nome}!<br><br>
+        ${vilaoAtual.descricao}
+
+        `
+    }
+
+    function avancarFase() {
+        location.reload();
+
+    }
+
+    let intervaloDialogo;
+
+    function abrirBalao() {
+        img_balao.classList.remove("escondido");
+        digitarBalao();
+    }
+
+    function fecharBalao() {
+        clearInterval(intervaloDialogo);
+        img_balao.classList.add("escondido");
+        mensagem_centro.innerHTML = `SUA VEZ!`
+        ativarFeiticos()
+    }
+
+
+    function digitarBalao() {
+        let texto = vilaoAtual.dialogoVilao;
+        let i = 0;
+
+        clearInterval(intervaloDialogo);
+        balao_texto.innerHTML = "";
+
+        intervaloDialogo = setInterval(function () {
+
+            balao_texto.innerHTML += texto[i];
+            i++;
+
+            if (i >= texto.length) {
+                clearInterval(intervaloDialogo);
+            }
+        }, 50)
+
+    }
+
+    function salvarPartida(vitoria) {
+        if (idPartida == null) {
+            console.log("Partida não foi iniciada no banco.");
+            return;
+        }
+
+        let usos = [];
+        for (let i = 0; i < listaFeiticos.length; i++) {
+            if (usosFeiticos[i] > 0) {
+                usos.push({
+                    idFeitico: listaFeiticos[i].idFeitico,
+                    quantidade: usosFeiticos[i]
+                });
+            }
+        }
+
+        fetch("/partidas/finalizarPartida", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                idPartida: idPartida,
+                vitoria: vitoria,
+                hpRestante: hpHeroi,
+                usos: usos
+            })
+        })
+            .then(function (resposta) {
+                if (!resposta.ok) {
+                    throw "Erro ao finalizar partida: " + resposta.status;
+                }
+                return resposta.json();
+            })
+            .then(function (json) {
+                console.log("Partida finalizada. Pontos: ", json.pontosExp);
+
+                if (vitoria == 1) {
+                    final_pontos.innerHTML = `XP DA PARTIDA: +${json.pontosExp}`;
+                }
+            })
+            .catch(function (erro) {
+                console.log(erro);
+            });
+    }
+
+
+
+</script>

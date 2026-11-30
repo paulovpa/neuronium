@@ -5,99 +5,196 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Palácio Mental | Neuronium</title>
+    <script src="js/sessao.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
     <link rel="stylesheet" href="css/global.css">
     <link rel="stylesheet" href="css/palacio_mental.css">
     
 
-
 </head>
 
-<body>
-    <nav id="menu_lateral">
+<body class="pagina-palacio">
+    <!-- header pós-login: o nome leva ao início e os links levam às páginas de cada tema -->
+    <nav id="menu_principal" class="header-logado">
         <div id="menu_conteudo">
             <div id="logo_nome">
+                <a href="index.html">
                 <h1>Neuronium</h1>
-            </div>
-            <div id="usuario">
-                <img src="assets/imgs/avatar_01.jpeg" id="usuario_avatar" alt="Avatar">
-
-                <p id="usuario_infos">
-                    <span class="item-descricao">
-                        Paulo
-                    </span>
-                    <span class="item-descricao">
-                        Mago Soberano
-                    </span>
-                </p>
+                </a>
             </div>
 
             <ul id="menu_itens">
                 <li class="menu-item">
-                    <a href="inicio.html">
-                        <i class="fa-solid fa-house"></i>
+                    <a href="universo_magico.html">
                         <span class="item-descricao">
-                            Início
+                            Universo Mágico
+                        </span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="neurociencia.html">
+                        <span class="item-descricao">
+                            Neurociência
                         </span>
                     </a>
                 </li>
                 <li class="menu-item">
                     <a href="minha_jornada.html">
-                        <i class="fa-regular fa-compass"></i>
                         <span class="item-descricao">
-                            Minha Jornada
+                            Jornada
                         </span>
                     </a>
                 </li>
                 <li class="menu-item">
-                    <a href="meu_elo.html">
-                        <i class="fa-solid fa-book-bookmark"></i>
+                    <a href="a_conexao.html">
                         <span class="item-descricao">
-                            Meu Elo
+                            A Conexão
                         </span>
                     </a>
                 </li>
                 <li class="menu-item active">
                     <a href="palacio_mental.html">
-                        <i class="fa-brands fa-fort-awesome"></i>
                         <span class="item-descricao">
                             Palácio Mental
                         </span>
                     </a>
                 </li>
-                <li class="menu-item">
-                    <a href="dashboard/dashboard.html">
-                        <i class="fa-solid fa-chart-line"></i>
+            </ul>
+        </div>
+
+        <!-- ações à direita do header -->
+        <div id="menu_acesso">
+            <ul>
+                <li class="menu-item jogar">
+                    <a href="game/game.html">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
                         <span class="item-descricao">
-                            Dashboard
+                            Jogar
                         </span>
                     </a>
                 </li>
-                <li class="menu-item">
-                    <a href="praticas.html">
-                        <i class="fa-solid fa-flask"></i>
+                <!-- o logout apaga a sessão (js/sessao.js) e volta para a index -->
+                <li class="menu-item sair">
+                    <button id="botao_logout" type="button" onclick="limparSessao()">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
                         <span class="item-descricao">
-                            Práticas
+                            Sair
                         </span>
-                    </a>
+                    </button>
                 </li>
             </ul>
-
         </div>
-
-        <div id="logout">
-            <button id="botao_logout">
-                <a href="index.html">
-                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                    <span class="item-descricao">
-                        Logout
-                    </span>
-                </a>
-            </button>
-        </div>
-
     </nav>
-    <main>
+    <main class="palacio">
+        <!-- seção 1: o que é o palácio mental -->
+        <section id="secao-palacio" class="secao-tela tom-roxo">
+            <div class="secao-conteudo duas-colunas">
+                <div class="coluna-texto">
+                    <span class="secao-rotulo">Palácio Mental</span>
+                    <h2>Palácio Mental</h2>
+                    <p>
+                        É uma técnica milenar de memorização, você imagina um lugar que conhece bem
+                        e "guarda" cada informação importante em um cômodo.
+                    </p>
+                    <p>
+                        Você pode construir o seu castelo da memória para não esquecer o que realmente importa,
+                        utilizando da sua imaginação durante uma meditação ou com ferramentas de anotações.
+                    </p>
+                </div>
+                <img src="assets/imgs/palacio-mental-sherlock-holmes.png" alt="Sherlock Holmes no seu palácio mental">
+            </div>
+        </section>
+
+        <section id="secao-o-que-e" class="secao-tela secao-bege">
+            <div class="secao-conteudo duas-colunas">
+                <div class="titulo-bege">
+                    <span class="secao-rotulo">O que é</span>
+                    <h2>O método dos lugares</h2>
+                </div>
+                <article class="texto-bege">
+                    <p>
+                        O palácio mental, também chamado de método de loci (lugares, em latim), é uma
+                        técnica que usa a memória espacial para guardar informações. Você escolhe um lugar
+                        que conhece bem e percorre um caminho mental por ele, deixando uma imagem do que
+                        quer lembrar em cada ponto do trajeto.
+                    </p>
+                    <p>
+                        A técnica vem da Grécia Antiga: a história conta que o poeta Simônides de Ceos
+                        conseguiu reconhecer os convidados de um banquete lembrando onde cada um estava
+                        sentado. Ela funciona porque o cérebro é muito bom em lembrar lugares e imagens
+                        marcantes, bem melhor do que listas soltas de palavras.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section id="secao-como-criar" class="secao-tela secao-bege">
+            <div class="secao-conteudo">
+                <div class="titulo-bege">
+                    <span class="secao-rotulo">Passo a passo</span>
+                    <h2>Como criar o seu palácio mental</h2>
+                </div>
+
+                <div class="grade-passos">
+                    <article class="card-passo">
+                        <span class="numero-passo">01</span>
+                        <h3>Escolha um lugar</h3>
+                        <p>
+                            No primeiro palácio, escolha um lugar que você conhece bem, como a sua casa
+                            ou o seu local de trabalho.
+                        </p>
+                    </article>
+
+                    <article class="card-passo">
+                        <span class="numero-passo">02</span>
+                        <h3>Planeje o percurso</h3>
+                        <p>
+                            Defina o caminho inteiro, por exemplo: porta de entrada, sapateira, banheiro,
+                            cozinha e sala. Seguir no sentido horário ajuda, mas não é obrigatório. Depois
+                            de testar algumas vezes, você pode ajustar o percurso.
+                        </p>
+                    </article>
+
+                    <article class="card-passo">
+                        <span class="numero-passo">03</span>
+                        <h3>Escolha o que memorizar</h3>
+                        <p>
+                            Pegue uma lista do que você quer guardar. Uma lista de compras com 20 itens é
+                            um bom começo: cenoura, pão, leite, chá, aveia, maçã...
+                        </p>
+                    </article>
+
+                    <article class="card-passo">
+                        <span class="numero-passo">04</span>
+                        <h3>Espalhe as imagens</h3>
+                        <p>
+                            Coloque um ou dois itens em cada ponto do percurso, exagerando a imagem e
+                            fazendo ela interagir com o lugar. Se o primeiro item é cenoura e o primeiro
+                            ponto é a porta, imagine cenouras gigantes abrindo a sua porta.
+                        </p>
+                    </article>
+
+                    <article class="card-passo">
+                        <span class="numero-passo">05</span>
+                        <h3>Use os sentidos</h3>
+                        <p>
+                            Dê vida às imagens com cheiro, som, cor e textura. Quanto mais exagerada e
+                            engraçada a cena, mais fácil ela fica na memória.
+                        </p>
+                    </article>
+
+                    <article class="card-passo">
+                        <span class="numero-passo">06</span>
+                        <h3>Percorra e revise</h3>
+                        <p>
+                            Caminhe mentalmente pelo percurso e recupere cada item, do começo ao fim e
+                            também de trás para frente. Revise algumas vezes nos dias seguintes para
+                            fortalecer as conexões.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
 
     </main>
 </body>

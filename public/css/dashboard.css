@@ -1,0 +1,874 @@
+/* =========================================================
+   DASHBOARD (estatísticas das partidas do Mentalis)
+   Usa as variáveis da paleta definidas em global.css.
+
+   Paleta da página:
+   - fundo da página:  var(--fundo-primario)    #f0e4d3
+   - fundo dos cards:  var(--elem-primaria)     #ffffff
+   - textos:           var(--elem-secundaria)   #1C2B40
+   - borda dos cards:  #d9c7ab (bege mais escuro que o fundo)
+
+   Padrão dos cards do site: cantos de 20px e
+   sombra 0 6px 18px rgba(1, 14, 22, 0.25).
+   Títulos em Playfair Display itálico, textos em Inter.
+   ========================================================= */
+
+/* -----------------------------
+|  FUNDO DA PÁGINA               |
+--------------------------------*/
+
+/* na dashboard o fundo é só o bege da marca, sem a imagem do global.css
+   (este arquivo só é carregado aqui, então não muda as outras páginas) */
+body {
+    background: var(--fundo-primario);
+}
+
+/* -----------------------------
+|  ÁREA PRINCIPAL                |
+--------------------------------*/
+
+/* o margin-left que abre espaço para o menu lateral continua vindo do global.css */
+main {
+    flex: 1; /* o body é flex: o main ocupa toda a largura que sobra ao lado do menu */
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+}
+
+/* o mesmo espaço entre o cabeçalho e cada uma das três linhas de cards */
+main section {
+    margin-top: 28px;
+}
+
+/* -----------------------------
+|  CABEÇALHO                     |
+--------------------------------*/
+
+/* mesmo estilo do título da Minha Jornada */
+main h1 {
+    font-family: 'Playfair Display', Helvetica, sans-serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 36px;
+    color: var(--elem-secundaria);
+}
+
+main h2 {
+    margin-top: 4px;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--elem-secundaria);
+}
+
+/* -----------------------------
+|  FILTRO DO PERÍODO             |
+--------------------------------*/
+
+/* o filtro fica no canto superior direito do main, por cima do layout,
+   sem ocupar uma linha própria */
+main {
+    position: relative;
+}
+
+#dash_filtro {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* a lista e o botão do calendário seguem o mesmo visual dos cards */
+#filtro_periodo,
+#botao_calendario {
+    height: 40px;
+    background-color: var(--elem-primaria);
+    border: 2px solid #d9c7ab;
+    border-radius: 12px;
+    color: var(--elem-secundaria);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#filtro_periodo {
+    padding: 0px 12px;
+}
+
+#botao_calendario {
+    width: 40px;
+    font-size: 18px;
+}
+
+/* o input de data fica invisível embaixo do botão:
+   o botão abre o calendário dele, que aparece nessa posição */
+#filtro_calendario {
+    position: relative;
+}
+
+#filtro_data {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    border: none;
+}
+
+/* -----------------------------
+|  CARD BASE                     |
+--------------------------------*/
+
+/* todos os cards da página usam esta classe; os ids ficam livres para o fetch */
+.dash_card {
+    display: flex;
+    flex-direction: column; /* título em cima, valor no meio, detalhe embaixo */
+    gap: 8px;
+    padding: 24px;
+    background-color: var(--elem-primaria);
+    border: 2px solid #d9c7ab; /* bege mais escuro que o fundo, para o card se destacar */
+    border-radius: 20px;
+    box-shadow: 0 6px 18px rgba(1, 14, 22, 0.25);
+}
+
+/* os 3 textos têm a mesma cor e se diferenciam pelo tamanho, peso e fonte */
+.dash_card_titulo {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--elem-secundaria);
+}
+
+.dash_card_valor {
+    font-family: 'Playfair Display', Helvetica, sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--elem-secundaria);
+}
+
+.dash_card_detalhe {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--elem-secundaria);
+}
+
+/* -----------------------------
+|  LINHA DE INDICADORES (KPIs)   |
+--------------------------------*/
+
+/* 3 colunas do mesmo tamanho: partidas, tempo e pontos.
+   O grid já deixa os cards da mesma linha com a mesma altura. */
+#dash_kpis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* -----------------------------
+|  LINHA DE DESTAQUES            |
+--------------------------------*/
+
+/* 2 colunas do mesmo tamanho: vilão mais enfrentado e feitiço mais usado */
+#dash_destaques {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+/* -----------------------------
+|  LINHA DE GRÁFICOS             |
+--------------------------------*/
+
+/* 2 colunas do mesmo tamanho: rosca de vitórias e barras do Top 5 */
+#dash_graficos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+/* altura fixa nos cards de gráfico, para o Chart.js não esticar a página */
+#dash_graficos .dash_card {
+    height: 380px;
+}
+
+/* o gráfico ocupa a largura do card e no máximo 300px de altura:
+   dentro dos 380px do card ainda cabem o título, o gap e o padding.
+   O Chart.js respeita o max-height do canvas ao desenhar. */
+#dash_graficos canvas {
+    width: 100%;
+    max-height: 300px;
+}
+
+/* -----------------------------
+|  ROSCA: PORCENTAGEM E LEGENDA  |
+--------------------------------*/
+
+/* rosca à esquerda, legenda à direita */
+#rosca_conteudo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* a área da rosca é a referência para colocar a porcentagem no centro */
+#rosca_area {
+    position: relative;
+    flex: 1;
+    min-width: 0; /* deixa a rosca encolher quando o card fica estreito */
+}
+
+/* sem a legenda do Chart.js, o centro da rosca é o centro do canvas:
+   o span vai para o meio (top/left 50%) e o translate puxa ele de volta metade do próprio tamanho */
+#taxa_centro {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Playfair Display', Helvetica, sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--elem-secundaria);
+}
+
+#rosca_legenda {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--elem-secundaria);
+}
+
+.legenda_item {
+    white-space: nowrap; /* "Vitórias: 3" sempre numa linha só */
+}
+
+/* o quadradinho colorido antes de cada texto da legenda */
+.legenda_cor {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 6px;
+    border-radius: 3px;
+}
+
+/* as mesmas cores da rosca */
+#legenda_cor_vitoria {
+    background-color: #315B46;
+}
+
+#legenda_cor_derrota {
+    background-color: #702D3C;
+}
+
+/* -----------------------------
+|  BOTÕES "VER TODOS" E "VER TODAS" |
+--------------------------------*/
+
+/* os botões (e a etiqueta do alerta) ficam presos a um canto do card */
+#dash_destaques .dash_card,
+#dash_graficos .dash_card,
+#dash_kpis .dash_card {
+    position: relative;
+}
+
+/* "Ver todos" fica no canto superior direito do card do vilão */
+#botao_ver_todos {
+    top: 16px;
+    right: 16px;
+}
+
+/* "Ver todas" fica no canto inferior direito do card de partidas:
+   nos 5 cards lado a lado do notebook, em cima ele ficaria por cima do título */
+#botao_ver_partidas {
+    bottom: 16px;
+    right: 16px;
+}
+
+/* o visual é o mesmo nos dois botões */
+#botao_ver_todos,
+#botao_ver_partidas {
+    position: absolute;
+    height: 32px;
+    padding: 0px 12px;
+    background-color: var(--elem-primaria);
+    border: 2px solid #d9c7ab;
+    border-radius: 12px;
+    color: var(--elem-secundaria);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#botao_ver_todos:hover,
+#botao_ver_partidas:hover {
+    background-color: var(--fundo-primario);
+}
+
+/* -----------------------------
+|  POP-UPS DO RANKING E DA DICA  |
+--------------------------------*/
+
+/* fundo escurecido que cobre a tela inteira, com a caixa no centro */
+#ranking_tela,
+#dica_tela {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(1, 14, 22, 0.6);
+    z-index: 20; /* fica por cima do menu lateral e da dashboard */
+}
+
+#ranking_tela.escondido,
+#dica_tela.escondido {
+    display: none;
+}
+
+/* a caixa segue o padrão dos cards: branca, borda bege, cantos de 20px e sombra */
+#ranking_caixa,
+#dica_caixa {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 520px;
+    max-width: 90vw;
+    max-height: 80vh;
+    padding: 24px;
+    background-color: var(--elem-primaria);
+    border: 2px solid #d9c7ab;
+    border-radius: 20px;
+    box-shadow: 0 6px 18px rgba(1, 14, 22, 0.25);
+}
+
+#botao_ranking_fechar,
+#botao_dica_fechar {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    background: none;
+    border: none;
+    color: var(--elem-secundaria);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+#ranking_titulo,
+#dica_titulo {
+    font-family: 'Playfair Display', Helvetica, sans-serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 26px;
+    color: var(--elem-secundaria);
+}
+
+/* com muitos vilões, a lista rola por dentro da caixa */
+#ranking_lista {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+}
+
+/* cada linha: posição | nome | números */
+.ranking_linha {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    border: 2px solid #d9c7ab;
+    border-radius: 12px;
+    color: var(--elem-secundaria);
+    text-decoration: none;
+}
+
+.ranking_linha:hover {
+    background-color: var(--fundo-primario);
+}
+
+.ranking_posicao {
+    font-weight: 700;
+}
+
+.ranking_nome {
+    font-family: 'Playfair Display', Helvetica, sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.ranking_numeros {
+    font-size: 13px;
+}
+
+/* "Carregando...", lista vazia ou erro, no lugar das linhas */
+.ranking_mensagem {
+    padding: 12px;
+    font-size: 14px;
+    color: var(--elem-secundaria);
+}
+
+/* -----------------------------
+|  ALERTA DA TAXA DE VITÓRIAS    |
+--------------------------------*/
+
+/* a etiqueta fica no canto superior direito do card da rosca,
+   na cor vinho das derrotas, para se ligar ao gráfico */
+#botao_alerta {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    height: 32px;
+    padding: 0px 12px;
+    background-color: var(--elem-primaria);
+    border: 2px solid #702D3C;
+    border-radius: 12px;
+    color: #702D3C;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#botao_alerta:hover {
+    background-color: var(--fundo-primario);
+}
+
+#botao_alerta.escondido {
+    display: none;
+}
+
+#dica_vilao {
+    font-size: 15px;
+    color: var(--elem-secundaria);
+}
+
+/* o nome do vilão em destaque dentro da frase */
+#dica_vilao_nome {
+    font-weight: 700;
+}
+
+/* a dica neurocientífica fica num bloco bege, separado do resto */
+#dica_texto {
+    display: flex;
+    gap: 10px;
+    padding: 12px 16px;
+    background-color: var(--fundo-primario);
+    border-radius: 12px;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--elem-secundaria);
+}
+
+/* o link para a página do vilão segue o visual do botão "Voltar" */
+#dica_link {
+    align-self: flex-start; /* o link fica do tamanho do texto, e não da largura da caixa */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0px 16px;
+    background-color: var(--elem-primaria);
+    border: 2px solid #d9c7ab;
+    border-radius: 12px;
+    color: var(--elem-secundaria);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#dica_link:hover {
+    background-color: var(--fundo-primario);
+}
+
+/* -----------------------------
+|  PÁGINA DO VILÃO               |
+--------------------------------*/
+
+/* cabeçalho: imagem | nome e período | botão voltar
+   (o histórico de partidas usa o mesmo cabeçalho, sem a imagem) */
+#vilao_cabecalho,
+#partidas_cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* a imagem fica num quadro no padrão dos cards */
+#vilao_imagem {
+    width: 96px;
+    height: 96px;
+    padding: 8px;
+    object-fit: contain; /* os gifs têm tamanhos diferentes: todos cabem inteiros no quadro */
+    background-color: var(--elem-primaria);
+    border: 2px solid #d9c7ab;
+    border-radius: 20px;
+}
+
+/* nome e período ocupam o espaço do meio e empurram o botão para a direita */
+#vilao_titulos,
+#partidas_titulos {
+    flex: 1;
+}
+
+#botao_voltar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0px 16px;
+    background-color: var(--elem-primaria);
+    border: 2px solid #d9c7ab;
+    border-radius: 12px;
+    color: var(--elem-secundaria);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#botao_voltar:hover {
+    background-color: var(--fundo-primario);
+}
+
+/* -----------------------------
+|  HISTÓRICO DE PARTIDAS         |
+--------------------------------*/
+
+/* a área da tabela ocupa a altura da tela menos o cabeçalho da página;
+   com muitas partidas, a rolagem acontece aqui dentro e a página não rola */
+#partidas_tabela_area {
+    max-height: calc(100vh - 240px);
+    overflow-y: auto;
+}
+
+#partidas_tabela {
+    color: var(--elem-secundaria);
+}
+
+/* cada linha (a dos títulos e a de cada partida) é um grid com as mesmas 6 colunas,
+   assim os dados ficam alinhados embaixo do título de cada coluna */
+.partidas_grade {
+    display: grid;
+    grid-template-columns: 1.3fr 1.3fr 1fr 1fr 1.2fr 1fr;
+    gap: 12px;
+    padding: 10px 12px;
+}
+
+/* a linha dos títulos fica fixa no topo enquanto as partidas rolam */
+#partidas_colunas {
+    position: sticky;
+    top: 0;
+    background-color: var(--elem-primaria);
+    border-bottom: 2px solid #d9c7ab;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.partidas_linha {
+    border-bottom: 1px solid var(--fundo-primario);
+    font-size: 14px;
+}
+
+.partidas_linha:hover {
+    background-color: var(--fundo-primario);
+}
+
+/* o resultado usa as mesmas cores da rosca: verde nas vitórias e vinho nas derrotas */
+.resultado_vitoria {
+    font-weight: 700;
+    color: #315B46;
+}
+
+.resultado_derrota {
+    font-weight: 700;
+    color: #702D3C;
+}
+
+/* "Carregando...", sem partidas ou erro, num parágrafo embaixo da tabela */
+#partidas_mensagem {
+    margin-top: 12px;
+    padding: 0px 12px;
+    font-size: 14px;
+    color: var(--elem-secundaria);
+}
+
+/* -----------------------------
+|  NOTEBOOK (até 1280px)         |
+--------------------------------*/
+
+/* em 1280 x 720 a página precisa caber sem rolar:
+   os KPIs e os destaques dividem a mesma linha (5 cards lado a lado),
+   e os espaços, os textos e os gráficos diminuem */
+@media (max-width: 1280px) {
+
+    /* o main vira grid: 3 partes para os KPIs e 2 partes para os destaques,
+       assim os 5 cards ficam com larguras parecidas */
+    main {
+        display: grid;
+        grid-template-columns: 3fr 2fr;
+        column-gap: 16px;
+        align-content: start; /* as linhas ficam no topo, sem esticar */
+        padding: 24px;
+    }
+
+    /* título, subtítulo e gráficos ocupam as duas colunas */
+    main h1,
+    main h2,
+    #dash_graficos {
+        grid-column: 1 / -1;
+    }
+
+    main h1 {
+        font-size: 30px;
+    }
+
+    /* o filtro acompanha o padding menor do main */
+    #dash_filtro {
+        top: 24px;
+        right: 24px;
+    }
+
+    /* o título e o subtítulo deixam espaço à direita para o filtro não ficar por cima */
+    main h1,
+    main h2 {
+        padding-right: 320px;
+    }
+
+    main section {
+        margin-top: 20px;
+    }
+
+    #dash_kpis,
+    #dash_destaques,
+    #dash_graficos {
+        gap: 16px;
+    }
+
+    .dash_card {
+        padding: 16px;
+    }
+
+    .dash_card_valor {
+        font-size: 24px;
+    }
+
+    #dash_graficos .dash_card {
+        height: 300px;
+    }
+
+    #dash_graficos canvas {
+        max-height: 230px;
+    }
+
+    /* as páginas do vilão e do histórico continuam em coluna, sem o grid */
+    main#dash_vilao,
+    main#dash_partidas {
+        display: flex;
+    }
+
+    /* nessas páginas não há filtro no canto, então o título não precisa de espaço à direita */
+    #dash_vilao h1,
+    #dash_vilao h2,
+    #dash_partidas h1,
+    #dash_partidas h2 {
+        padding-right: 0px;
+    }
+
+    #vilao_imagem {
+        width: 72px;
+        height: 72px;
+    }
+
+    /* ---- DASHBOARD GERAL NO NOTEBOOK ----
+       mesmo desenho do desktop (3 KPIs, 2 destaques e 2 gráficos, um embaixo do outro),
+       com todas as medidas em 2/3 do tamanho do desktop, para caber em 1280 x 720 sem rolar.
+       O menu lateral não muda. */
+
+    /* desfaz a linha de 5 cards: as linhas voltam a ficar uma embaixo da outra */
+    #dash_geral {
+        display: flex;
+        padding: 27px;
+    }
+
+    #dash_geral h1 {
+        font-size: 24px;
+        padding-right: 0px;
+    }
+
+    #dash_geral h2 {
+        margin-top: 3px;
+        font-size: 12px;
+        padding-right: 0px;
+    }
+
+    #dash_geral section {
+        margin-top: 19px;
+    }
+
+    #dash_geral #dash_kpis,
+    #dash_geral #dash_destaques,
+    #dash_geral #dash_graficos {
+        gap: 16px;
+    }
+
+    #dash_geral .dash_card {
+        gap: 5px;
+        padding: 16px;
+        border-radius: 13px;
+    }
+
+    #dash_geral .dash_card_titulo {
+        font-size: 13px;
+    }
+
+    #dash_geral .dash_card_valor {
+        font-size: 24px;
+    }
+
+    #dash_geral .dash_card_detalhe {
+        font-size: 10px;
+    }
+
+    /* filtro no canto */
+    #dash_geral #dash_filtro {
+        top: 27px;
+        right: 27px;
+        gap: 5px;
+    }
+
+    #dash_geral #filtro_periodo,
+    #dash_geral #botao_calendario {
+        height: 27px;
+        border-radius: 8px;
+        font-size: 10px;
+    }
+
+    #dash_geral #filtro_periodo {
+        padding: 0px 8px;
+    }
+
+    #dash_geral #botao_calendario {
+        width: 27px;
+        font-size: 12px;
+    }
+
+    /* botões "Ver todas", "Ver todos" e a etiqueta do alerta */
+    #dash_geral #botao_ver_todos,
+    #dash_geral #botao_ver_partidas,
+    #dash_geral #botao_alerta {
+        height: 21px;
+        padding: 0px 8px;
+        border-radius: 8px;
+        font-size: 9px;
+    }
+
+    #dash_geral #botao_ver_todos,
+    #dash_geral #botao_alerta {
+        top: 11px;
+        right: 11px;
+    }
+
+    #dash_geral #botao_ver_partidas {
+        bottom: 11px;
+        right: 11px;
+    }
+
+    /* gráficos */
+    #dash_geral #dash_graficos .dash_card {
+        height: 250px;
+    }
+
+    #dash_geral #dash_graficos canvas {
+        max-height: 195px;
+    }
+
+    #dash_geral #rosca_conteudo {
+        gap: 11px;
+    }
+
+    #dash_geral #taxa_centro {
+        font-size: 19px;
+    }
+
+    #dash_geral #rosca_legenda {
+        gap: 5px;
+        font-size: 10px;
+    }
+
+    #dash_geral .legenda_cor {
+        width: 8px;
+        height: 8px;
+        margin-right: 4px;
+        border-radius: 2px;
+    }
+}
+
+/* -----------------------------
+|  TABLET (até 1024px)           |
+--------------------------------*/
+
+/* o menu lateral ainda está largo até 768px: com 3 colunas, o tempo jogado
+   não caberia no card. A partir daqui, cada card ocupa a linha inteira. */
+@media (max-width: 1024px) {
+
+    /* desfaz o grid do notebook: as linhas voltam a ficar uma embaixo da outra */
+    main {
+        display: flex;
+    }
+
+    /* o filtro sai do canto e entra no fluxo, logo abaixo do subtítulo */
+    #dash_filtro {
+        position: static;
+        margin-top: 16px;
+    }
+
+    main h1,
+    main h2 {
+        padding-right: 0px;
+    }
+
+    #dash_kpis,
+    #dash_destaques,
+    #dash_graficos {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* -----------------------------
+|  CELULAR (até 768px)           |
+--------------------------------*/
+
+/* o menu lateral já fica compacto pelo global.css; aqui só os espaços e os textos diminuem */
+@media (max-width: 768px) {
+
+    /* volta ao padding pequeno que o global.css usa no celular */
+    main {
+        padding: 10px;
+    }
+
+    main h1 {
+        font-size: 26px;
+    }
+
+    main h2 {
+        font-size: 16px;
+    }
+
+    /* no celular, o botão voltar desce para a linha de baixo se não couber */
+    #vilao_cabecalho,
+    #partidas_cabecalho {
+        flex-wrap: wrap;
+    }
+
+    /* as 6 colunas não cabem no celular: a tabela rola também para os lados */
+    #partidas_tabela_area {
+        overflow-x: auto;
+    }
+
+    /* a tabela mantém uma largura mínima: no celular, ela rola para os lados em vez de espremer as colunas */
+    #partidas_tabela {
+        min-width: 720px;
+    }
+}

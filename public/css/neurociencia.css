@@ -1,0 +1,692 @@
+/* =========================================================
+   NEUROCIÊNCIA
+   Usa as variáveis da paleta definidas em global.css.
+   O header (#menu_principal) veio de header.css e as seções, de index.css.
+   ========================================================= */
+
+:root {
+    /* altura do header (#menu_principal), usada para a seção ocupar o resto da tela */
+    --altura-header: 90px;
+}
+
+/* -----------------------
+|  INÍCIO DO MENU HEADER  |
+--------------------------*/
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    padding: 0px;
+}
+
+#menu_principal {
+    display:flex;
+    flex-direction:row;
+    justify-content: center;
+    align-self: center;
+    align-items: center;
+    background-color: var(--fundo-secundario);
+    height: 90px;
+    /* 100% e não 100vw: o 100vw inclui a barra de rolagem vertical e deixava
+       o header mais largo que a tela, criando rolagem horizontal e uma faixa à direita */
+    width: 100%;
+    border-radius: 0px;
+    margin: 0px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+}
+
+#menu_principal ul,
+#menu_principal nav,
+#menu_principal > div {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#menu_principal ul{
+    margin: 30px;
+}
+
+#menu_principal #menu_acesso {
+    position: absolute;
+    right: 300px;
+}
+#menu_conteudo {
+    padding: 20px;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+#logo_nome {
+    padding: 12px;
+    font-size: 12px;
+    position: absolute;
+    left: 300px;
+}
+
+#logo_nome h1 {
+    font-family: 'Redaction 10', Helvetica, sans-serif;
+    color: var(--titulo-primaria-light);
+    transition: color 0.4s ease-in-out;
+    cursor:pointer;
+}
+
+#logo_nome a {
+    text-decoration: none;
+}
+
+#logo_nome h1:hover {
+    color: rgb(204, 184, 162);
+}
+
+
+#menu_itens {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    list-style: none;
+}
+
+.menu-item {
+    border-radius: 20px;
+    padding: 14px;
+    cursor: pointer;
+}
+
+.menu-item.active {
+    background-color: var(--elem-secundaria-hover);
+}
+
+.menu-item.active a,
+.menu-item.active span {
+    color: var(--titulo-secundaria-hover);
+}
+
+.menu-item:hover:not(.active),
+#botao_logout:hover {
+    background-color: var(--elem-secundaria-hover);
+}
+
+
+.menu-item a i {
+    display: flex;
+    align-items: center;
+
+    width: 10px;
+    height: 10px;
+}
+
+.menu-item i {
+    width: 50px;
+    height: 50px;
+}
+.menu-item a {
+    text-decoration: none;
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    justify-content: start; /* faz os itens do menu se alnharem a esquerda */
+    color:var(--titulo-secundaria);
+
+}
+
+
+.item-descricao {
+    font-size: 14px;
+    color:var(--titulo-secundaria);
+}
+
+/* -----------------------
+|  HEADER PÓS-LOGIN        |
+--------------------------*/
+
+/* o header pós-login tem mais links, então em vez de posições fixas (absolute)
+   ele usa uma grade de 3 colunas: nome à esquerda, links no centro e ações à direita.
+   As colunas das pontas têm o mesmo tamanho (1fr), por isso os links ficam no centro exato. */
+#menu_principal.header-logado {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    padding: 0 clamp(20px, 4vw, 80px);
+}
+
+/* display: contents faz o nome e a lista de links virarem colunas da grade,
+   mesmo estando dentro da mesma div no HTML */
+#menu_principal.header-logado #menu_conteudo {
+    display: contents;
+}
+
+#menu_principal.header-logado #logo_nome {
+    position: static;
+    padding: 0;
+    justify-self: start;
+}
+
+#menu_principal.header-logado #menu_itens {
+    justify-self: center;
+}
+
+#menu_principal.header-logado ul {
+    margin: 0;
+    gap: 4px;
+}
+
+#menu_principal.header-logado #menu_acesso {
+    position: static;
+    justify-self: end;
+}
+
+/* o Jogar é o destaque do header: fundo dourado e contorno creme
+   (sem efeito de brilho, pois os botões do header são estáticos) */
+#menu_principal .menu-item.jogar {
+    background: var(--titulo-primaria-light);
+    border: 1px solid #fefae6;
+}
+
+/* texto escuro para ficar legível sobre o fundo dourado */
+#menu_principal .menu-item.jogar a,
+#menu_principal .menu-item.jogar .item-descricao {
+    color: var(--primaria);
+}
+
+/* o Sair é um <button>: tiro o espaçamento e o fundo próprios dele
+   para ficar igual aos outros itens do header */
+#menu_principal #botao_logout {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 0;
+    font-family: inherit;
+    color: var(--titulo-secundaria);
+}
+
+#menu_principal #botao_logout:hover {
+    background-color: transparent;
+}
+
+/* o ícone do Sair fica igual ao do Entrar: o global.css dá 50px aos ícones
+   do menu lateral, e aqui ele volta ao tamanho de um ícone de header */
+#menu_principal #botao_logout i {
+    display: flex;
+    align-items: center;
+    width: 10px;
+    height: 10px;
+    margin-right: 0;
+    color: inherit;
+}
+
+/* -----------------------
+|  FINAL DO MENU HEADER  |
+--------------------------*/
+
+
+/* na neurociência o fundo é só a cor da marca, sem a imagem do global.css */
+body.pagina-neurociencia {
+    background: var(--fundo-primario);
+}
+
+/* sem o menu lateral, o conteúdo não precisa mais da margem reservada no global.css.
+   As seções vão de uma borda à outra da tela, coladas no header e umas nas outras. */
+main.neurociencia {
+    margin-left: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* -----------------------------
+|  BASE DAS SEÇÕES               |
+--------------------------------*/
+
+/* cada seção ocupa a tela inteira, descontando só o header */
+.secao-tela {
+    min-height: calc(100vh - var(--altura-header));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(32px, 6vw, 96px);
+    color: var(--titulo-secundaria);
+    background: var(--fundo-secundario);
+    /* a seção para exatamente abaixo do header fixo */
+    scroll-margin-top: var(--altura-header);
+}
+
+/* tom do topo do painel, tirado dos gradientes do global.css */
+.tom-roxo { background: linear-gradient(180deg, var(--fundo-secundario), #1C2B40 65%); }
+
+/* largura máxima do conteúdo, para o texto não ficar com linhas longas demais */
+.secao-conteudo {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+}
+
+.secao-rotulo {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--titulo-primaria-light);
+}
+
+.secao-tela h2 {
+    font-family: 'Playfair Display', Helvetica, sans-serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.15;
+    color: var(--titulo-secundaria);
+}
+
+.secao-tela p {
+    max-width: 75ch;
+    font-size: clamp(15px, 1.2vw, 18px);
+    line-height: 1.7;
+    color: var(--elem-primaria-hover);
+}
+
+/* -----------------------------
+|  BOTÃO PADRÃO DAS SEÇÕES       |
+--------------------------------*/
+
+/* o brilho no hover e o efeito de pressionar vêm do global.css (classe "botao") */
+.botao {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border: 1px solid var(--titulo-primaria-light);
+    border-radius: 999px;
+    background-color: rgba(217, 178, 125, 0.08);
+    color: var(--titulo-secundaria);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#botao-neurociencia.botao {
+    margin-left: 30px;
+}
+
+/* -----------------------------
+|  SEÇÃO NEUROCIÊNCIA            |
+--------------------------------*/
+
+#secao-neuronios .secao-conteudo h2 {
+    align-self: flex-end;
+    margin-right: 50px;
+}
+
+/* imagem à esquerda e texto à direita */
+.grade-neuro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: center;
+}
+
+.card-neuro {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 32px;
+    border-radius: 20px;
+}
+
+.card-neuro > i {
+    font-size: 28px;
+    color: var(--titulo-primaria-light);
+}
+
+.coluna-neuro {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.titulo-neuro {
+    align-self: flex-end;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* o marco de Pavlov fica destacado no fim do card */
+.marco-neuro {
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(217, 178, 125, 0.4);
+    color: var(--titulo-primaria-light);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* card de Pavlov: texto (parágrafo + selo) à esquerda e o quadro à direita */
+#card-pavlov {
+    flex-direction: row;
+    align-items: center;
+    gap: clamp(24px, 4vw, 60px);
+}
+
+.texto-pavlov {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.quadro-pavlov {
+    flex-shrink: 0;
+    width: 500px;
+    max-width: 40%;
+    height: auto;
+}
+
+/* seção de Pavlov em fundo claro (bege da marca):
+   os textos passam para os tons escuros da paleta para continuarem legíveis */
+#secao-pavlov {
+    background: var(--fundo-primario);
+    color: var(--titulo-primaria-dark);
+}
+
+#secao-pavlov h2 {
+    color: var(--elem-secundaria);
+}
+
+#secao-pavlov p {
+    color: var(--elem-secundaria);
+}
+
+/* o dourado claro some no bege, então o selo usa um dourado mais escuro */
+#secao-pavlov .marco-neuro {
+    color: #7A5A2E;
+    border-color: rgba(122, 90, 46, 0.5);
+}
+
+#painel-neurociencia {
+    display: flex;
+    justify-content: center;
+    margin: 0px 40px;
+}
+
+#painel-neurociencia img {
+    transform: rotate(-2deg);
+    width: 500px;
+    max-width: 100%;
+}
+
+/* -----------------------------
+|  SEÇÕES DE BENEFÍCIOS          |
+--------------------------------*/
+
+/* todas as seções de benefícios usam o bege da marca, igual à de Pavlov;
+   uma se separa da outra só pela linha fina no topo */
+.secao-beneficio {
+    background: var(--fundo-primario);
+    border-top: 1px solid rgba(122, 90, 46, 0.3);
+    /* mais baixas que as outras seções: 60% da tela, e não a tela inteira,
+       para não sobrar tanto espaço em branco em volta do texto */
+    min-height: 60vh;
+}
+
+/* no fundo bege os textos passam para os tons escuros da paleta */
+.secao-beneficio h2,
+.secao-beneficio p {
+    color: var(--elem-secundaria);
+}
+
+/* o dourado claro some no bege, então o rótulo usa o dourado mais escuro */
+.secao-beneficio .secao-rotulo {
+    color: #7A5A2E;
+}
+
+/* título de um lado e descrição do outro */
+.grade-beneficio {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(24px, 4vw, 60px);
+    align-items: center;
+}
+
+.titulo-beneficio {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* zigue-zague: nas seções com "lado-invertido" (Estudos e Hábitos)
+   o título vai para a direita e a descrição para a esquerda */
+.lado-invertido .titulo-beneficio {
+    order: 2;
+    text-align: right;
+}
+
+.lado-invertido .descricao-beneficio {
+    order: 1;
+}
+
+/* -----------------------------
+|  SEÇÃO INSPIRAÇÕES (SLIDE)     |
+--------------------------------*/
+
+/* título, rótulo e frase de abertura centralizados acima do slide */
+.titulo-inspiracoes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+}
+
+/* seta da esquerda, card no meio e seta da direita */
+.slide-inspiracoes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(16px, 4vw, 48px);
+}
+
+/* o card tem largura fixa para as setas não mudarem de lugar ao trocar de pessoa;
+   o display (flex ou none) é trocado pelo script da página */
+.card-pessoa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 420px;
+    max-width: 100%;
+    padding: 32px;
+    border: 1px solid rgba(122, 90, 46, 0.4);
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.35);
+    text-align: center;
+}
+
+/* foto retangular no topo do card, igual aos cards da página A Conexão:
+   a margem negativa anula o padding do card e a foto encosta nas bordas;
+   o object-fit corta a foto sem achatar */
+.card-pessoa img {
+    margin: -32px -32px 8px;
+    width: calc(100% + 64px);
+    height: 220px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--titulo-primaria-light);
+    border-radius: 20px 20px 0px 0px;
+}
+
+/* a foto do Marcos é vertical e os rostos ficam no alto:
+   o corte sobe para 20% da altura (o padrão do object-fit é 50%, o meio da foto) */
+.card-marcos img {
+    object-position: 50% 20%;
+}
+
+/* a foto do Pedro também é vertical: no meio ela cortava o rosto na altura dos olhos */
+.card-pedro img {
+    object-position: 50% 15%;
+}
+
+.card-pessoa h3 {
+    font-family: 'Playfair Display', Helvetica, sans-serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 28px;
+    color: var(--elem-secundaria);
+}
+
+/* a área (médico, psicólogo, neurocientista) no mesmo estilo do rótulo das seções */
+.area-pessoa {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #7A5A2E;
+}
+
+/* setas iguais às do carrossel de filmes do Universo Mágico */
+.seta-slide {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--titulo-primaria-light);
+    border-radius: 50%;
+    background-color: var(--fundo-secundario);
+    color: var(--titulo-primaria-light);
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.seta-slide:hover {
+    background-color: var(--elem-secundaria);
+}
+
+/* -----------------------------
+|  NAVEGAÇÃO                     |
+--------------------------------*/
+
+/* ao clicar num link, a página desliza até a seção em vez de pular */
+html {
+    scroll-behavior: smooth;
+}
+
+/* para quem pediu menos animação no sistema, a página pula direto para a seção */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* -----------------------------
+|  TABLET (até 1024px)           |
+--------------------------------*/
+
+@media (max-width: 1024px) {
+
+    /* imagem e texto ficam um embaixo do outro */
+    .grade-neuro {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* -----------------------------
+|  CELULAR (até 768px)           |
+--------------------------------*/
+
+@media (max-width: 768px) {
+
+    /* no celular o quadro de Pavlov desce para baixo do texto */
+    #card-pavlov {
+        flex-direction: column;
+    }
+
+    .quadro-pavlov {
+        max-width: 100%;
+    }
+
+    .secao-tela {
+        padding: 40px 20px;
+    }
+
+    .card-neuro {
+        padding: 24px;
+    }
+
+    /* botões com a largura toda, mais fáceis de tocar com o dedo */
+    .botao {
+        align-self: stretch;
+        justify-content: center;
+    }
+
+    #botao-neurociencia.botao {
+        margin-left: 0;
+    }
+
+    /* benefícios: título e descrição ficam um embaixo do outro */
+    .grade-beneficio {
+        grid-template-columns: 1fr;
+    }
+
+    /* nas seções invertidas o título volta para cima e alinhado à esquerda,
+       igual às outras seções */
+    .lado-invertido .titulo-beneficio {
+        order: 0;
+        text-align: left;
+    }
+
+    .lado-invertido .descricao-beneficio {
+        order: 0;
+    }
+
+    /* sem o padding do card, o texto fica alinhado com o título logo acima */
+    .descricao-beneficio {
+        padding: 0;
+    }
+
+    /* slide: setas mais perto do card para sobrar espaço para ele */
+    .slide-inspiracoes {
+        gap: 8px;
+    }
+
+    /* a caixa dos cards ocupa o espaço entre as setas e pode encolher;
+       sem o min-width: 0 ela ficava com os 420px do card e empurrava as setas para fora da tela */
+    #cards_inspiracoes {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .seta-slide {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+    }
+
+    .card-pessoa {
+        padding: 24px;
+    }
+
+    /* a foto acompanha o padding menor do card para continuar encostada nas bordas */
+    .card-pessoa img {
+        margin: -24px -24px 8px;
+        width: calc(100% + 48px);
+        height: 180px;
+    }
+}

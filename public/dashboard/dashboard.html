@@ -5,10 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Neuronium | Dashboard</title>
+    <script src="../js/sessao.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
     <link rel="stylesheet" href="./../css/global.css">
-    <link rel="stylesheet" href="./../css/inicio.css">
-    
+    <link rel="stylesheet" href="./../css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 
 
 </head>
@@ -34,7 +36,7 @@
 
             <ul id="menu_itens">
                 <li class="menu-item">
-                    <a href="../inicio.html">
+                    <a href="../index.html">
                         <i class="fa-solid fa-house"></i>
                         <span class="item-descricao">
                             Início
@@ -42,69 +44,485 @@
                     </a>
                 </li>
                 <li class="menu-item">
-                    <a href="../minha_jornada.html">
-                        <i class="fa-regular fa-compass"></i>
-                        <span class="item-descricao">
-                            Minha Jornada
-                        </span>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="../meu_elo.html">
-                        <i class="fa-solid fa-book-bookmark"></i>
-                        <span class="item-descricao">
-                            Meu Elo
-                        </span>
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="../palacio_mental.html">
+                    <a href="../game/game.html">
                         <i class="fa-brands fa-fort-awesome"></i>
                         <span class="item-descricao">
-                            Palácio Mental
+                            Mentalis Game
                         </span>
                     </a>
                 </li>
                 <li class="menu-item active">
-                    <a href="dashboard.html">
+                    <a href="../dashboard/dashboard.html">
                         <i class="fa-solid fa-chart-line"></i>
                         <span class="item-descricao">
                             Dashboard
                         </span>
                     </a>
                 </li>
-                <li class="menu-item">
-                    <a href="../praticas.html">
-                        <i class="fa-solid fa-flask"></i>
-                        <span class="item-descricao">
-                            Práticas
-                        </span>
-                    </a>
-                </li>
             </ul>
-
-            <!-- Botão para abrir o menu lateral -->
-            <!-- <button id="botao_abrir">
-                Abrir
-            </button> -->
 
         </div>
 
         <div id="logout">
-            <button id="botao_logout">
-                <a href="index.html">
+            <button id="botao_logout" onclick="limparSessao()">
+                <span>
                     <i class="fa-solid fa-arrow-right-from-bracket"></i>
                     <span class="item-descricao">
                         Logout
                     </span>
-                </a>
+                </span>
             </button>
         </div>
 
     </nav>
-    <main>
+    <main id="dash_geral">
 
+        <h1>Estatísticas das Partidas Jogadas</h1>
+        <h2>Veja abaixo os dados das suas partidas jogadas no Mentalis Game</h2>
+
+        <div id="dash_filtro">
+            <select id="filtro_periodo" onchange="filtrarPeriodo()">
+                <option value="hoje">Hoje</option>
+                <option value="7">Últimos 7 dias</option>
+                <option value="15">Últimos 15 dias</option>
+                <option value="30">Últimos 30 dias</option>
+                <option value="todos" selected>Todo o período</option>
+                <option value="dia" id="opcao_dia" hidden>Dia escolhido</option>
+            </select>
+
+            <div id="filtro_calendario">
+                <button id="botao_calendario" onclick="abrirCalendario()" title="Escolher um dia">
+                    <i class="fa-regular fa-calendar"></i>
+                </button>
+                <input type="date" id="filtro_data" onchange="filtrarData()">
+            </div>
+        </div>
+
+        <section id="dash_kpis">
+            <div class="dash_card">
+                <button id="botao_ver_partidas" onclick="abrirPartidas()">Ver todas</button>
+                <span class="dash_card_titulo">Partidas jogadas</span>
+                <span class="dash_card_valor" id="kpi_partidas">12</span>
+            </div>
+            <div class="dash_card">
+                <span class="dash_card_titulo">Tempo jogado</span>
+                <span class="dash_card_valor" id="kpi_tempo">00:42:10</span>
+            </div>
+            <div class="dash_card">
+                <span class="dash_card_titulo">Pontos de experiência</span>
+                <span class="dash_card_valor" id="kpi_pontos">1350</span>
+            </div>
+        </section>
+
+        <section id="dash_destaques">
+            <div class="dash_card">
+                <button id="botao_ver_todos" onclick="abrirRanking()">Ver todos</button>
+                <span class="dash_card_titulo">Vilão mais enfrentado</span>
+                <span class="dash_card_valor" id="destaque_vilao">Mr. Depois</span>
+                <span class="dash_card_detalhe" id="destaque_vilao_vezes">5 duelos</span>
+            </div>
+            <div class="dash_card">
+                <span class="dash_card_titulo">Feitiço mais usado</span>
+                <span class="dash_card_valor" id="destaque_feitico">Meditus</span>
+                <span class="dash_card_detalhe" id="destaque_feitico_vezes">9 usos</span>
+            </div>
+        </section>
+
+        <section id="dash_graficos">
+            <div class="dash_card">
+                <button id="botao_alerta" class="escondido" onclick="abrirDica()">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span id="alerta_taxa">45%</span> - Ver dica
+                </button>
+                <span class="dash_card_titulo">Vitórias × derrotas</span>
+
+                <div id="rosca_conteudo">
+                    <div id="rosca_area">
+                        <canvas id="grafico_resultado"></canvas>
+                        <span id="taxa_centro">-</span>
+                    </div>
+
+                    <div id="rosca_legenda">
+                        <span class="legenda_item">
+                            <span class="legenda_cor" id="legenda_cor_vitoria"></span>
+                            Vitórias: <span id="legenda_vitorias">0</span>
+                        </span>
+                        <span class="legenda_item">
+                            <span class="legenda_cor" id="legenda_cor_derrota"></span>
+                            Derrotas: <span id="legenda_derrotas">0</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="dash_card">
+                <span class="dash_card_titulo">Top 5 feitiços</span>
+                <canvas id="grafico_feiticos"></canvas>
+            </div>
+        </section>
     </main>
+
+    <div id="ranking_tela" class="escondido">
+        <div id="ranking_caixa">
+            <button id="botao_ranking_fechar" onclick="fecharRanking()" title="Fechar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 id="ranking_titulo">Vilões enfrentados</h3>
+
+            <div id="ranking_lista"></div>
+        </div>
+    </div>
+
+    <div id="dica_tela" class="escondido">
+        <div id="dica_caixa">
+            <button id="botao_dica_fechar" onclick="fecharDica()" title="Fechar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 id="dica_titulo">Sua taxa de vitórias está em <span id="dica_taxa">45%</span></h3>
+
+            <p id="dica_vilao">
+                O vilão que mais te derrotou foi <span id="dica_vilao_nome">Madrugante</span>:
+                <span id="dica_vilao_numeros">1 vitória em 4 duelos</span>.
+            </p>
+
+            <p id="dica_texto">
+                <i class="fa-regular fa-lightbulb"></i>
+                <span id="dica_descricao">Dormir mal prejudica a atenção, as decisões e a memória.</span>
+            </p>
+
+            <a id="dica_link" href="dashboard_vilao.html?idVilao=2">
+                Ver desempenho contra <span id="dica_link_nome">Madrugante</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
 </body>
+
+<script>
+
+    // no notebook, os textos dos eixos do gráfico de barras ficam em 2/3 do tamanho padrão (12px),
+    // acompanhando as outras medidas da dashboard
+    if (window.innerWidth <= 1280) {
+        Chart.defaults.font.size = 8;
+    }
+
+    function abrirRanking() {
+        ranking_tela.classList.remove("escondido");
+        buscarRanking();
+    }
+
+    function fecharRanking() {
+        ranking_tela.classList.add("escondido");
+    }
+
+    function abrirDica() {
+        dica_tela.classList.remove("escondido");
+    }
+
+    function fecharDica() {
+        dica_tela.classList.add("escondido");
+    }
+
+    function abrirPartidas() {
+        window.location.href = `dashboard_partidas.html${montarFiltro()}`;
+    }
+
+    function buscarRanking() {
+        ranking_lista.innerHTML = `<span class="ranking_mensagem">Carregando...</span>`;
+
+        fetch(`/dashboard/ranking/${sessionStorage.ID_USUARIO}${montarFiltro()}`)
+            .then(function (resposta) {
+                if (!resposta.ok) {
+                    throw "Erro ao buscar o ranking: " + resposta.status;
+                }
+                if (resposta.status == 204) {
+                    return []; 
+                }
+                return resposta.json();
+            })
+            .then(function (viloes) {
+                if (viloes.length == 0) {
+                    ranking_lista.innerHTML = `<span class="ranking_mensagem">Nenhum duelo neste período</span>`;
+                    return;
+                }
+
+                let linhas = "";
+                for (let i = 0; i < viloes.length; i++) {
+                    linhas += `
+                        <a class="ranking_linha" href="dashboard_vilao.html${montarFiltro()}&idVilao=${viloes[i].idVilao}">
+                            <span class="ranking_posicao">${i + 1}º</span>
+                            <span class="ranking_nome">${viloes[i].vilao}</span>
+                            <span class="ranking_numeros">${viloes[i].duelos} duelos - ${viloes[i].vitorias} vitórias</span>
+                        </a>`;
+                }
+                ranking_lista.innerHTML = linhas;
+            })
+            .catch(function (erro) {
+                console.log(erro);
+                ranking_lista.innerHTML = `<span class="ranking_mensagem">Não foi possível carregar o ranking.</span>`;
+            });
+    }
+
+    let periodoSelecionado = "todos";
+    let dataSelecionada = "";
+
+    function filtrarPeriodo() {
+        periodoSelecionado = filtro_periodo.value;
+        dataSelecionada = "";
+        filtro_data.value = "";
+        opcao_dia.hidden = true;
+
+        atualizarDashboard();
+    }
+
+    function abrirCalendario() {
+        filtro_data.showPicker();
+    }
+
+    function filtrarData() {
+        if (filtro_data.value == "") {
+            return;
+        }
+
+        dataSelecionada = filtro_data.value;
+        periodoSelecionado = "dia";
+
+        let partes = dataSelecionada.split("-");
+        opcao_dia.innerHTML = `${partes[2]}/${partes[1]}/${partes[0]}`;
+        opcao_dia.hidden = false;
+        filtro_periodo.value = "dia";
+
+        atualizarDashboard();
+    }
+
+    let vitorias = 0;
+    let derrotas = 0;
+    let listaTopFeiticos = [];
+
+    let graficoResultado = null;
+    let graficoFeiticos = null;
+
+    function desenharGraficoResultado() {
+        if (graficoResultado != null) {
+            graficoResultado.destroy();
+        }
+
+        graficoResultado = new Chart(grafico_resultado, {
+            type: "doughnut",
+            data: {
+                labels: ["Vitórias", "Derrotas"],
+                datasets: [{
+                    data: [vitorias, derrotas],
+                    backgroundColor: ["#315B46", "#702D3C"]
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+
+
+        legenda_vitorias.innerHTML = vitorias;
+        legenda_derrotas.innerHTML = derrotas;
+
+
+        let totalPartidas = vitorias + derrotas;
+        if (totalPartidas == 0) {
+            taxa_centro.innerHTML = "-";
+        } else {
+            taxa_centro.innerHTML = `${Math.round(vitorias / totalPartidas * 100)}%`;
+        }
+    }
+
+    function desenharGraficoFeiticos() {
+        if (graficoFeiticos != null) {
+            graficoFeiticos.destroy();
+        }
+
+        let nomes = [];
+        let quantidades = [];
+        for (let i = 0; i < listaTopFeiticos.length; i++) {
+            nomes.push(listaTopFeiticos[i].feitico);
+            quantidades.push(Number(listaTopFeiticos[i].vezesUsado));
+        }
+
+        graficoFeiticos = new Chart(grafico_feiticos, {
+            type: "bar",
+            data: {
+                labels: nomes,
+                datasets: [{
+                    label: "Vezes usado",
+                    data: quantidades,
+                    backgroundColor: "#1C2B40",
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { precision: 0 }
+                    }
+                }
+            }
+        });
+    }
+
+    function montarFiltro() {
+        return `?periodo=${periodoSelecionado}&data=${dataSelecionada}`;
+    }
+
+    function atualizarDashboard() {
+        buscarResumo();
+        buscarVilaoMaisEnfrentado();
+        buscarFeiticosMaisUsados();
+    }
+
+    function buscarResumo() {
+        fetch(`/dashboard/resumo/${sessionStorage.ID_USUARIO}${montarFiltro()}`)
+            .then(function (resposta) {
+                if (!resposta.ok) {
+                    throw "Erro ao buscar o resumo: " + resposta.status;
+                }
+                return resposta.json();
+            })
+            .then(function (resumo) {
+                kpi_partidas.innerHTML = resumo.partidasJogadas;
+                kpi_tempo.innerHTML = resumo.tempoJogado;
+                kpi_pontos.innerHTML = resumo.pontosGanhos;
+
+                vitorias = Number(resumo.vitorias);
+                derrotas = Number(resumo.derrotas);
+
+                desenharGraficoResultado();
+                verificarAlerta();
+            })
+            .catch(function (erro) {
+                console.log(erro);
+            });
+    }
+
+
+    function verificarAlerta() {
+        let totalPartidas = vitorias + derrotas;
+
+        if (totalPartidas < 3 || vitorias / totalPartidas * 100 >= 70) {
+            botao_alerta.classList.add("escondido");
+            fecharDica();
+            return;
+        }
+
+        let taxa = Math.round(vitorias / totalPartidas * 100);
+        alerta_taxa.innerHTML = `${taxa}%`;
+        dica_taxa.innerHTML = `${taxa}%`;
+
+        fetch(`/dashboard/ranking/${sessionStorage.ID_USUARIO}${montarFiltro()}`)
+            .then(function (resposta) {
+                if (!resposta.ok) {
+                    throw "Erro ao buscar o ranking para o alerta: " + resposta.status;
+                }
+                if (resposta.status == 204) {
+                    return [];
+                }
+                return resposta.json();
+            })
+            .then(function (viloes) {
+                if (viloes.length == 0) {
+                    return;
+                }
+
+
+                let piorVilao = viloes[0];
+                let piorTaxa = Number(viloes[0].vitorias) / viloes[0].duelos;
+
+                for (let i = 1; i < viloes.length; i++) {
+                    let taxaVilao = Number(viloes[i].vitorias) / viloes[i].duelos;
+
+                    if (taxaVilao < piorTaxa) {
+                        piorVilao = viloes[i];
+                        piorTaxa = taxaVilao;
+                    } else if (taxaVilao == piorTaxa && viloes[i].duelos > piorVilao.duelos) {
+                        piorVilao = viloes[i];
+                    }
+                }
+
+                dica_vilao_nome.innerHTML = piorVilao.vilao;
+                dica_vilao_numeros.innerHTML = `${piorVilao.vitorias} vitórias em ${piorVilao.duelos} duelos`;
+                dica_descricao.innerHTML = piorVilao.descricao;
+                dica_link_nome.innerHTML = piorVilao.vilao;
+                dica_link.href = `dashboard_vilao.html${montarFiltro()}&idVilao=${piorVilao.idVilao}`;
+
+                botao_alerta.classList.remove("escondido");
+            })
+            .catch(function (erro) {
+                console.log(erro);
+            });
+    }
+
+    function buscarVilaoMaisEnfrentado() {
+        fetch(`/dashboard/vilaoMaisEnfrentado/${sessionStorage.ID_USUARIO}${montarFiltro()}`)
+            .then(function (resposta) {
+                if (!resposta.ok) {
+                    throw "Erro ao buscar o vilão mais enfrentado: " + resposta.status;
+                }
+                if (resposta.status == 204) {
+                    return null;
+                }
+                return resposta.json();
+            })
+            .then(function (vilao) {
+                if (vilao == null) {
+                    destaque_vilao.innerHTML = "-";
+                    destaque_vilao_vezes.innerHTML = "Nenhum duelo no período";
+                    return;
+                }
+                destaque_vilao.innerHTML = vilao.vilao;
+                destaque_vilao_vezes.innerHTML = `${vilao.vezesEnfrentado} duelos`;
+            })
+            .catch(function (erro) {
+                console.log(erro);
+            });
+    }
+
+    function buscarFeiticosMaisUsados() {
+        fetch(`/dashboard/feiticosMaisUsados/${sessionStorage.ID_USUARIO}${montarFiltro()}`)
+            .then(function (resposta) {
+                if (!resposta.ok) {
+                    throw "Erro ao buscar os feitiços mais usados: " + resposta.status;
+                }
+                if (resposta.status == 204) {
+                    return [];
+                }
+                return resposta.json();
+            })
+            .then(function (feiticos) {
+                listaTopFeiticos = feiticos;
+                desenharGraficoFeiticos();
+
+
+                if (feiticos.length == 0) {
+                    destaque_feitico.innerHTML = "-";
+                    destaque_feitico_vezes.innerHTML = "Nenhum feitiço usado no período";
+                    return;
+                }
+                destaque_feitico.innerHTML = feiticos[0].feitico;
+                destaque_feitico_vezes.innerHTML = `${feiticos[0].vezesUsado} usos`;
+            })
+            .catch(function (erro) {
+                console.log(erro);
+            });
+    }
+
+    atualizarDashboard();
+
+
+
+</script>
 
 </html>

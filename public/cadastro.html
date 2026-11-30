@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neuronium | Cadastro</title>
+    <!-- página pública: o sessao.js não redireciona, só ajusta o header -->
+    <script>var PAGINA_PUBLICA = true;</script>
+    <script src="js/sessao.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/autenticacao.css">
+</head>
+
+<body class="pagina-autenticacao">
+
+    <!-- header padrão: o nome leva ao início e os links levam às páginas de cada tema -->
+    <nav id="menu_principal" class="header-logado">
+        <div id="menu_conteudo">
+            <div id="logo_nome">
+                <a href="index.html">
+                    <h1>Neuronium</h1>
+                </a>
+            </div>
+
+            <ul id="menu_itens">
+                <li class="menu-item">
+                    <a href="universo_magico.html">
+                        <span class="item-descricao">
+                            Universo Mágico
+                        </span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="neurociencia.html">
+                        <span class="item-descricao">
+                            Neurociência
+                        </span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="minha_jornada.html">
+                        <span class="item-descricao">
+                            Jornada
+                        </span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="a_conexao.html">
+                        <span class="item-descricao">
+                            A Conexão
+                        </span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="palacio_mental.html">
+                        <span class="item-descricao">
+                            Palácio Mental
+                        </span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- ações à direita do header -->
+        <div id="menu_acesso">
+            <ul>
+                <li class="menu-item jogar">
+                    <a href="game/game.html">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span class="item-descricao">
+                            Jogar
+                        </span>
+                    </a>
+                </li>
+                <!-- visitante: Entrar e Cadastrar (o js/sessao.js esconde quando há login) -->
+                <li class="menu-item entrar so-visitante">
+                    <a href="login.html">
+                        <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                        <span class="item-descricao">
+                            Entrar
+                        </span>
+                    </a>
+                </li>
+                <li class="menu-item cadastrar so-visitante active">
+                    <a href="cadastro.html">
+                        <span class="item-descricao">
+                            Cadastrar
+                        </span>
+                    </a>
+                </li>
+                <!-- o logout apaga a sessão (js/sessao.js) e volta para a index -->
+                <li class="menu-item sair so-logado">
+                    <button id="botao_logout" type="button" onclick="limparSessao()">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span class="item-descricao">
+                            Sair
+                        </span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="autenticacao">
+
+        <section class="card-autenticacao card-cadastro">
+
+            <div class="cabecalho-autenticacao">
+                <h2>Junte-se ao castelo</h2>
+                <p>Crie sua conta para começar a sua jornada.</p>
+            </div>
+
+            <!-- novalidate: as validações são feitas pelo script, com mensagens próprias -->
+            <!-- formulario-duas-colunas: nome | e-mail e senha | confirmação, para caber na tela sem rolar -->
+            <form id="form_cadastro" class="formulario formulario-duas-colunas" onsubmit="return cadastrar()"
+                novalidate>
+
+                <div class="campo">
+                    <label for="input_nome">Nome</label>
+                    <input type="text" id="input_nome" maxlength="60" placeholder="Como devemos te chamar?"
+                        autocomplete="name">
+                    <span id="erro_nome" class="mensagem-campo" aria-live="polite"></span>
+                </div>
+
+                <div class="campo">
+                    <label for="input_email">E-mail</label>
+                    <input type="email" id="input_email" maxlength="100" placeholder="seuemail@exemplo.com"
+                        autocomplete="email" onblur="validarEmail()">
+                    <span id="erro_email" class="mensagem-campo" aria-live="polite"></span>
+                </div>
+
+                <div class="campo">
+                    <label for="input_senha">Senha</label>
+                    <div class="campo-senha">
+                        <input type="password" id="input_senha" maxlength="50" placeholder="Crie uma senha forte"
+                            autocomplete="new-password" oninput="atualizarForcaSenha()">
+                        <button type="button" class="botao-olho" onclick="alternarSenha('input_senha', this)"
+                            aria-label="Mostrar senha">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                    <span id="erro_senha" class="mensagem-campo" aria-live="polite"></span>
+                </div>
+
+                <div class="campo">
+                    <label for="input_confirmacao">Confirmação de senha</label>
+                    <div class="campo-senha">
+                        <input type="password" id="input_confirmacao" maxlength="50" placeholder="Repita a senha"
+                            autocomplete="new-password" oninput="validarConfirmacao()">
+                        <button type="button" class="botao-olho" onclick="alternarSenha('input_confirmacao', this)"
+                            aria-label="Mostrar confirmação de senha">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                    <span id="erro_confirmacao" class="mensagem-campo" aria-live="polite"></span>
+                </div>
+
+                <!-- força da senha: ocupa as duas colunas -->
+                <div class="bloco-forca largura-total">
+                    <div class="forca-topo">
+                        <div class="barra-forca">
+                            <div id="barra_forca_preenchimento" class="barra-forca-preenchimento"></div>
+                        </div>
+                        <span id="texto_forca" class="texto-forca" aria-live="polite"></span>
+                    </div>
+
+                    <ul class="lista-requisitos">
+                        <li id="req_tamanho"><i class="fa-solid fa-circle-xmark"></i> No mínimo 8 caracteres</li>
+                        <li id="req_maiuscula"><i class="fa-solid fa-circle-xmark"></i> Uma letra maiúscula</li>
+                        <li id="req_numero"><i class="fa-solid fa-circle-xmark"></i> Um número</li>
+                        <li id="req_especial"><i class="fa-solid fa-circle-xmark"></i> Um caractere especial (!@#$...)</li>
+                    </ul>
+                </div>
+
+                <button type="submit" id="botao_cadastrar" class="botao-dourado largura-total">Cadastrar</button>
+
+                <p id="mensagem_formulario" class="mensagem-formulario largura-total" role="alert"></p>
+            </form>
+
+            <p class="troca-tela">
+                Já tem uma conta? <a href="login.html">Entrar</a>
+            </p>
+
+        </section>
+    </main>
+
+    <script src="js/cadastro.js"></script>
+</body>
+
+</html>

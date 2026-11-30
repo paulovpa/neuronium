@@ -1,0 +1,429 @@
+/* =========================================================
+   TELAS DE CADASTRO E LOGIN
+   Usa as variáveis da paleta definidas em global.css
+   e o header (#menu_principal) definido em header.css.
+
+   Para caber na tela sem rolar, os tamanhos verticais usam
+   vh (altura da tela) com limites mínimo e máximo (clamp).
+   Assim 1920x1080 e 1280x720 mantêm a mesma proporção.
+   ========================================================= */
+
+:root {
+    /* cores de feedback usadas só nestas telas */
+    --erro: #ff6b6b;
+    --sucesso: #6fdc9b;
+    --forca-fraca: #e74c3c;
+    --forca-media: #f1c40f;
+    --forca-forte: #2ecc71;
+    --borda-campo: rgba(217, 178, 125, 0.35);
+    --fundo-campo: rgba(1, 14, 22, 0.55);
+    --arredondamento: 30px;
+
+    /* altura do header do header.css */
+    --altura-header: 90px;
+
+    /* respiro entre o header e o card */
+    --respiro: clamp(14px, 3vh, 36px);
+}
+
+/* sobrescreve o body do global.css: fundo só com cor, sem imagem */
+body.pagina-autenticacao {
+    display: block;
+    background: var(--primaria);
+    color: var(--titulo-secundaria);
+}
+
+/* área abaixo do header: ocupa exatamente o restante da tela */
+main.autenticacao {
+    margin-left: 0;
+    min-height: calc(100vh - var(--altura-header));
+    padding: var(--respiro) 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------- CARD CENTRAL ---------- */
+
+.card-autenticacao {
+    width: clamp(340px, 28vw, 540px);
+    background: var(--elem-secundaria);
+    border: 1px solid var(--borda-campo);
+    border-radius: var(--arredondamento);
+    padding: clamp(18px, 3vh, 40px) clamp(20px, 2.4vw, 48px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), 0 0 40px rgba(217, 178, 125, 0.08);
+}
+
+/* o cadastro é mais largo para usar duas colunas e ficar mais baixo */
+.card-autenticacao.card-cadastro {
+    width: clamp(560px, 46vw, 880px);
+}
+
+.cabecalho-autenticacao {
+    text-align: center;
+    margin-bottom: clamp(10px, 2.2vh, 28px);
+}
+
+.cabecalho-autenticacao h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(12px, 1.5vh, 16px);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--titulo-primaria-light);
+    margin-bottom: clamp(4px, 0.8vh, 10px);
+}
+
+.icone-tema {
+    margin-right: 6px;
+    color: var(--titulo-primaria-light);
+}
+
+.cabecalho-autenticacao h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 3.2vh, 34px);
+    color: var(--titulo-secundaria);
+    margin-bottom: clamp(2px, 0.5vh, 6px);
+}
+
+.cabecalho-autenticacao p {
+    font-size: clamp(12px, 1.5vh, 16px);
+    color: var(--cinza);
+}
+
+/* ---------- FORMULÁRIO ---------- */
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(6px, 1.3vh, 16px);
+}
+
+/* cadastro: nome | e-mail  /  senha | confirmação */
+.formulario-duas-colunas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(14px, 1.4vw, 28px);
+}
+
+.formulario-duas-colunas .largura-total {
+    grid-column: 1 / -1;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(3px, 0.5vh, 6px);
+}
+
+.campo label {
+    font-size: clamp(12px, 1.5vh, 16px);
+    font-weight: 600;
+    color: var(--titulo-secundaria);
+    padding-left: 14px;
+}
+
+.campo input {
+    width: 100%;
+    padding: clamp(8px, 1.3vh, 14px) 18px;
+    border-radius: var(--arredondamento);
+    border: 1px solid var(--borda-campo);
+    background: var(--fundo-campo);
+    color: var(--titulo-secundaria);
+    font-size: clamp(13px, 1.6vh, 17px);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo input::placeholder {
+    color: var(--cinza);
+}
+
+.campo input:focus {
+    border-color: var(--titulo-primaria-light);
+    box-shadow: 0 0 0 3px rgba(217, 178, 125, 0.2);
+}
+
+.campo input.campo-invalido {
+    border-color: var(--erro);
+}
+
+.campo input.campo-valido {
+    border-color: var(--sucesso);
+}
+
+/* campo de senha com o botão de olho dentro */
+.campo-senha {
+    position: relative;
+}
+
+.campo-senha input {
+    padding-right: 52px;
+}
+
+.botao-olho {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    width: clamp(30px, 3.6vh, 38px);
+    height: clamp(30px, 3.6vh, 38px);
+    border: none;
+    border-radius: var(--arredondamento);
+    background: transparent;
+    color: var(--titulo-primaria-light);
+    font-size: clamp(13px, 1.6vh, 16px);
+    cursor: pointer;
+}
+
+.botao-olho:hover,
+.botao-olho:focus-visible {
+    background: rgba(217, 178, 125, 0.12);
+    outline: none;
+}
+
+/* altura reservada: a mensagem aparece sem empurrar o resto da tela */
+.mensagem-campo {
+    min-height: clamp(13px, 1.6vh, 17px);
+    font-size: clamp(11px, 1.35vh, 14px);
+    color: var(--erro);
+    padding-left: 14px;
+}
+
+/* ---------- FORÇA DA SENHA ---------- */
+
+.bloco-forca {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(4px, 0.7vh, 8px);
+}
+
+.forca-topo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.barra-forca {
+    flex: 1;
+    height: 6px;
+    border-radius: var(--arredondamento);
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.barra-forca-preenchimento {
+    width: 0%;
+    height: 100%;
+    border-radius: var(--arredondamento);
+    transition: width 0.3s, background-color 0.3s;
+}
+
+.barra-forca-preenchimento.forca-fraca {
+    width: 33%;
+    background-color: var(--forca-fraca);
+}
+
+.barra-forca-preenchimento.forca-media {
+    width: 66%;
+    background-color: var(--forca-media);
+}
+
+.barra-forca-preenchimento.forca-forte {
+    width: 100%;
+    background-color: var(--forca-forte);
+}
+
+/* largura fixa para a barra não mudar de tamanho quando o texto aparece */
+.texto-forca {
+    min-width: 90px;
+    font-size: clamp(11px, 1.35vh, 14px);
+    font-weight: 600;
+    text-align: right;
+}
+
+.texto-forca.forca-fraca { color: var(--forca-fraca); }
+.texto-forca.forca-media { color: var(--forca-media); }
+.texto-forca.forca-forte { color: var(--forca-forte); }
+
+.lista-requisitos {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2px, 0.4vh, 6px) 12px;
+    padding-left: 14px;
+    font-size: clamp(11px, 1.35vh, 14px);
+    color: var(--cinza);
+}
+
+.lista-requisitos li i {
+    margin-right: 4px;
+}
+
+.lista-requisitos li.requisito-ok {
+    color: var(--sucesso);
+}
+
+/* ---------- BOTÃO DOURADO ---------- */
+
+.botao-dourado {
+    width: 100%;
+    margin-top: clamp(2px, 0.5vh, 6px);
+    padding: clamp(9px, 1.4vh, 16px);
+    border: none;
+    border-radius: var(--arredondamento);
+    background: var(--grad-ouro);
+    color: var(--primaria);
+    font-size: clamp(14px, 1.7vh, 18px);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    /* o brilho do hover e o efeito de pressionar vêm do global.css */
+}
+
+.botao-dourado:focus-visible {
+    outline: 3px solid var(--titulo-secundaria);
+    outline-offset: 2px;
+}
+
+.botao-dourado:disabled {
+    cursor: wait;
+    filter: grayscale(0.4) brightness(0.85);
+    transform: none;
+    box-shadow: none;
+}
+
+/* ---------- MENSAGENS GERAIS ---------- */
+
+.mensagem-formulario {
+    min-height: clamp(14px, 1.8vh, 20px);
+    text-align: center;
+    font-size: clamp(12px, 1.5vh, 15px);
+}
+
+.mensagem-formulario.mensagem-erro {
+    color: var(--erro);
+}
+
+.mensagem-formulario.mensagem-sucesso {
+    color: var(--sucesso);
+}
+
+.mensagem-formulario a {
+    color: var(--titulo-primaria-light);
+    font-weight: 600;
+}
+
+.troca-tela {
+    margin-top: clamp(4px, 1vh, 14px);
+    text-align: center;
+    font-size: clamp(12px, 1.5vh, 16px);
+    color: var(--cinza);
+}
+
+.troca-tela a {
+    color: var(--titulo-primaria-light);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.troca-tela a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- TELAS BAIXAS (ex.: 1280x720 com barras do navegador) ---------- */
+
+@media (max-height: 680px) and (min-width: 769px) {
+
+    /* o subtítulo sai para o card caber sem rolagem */
+    .cabecalho-autenticacao p {
+        display: none;
+    }
+}
+
+/* ---------- CELULAR (até 768px) ---------- */
+
+@media (max-width: 768px) {
+
+    :root {
+        --altura-header: 64px;
+    }
+
+    /* header compacto: logo à esquerda, Entrar/Cadastrar à direita.
+       o global.css esconde os textos do menu no celular; aqui eles voltam */
+    .pagina-autenticacao #menu_principal {
+        height: var(--altura-header);
+        justify-content: space-between;
+        padding: 0 12px;
+    }
+
+    .pagina-autenticacao #menu_conteudo {
+        padding: 0;
+        margin: 0;
+    }
+
+    .pagina-autenticacao #logo_nome {
+        display: block;
+        position: static;
+        padding: 0;
+    }
+
+    .pagina-autenticacao #logo_nome h1 {
+        font-size: 18px;
+    }
+
+    .pagina-autenticacao #menu_itens {
+        display: none;
+    }
+
+    /* sem os links do centro, a grade do header padrão (header.css) fica
+       com 2 colunas: logo à esquerda e Jogar/Entrar/Cadastrar à direita */
+    .pagina-autenticacao #menu_principal.header-logado {
+        grid-template-columns: 1fr auto;
+    }
+
+    .pagina-autenticacao #menu_principal #menu_acesso {
+        position: static;
+    }
+
+    .pagina-autenticacao #menu_acesso ul {
+        margin: 0;
+        gap: 4px;
+    }
+
+    .pagina-autenticacao #menu_acesso .menu-item {
+        padding: 8px 12px;
+    }
+
+    .pagina-autenticacao #menu_acesso .menu-item a {
+        gap: 8px;
+    }
+
+    .pagina-autenticacao #menu_acesso .item-descricao {
+        display: inline;
+    }
+
+    .pagina-autenticacao #menu_acesso .menu-item a i {
+        width: auto;
+        height: auto;
+    }
+
+    main.autenticacao {
+        padding: var(--respiro) 16px;
+    }
+
+    .card-autenticacao,
+    .card-autenticacao.card-cadastro {
+        width: 100%;
+        max-width: 480px;
+        padding: 18px 18px;
+    }
+
+    /* no celular volta a ter uma coluna só */
+    .formulario-duas-colunas {
+        grid-template-columns: 1fr;
+    }
+
+    .cabecalho-autenticacao p {
+        display: none;
+    }
+}

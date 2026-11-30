@@ -3,16 +3,19 @@
 |  Linha do tempo com 10 eventos |
 --------------------------------*/
 
-/* O main desta página ocupa todo o espaço que sobra ao lado do menu */
+/* O main desta página ocupa todo o espaço abaixo do header.
+   margin-left: 0 tira o espaço que o global.css reservava para o menu lateral. */
 main {
     flex: 1;
     min-width: 0;
+    margin-left: 0;
+    padding: 20px;
 }
 
-/* Área da linha do tempo: tem a altura da tela (menos o padding de 20px em cima e embaixo do main).
+/* Área da linha do tempo: tem a altura da tela menos o header e o padding de 20px em cima e embaixo do main.
    A variável --altura-tela é usada em vários lugares para cada "tela" ter exatamente essa altura. */
 #jornada_area {
-    --altura-tela: calc(100dvh - 40px);
+    --altura-tela: calc(100dvh - var(--altura-header) - 40px);
     position: relative; /* o botão se posiciona em relação a esta área */
     /* height: 100% */
 }
@@ -180,6 +183,34 @@ main {
     display: block;
 }
 
+/* Enquadramento das fotos: o object-fit mostra por padrão o meio da foto (50% 50%).
+   O segundo número sobe ou desce o corte para os rostos aparecerem no card:
+   0% mostra o topo da foto e 100% mostra a parte de baixo. */
+.foto-evento-1 {
+    object-position: 50% 20%;
+}
+
+/* a cabeça já está no limite de cima da foto, então o corte vai até o topo */
+.foto-evento-4 {
+    object-position: 50% 0%;
+}
+
+.foto-evento-5 {
+    object-position: 50% 35%;
+}
+
+.foto-evento-7 {
+    object-position: 50% 40%;
+}
+
+.foto-evento-9 {
+    object-position: 50% 35%;
+}
+
+.foto-evento-11 {
+    object-position: 50% 15%;
+}
+
 /* Espaço reservado enquanto eu não coloco a imagem */
 .imagem-vazia {
     width: 100%;
@@ -237,23 +268,115 @@ main {
 |  BOTÃO DE ROLAR                |
 --------------------------------*/
 
-/* Fica parado na parte de baixo, no centro da linha, por cima da caixa que rola */
+/* Fica no fim da linha do tempo, centralizado, logo antes do card de agradecimentos */
 #botao_jornada {
-    position: absolute;
-    bottom: 3vh;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 70px;
-    height:2px;
+    display: block;
+    margin: 0 auto;
     color: var(--titulo-primaria-light);
     font-size: 30px;
-    z-index: -1;
     border: 0px;
     background-color: transparent;
+}
 
+/* A última tela tem só o evento 11: em vez de 2 linhas, ela tem 1 linha do mesmo tamanho
+   das outras, para não sobrar a metade vazia antes dos agradecimentos.
+   Conta: a altura de 1 linha é (altura da tela - 12vh de padding - 12vh de gap) / 2,
+   e somo de volta os 12vh de padding (6vh em cima e 6vh embaixo) */
+.tela-jornada-final {
+    height: calc((var(--altura-tela) - 24vh) / 2 + 12vh);
+    grid-template-rows: 1fr;
 }
 
 
+
+/* -----------------------------
+|  AGRADECIMENTOS                |
+--------------------------------*/
+
+/* seção do quadro: vai de uma borda à outra da tela (a margem negativa anula o padding de 20px do main)
+   e usa o mesmo fundo da primeira seção da página de neurociência */
+.secao-quadro {
+    display: flex;
+    justify-content: center;
+    margin: 3vh -20px 0 -20px;
+    padding: 6vh 2vw;
+    background: linear-gradient(180deg, var(--fundo-secundario), #1C2B40 65%);
+}
+
+/* quadro com o meu retrato; a altura usa vh para caber na tela em 1920x1080 e 1280x720 */
+.quadro-agradecimentos {
+    display: block;
+    height: 80vh;
+    width: auto;
+    max-width: 100%;
+}
+
+/* seção de agradecimentos em fundo bege, também de uma borda à outra;
+   a margem de baixo anula o padding do main para o bege ir até o fim da página */
+.tela-agradecimentos {
+    scroll-snap-align: start;
+    display: flex;
+    justify-content: center;
+    margin: 0 -20px -20px -20px;
+    padding: 8vh 2vw;
+    background: var(--fundo-primario);
+}
+
+.conteudo-agradecimentos {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5vh;
+    text-align: center;
+}
+
+/* no fundo bege os textos usam os tons escuros da paleta para continuarem legíveis */
+.conteudo-agradecimentos h2 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(26px, 4.5vh, 48px);
+    color: var(--elem-secundaria);
+}
+
+.descricao-agradecimentos {
+    font-size: clamp(14px, 2vh, 20px);
+    color: var(--elem-secundaria);
+    margin-bottom: 2vh;
+}
+
+/* os grupos ficam lado a lado, e os nomes de cada grupo um embaixo do outro */
+.grade-agradecimentos {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 6vw;
+}
+
+/* o dourado claro some no bege, então o título do grupo usa o dourado mais escuro */
+.grupo-agradecimentos h3 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #7A5A2E;
+    margin-bottom: 1.5vh;
+}
+
+.grupo-agradecimentos ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6vh;
+}
+
+.grupo-agradecimentos li {
+    font-size: clamp(13px, 1.9vh, 19px);
+    color: var(--elem-secundaria);
+}
 
 /* -----------------------------
 |  CELULAR (até 768px)           |
@@ -261,8 +384,13 @@ main {
 
 @media (max-width: 768px) {
 
+    /* no celular o padding do main cai para 10px em cima e embaixo */
+    main {
+        padding: 10px;
+    }
+
     #jornada_area {
-        --altura-tela: calc(100dvh - 20px);
+        --altura-tela: calc(100dvh - var(--altura-header) - 20px);
     }
 
     /* A linha vai para a esquerda */
@@ -344,5 +472,28 @@ main {
         width: 52px;
         height: 52px;
         font-size: 20px;
+    }
+
+    /* no celular o main tem 10px de padding, então as seções usam -10px para ir de borda a borda */
+    .secao-quadro {
+        margin: 3vh -10px 0 -10px;
+    }
+
+    /* o quadro acompanha a largura da tela, sem passar da altura */
+    .quadro-agradecimentos {
+        height: auto;
+        max-height: 70vh;
+    }
+
+    /* agradecimentos: os grupos ficam um embaixo do outro */
+    .tela-agradecimentos {
+        margin: 0 -10px -10px -10px;
+        padding: 40px 20px;
+    }
+
+    .grade-agradecimentos {
+        flex-direction: column;
+        align-items: center;
+        gap: 24px;
     }
 }

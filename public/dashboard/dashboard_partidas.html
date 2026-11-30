@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neuronium | Histórico de Partidas</title>
+    <script src="../js/sessao.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="./../css/global.css">
+    <link rel="stylesheet" href="./../css/dashboard.css">
+</head>
+
+<body>
+    <nav id="menu_lateral">
+        <div id="menu_conteudo">
+            <div id="logo_nome">
+                <h1>Neuronium</h1>
+            </div>
+            <div id="usuario">
+                <img src="./../assets/imgs/avatar_01.jpeg" id="usuario_avatar" alt="Avatar">
+
+                <p id="usuario_infos">
+                    <span class="item-descricao">
+                        Paulo
+                    </span>
+                    <span class="item-descricao">
+                        Mago Soberano
+                    </span>
+                </p>
+            </div>
+
+            <ul id="menu_itens">
+                <li class="menu-item">
+                    <a href="../index.html">
+                        <i class="fa-solid fa-house"></i>
+                        <span class="item-descricao">
+                            Início
+                        </span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="../game/game.html">
+                        <i class="fa-brands fa-fort-awesome"></i>
+                        <span class="item-descricao">
+                            Mentalis Game
+                        </span>
+                    </a>
+                </li>
+                <li class="menu-item active">
+                    <a href="../dashboard/dashboard.html">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span class="item-descricao">
+                            Dashboard
+                        </span>
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+
+        <div id="logout">
+            <button id="botao_logout" onclick="limparSessao()">
+                <span>
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <span class="item-descricao">
+                        Logout
+                    </span>
+                </span>
+            </button>
+        </div>
+
+    </nav>
+
+    <main id="dash_partidas">
+
+        <div id="partidas_cabecalho">
+            <div id="partidas_titulos">
+                <h1>Histórico de Partidas</h1>
+                <h2 id="partidas_periodo">Período: -</h2>
+            </div>
+
+            <a id="botao_voltar" href="dashboard.html">
+                <i class="fa-solid fa-arrow-left"></i>
+                Voltar
+            </a>
+        </div>
+
+        <section id="partidas_tabela_card" class="dash_card">
+            <div id="partidas_tabela_area">
+                <div id="partidas_tabela">
+                    <div id="partidas_colunas" class="partidas_grade">
+                        <span>Data</span>
+                        <span>Vilão</span>
+                        <span>Feitiços usados</span>
+                        <span>Resultado</span>
+                        <span>Pontos de experiência</span>
+                        <span>Duração</span>
+                    </div>
+
+                    <div id="partidas_linhas"></div>
+                </div>
+
+                <p id="partidas_mensagem"></p>
+            </div>
+        </section>
+    </main>
+</body>
+
+<script>
+
+    let parametrosUrl = new URLSearchParams(window.location.search);
+
+    let periodoSelecionado = parametrosUrl.get("periodo") || "todos";
+    let dataSelecionada = parametrosUrl.get("data") || "";
+
+    function montarFiltro() {
+        return `?periodo=${periodoSelecionado}&data=${dataSelecionada}`;
+    }
+
+    function textoDoPeriodo() {
+        if (periodoSelecionado == "hoje") {
+            return "Hoje";
+        } else if (periodoSelecionado == "7") {
+            return "Últimos 7 dias";
+        } else if (periodoSelecionado == "15") {
+            return "Últimos 15 dias";
+        } else if (periodoSelecionado == "30") {
+            return "Últimos 30 dias";
+        } else if (periodoSelecionado == "dia") {
+            let partes = dataSelecionada.split("-");
+            return `${partes[2]}/${partes[1]}/${partes[0]}`;
+        } else {
+            return "Todo o período";
+        }
+    }
+
+    function mostrarMensagem(texto) {
+        partidas_linhas.innerHTML = "";
+        partidas_mensagem.innerHTML = texto;
+    }
+
+    function buscarPartidas() {
+        mostrarMensagem("Carregando...");
+
+        fetch(`/dashboard/partidas/${sessionStorage.ID_USUARIO}${montarFiltro()}`)
+            .then(function (resposta) {
+                if (!resposta.ok) {
+                    throw "Erro ao buscar as partidas: " + resposta.status;
+                }
+                if (resposta.status == 204) {
+                    return [];
+                }
+                return resposta.json();
+            })
+            .then(function (partidas) {
+                if (partidas.length == 0) {
+                    mostrarMensagem("Nenhuma partida neste período");
+                    return;
+                }
+
+                let linhas = "";
+                for (let i = 0; i < partidas.length; i++) {
+
+                    let resultado = "";
+                    if (partidas[i].vitoria == 1) {
+                        resultado = `<span class="resultado_vitoria">Vitória</span>`;
+                    } else {
+                        resultado = `<span class="resultado_derrota">Derrota</span>`;
+                    }
+
+                    linhas += `
+                        <div class="partidas_linha partidas_grade">
+                            <span>${partidas[i].dataHora}</span>
+                            <span>${partidas[i].vilao}</span>
+                            <span>${partidas[i].feiticosUsados}</span>
+                            <span>${resultado}</span>
+                            <span>${partidas[i].pontosExp}</span>
+                            <span>${partidas[i].duracao}</span>
+                        </div>`;
+                }
+                partidas_linhas.innerHTML = linhas;
+                partidas_mensagem.innerHTML = ""; 
+            })
+            .catch(function (erro) {
+                console.log(erro);
+                mostrarMensagem("Não foi possível carregar as partidas.");
+            });
+    }
+
+    partidas_periodo.innerHTML = `Período: ${textoDoPeriodo()}`;
+    buscarPartidas();
+
+</script>
+
+</html>
