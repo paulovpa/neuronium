@@ -55,9 +55,8 @@ neuronium/
 ├── app.js                     # servidor Express e registro das rotas
 ├── public/                    # arquivos do site (páginas, estilos, scripts e imagens)
 │   ├── css/
-│   ├── js/
-│   │   └── game/batalha.js    # lógica dos duelos do Mentalis
-│   ├── game/game.html         # tela do Mentalis
+│   ├── js/                    # scripts de cadastro, login, sessão e carrossel dos filmes
+│   ├── game/game.html         # tela e lógica dos duelos do Mentalis
 │   ├── dashboard/             # dashboard geral, por vilão e histórico de partidas
 │   ├── assets/                # imagens do site e do jogo
 │   └── docs/diario/           # diários de prompts do desenvolvimento
@@ -97,9 +96,11 @@ neuronium/
 
 Para usar o banco remoto (produção), crie o arquivo `.env` e troque o ambiente nas primeiras linhas do `app.js`.
 
-## Status
+## Documentação
 
-Finalizado.
+A documentação completa do projeto (contexto, objetivo, justificativa, escopo, arquitetura, modelagem de dados e referências) está disponível em Word:
+
+[Documentação do Projeto Individual — Neuronium](https://bandteccom-my.sharepoint.com/:w:/g/personal/paulo_araujo_sptech_school/cQo8siu5RP6mTZOgYq9lalu7EgUBoI65PnVTTMfCzLko3UUNUg)
 
 ## Aviso
 
