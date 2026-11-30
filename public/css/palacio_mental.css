@@ -346,6 +346,80 @@ main.palacio {
 }
 
 /* -----------------------------
+|  SEÇÕES EM BEGE                |
+--------------------------------*/
+
+/* as seções do "o que é" e do passo a passo usam o bege da marca;
+   a altura segue o conteúdo, sem ocupar a tela inteira,
+   e uma se separa da outra pela linha fina no topo */
+.secao-bege {
+    min-height: auto;
+    background: var(--fundo-primario);
+    border-top: 1px solid rgba(122, 90, 46, 0.3);
+}
+
+/* no fundo bege os textos passam para os tons escuros da paleta */
+.secao-bege h2,
+.secao-bege h3,
+.secao-bege p {
+    color: var(--elem-secundaria);
+}
+
+/* o dourado claro some no bege, então o rótulo usa o dourado mais escuro */
+.secao-bege .secao-rotulo {
+    color: #7A5A2E;
+}
+
+.titulo-bege {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.texto-bege {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* passo a passo: 3 cards por linha */
+.grade-passos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.card-passo {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px;
+    border: 1px solid rgba(122, 90, 46, 0.4);
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.35);
+}
+
+/* número grande do passo, no dourado escuro */
+.numero-passo {
+    font-family: 'Playfair Display', Helvetica, sans-serif;
+    font-style: italic;
+    font-size: 40px;
+    line-height: 1;
+    color: #7A5A2E;
+}
+
+.card-passo h3 {
+    font-family: 'Playfair Display', Helvetica, sans-serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 24px;
+}
+
+.card-passo p {
+    font-size: 16px;
+}
+
+/* -----------------------------
 |  NAVEGAÇÃO                     |
 --------------------------------*/
 
@@ -371,6 +445,11 @@ html {
     .duas-colunas {
         grid-template-columns: 1fr;
     }
+
+    /* passo a passo: 2 cards por linha */
+    .grade-passos {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 /* -----------------------------
@@ -387,5 +466,10 @@ html {
     .botao {
         align-self: stretch;
         justify-content: center;
+    }
+
+    /* passo a passo: 1 card por linha */
+    .grade-passos {
+        grid-template-columns: 1fr;
     }
 }
