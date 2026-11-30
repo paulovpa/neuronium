@@ -131,7 +131,25 @@
         <section id="dash_graficos">
             <div class="dash_card">
                 <span class="dash_card_titulo">Vitórias × derrotas</span>
-                <canvas id="grafico_resultado"></canvas>
+
+                <!-- rosca com a porcentagem no centro | legenda à direita -->
+                <div id="rosca_conteudo">
+                    <div id="rosca_area">
+                        <canvas id="grafico_resultado"></canvas>
+                        <span id="taxa_centro">-</span>
+                    </div>
+
+                    <div id="rosca_legenda">
+                        <span class="legenda_item">
+                            <span class="legenda_cor" id="legenda_cor_vitoria"></span>
+                            Vitórias: <span id="legenda_vitorias">0</span>
+                        </span>
+                        <span class="legenda_item">
+                            <span class="legenda_cor" id="legenda_cor_derrota"></span>
+                            Derrotas: <span id="legenda_derrotas">0</span>
+                        </span>
+                    </div>
+                </div>
             </div>
             <div class="dash_card">
                 <span class="dash_card_titulo">Top 5 feitiços</span>
@@ -260,10 +278,22 @@
             },
             options: {
                 plugins: {
-                    legend: { position: "bottom" }
+                    legend: { display: false }
                 }
             }
         });
+
+
+        legenda_vitorias.innerHTML = vitorias;
+        legenda_derrotas.innerHTML = derrotas;
+
+
+        let totalPartidas = vitorias + derrotas;
+        if (totalPartidas == 0) {
+            taxa_centro.innerHTML = "-";
+        } else {
+            taxa_centro.innerHTML = `${Math.round(vitorias / totalPartidas * 100)}%`;
+        }
     }
 
     function desenharGraficoFeiticos() {

@@ -200,6 +200,67 @@ main {
 }
 
 /* -----------------------------
+|  ROSCA: PORCENTAGEM E LEGENDA  |
+--------------------------------*/
+
+/* rosca à esquerda, legenda à direita */
+#rosca_conteudo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* a área da rosca é a referência para colocar a porcentagem no centro */
+#rosca_area {
+    position: relative;
+    flex: 1;
+    min-width: 0; /* deixa a rosca encolher quando o card fica estreito */
+}
+
+/* sem a legenda do Chart.js, o centro da rosca é o centro do canvas:
+   o span vai para o meio (top/left 50%) e o translate puxa ele de volta metade do próprio tamanho */
+#taxa_centro {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Playfair Display', Helvetica, sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--elem-secundaria);
+}
+
+#rosca_legenda {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--elem-secundaria);
+}
+
+.legenda_item {
+    white-space: nowrap; /* "Vitórias: 3" sempre numa linha só */
+}
+
+/* o quadradinho colorido antes de cada texto da legenda */
+.legenda_cor {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 6px;
+    border-radius: 3px;
+}
+
+/* as mesmas cores da rosca */
+#legenda_cor_vitoria {
+    background-color: #315B46;
+}
+
+#legenda_cor_derrota {
+    background-color: #702D3C;
+}
+
+/* -----------------------------
 |  BOTÕES "VER TODOS" E "VER TODAS" |
 --------------------------------*/
 
