@@ -1,7 +1,6 @@
 var database = require("../database/config");
 
 function listarFeiticosVilao(idVilao) {
-    // busca o feitico para inserir no jogo de acordo com o vilao
     var instrucaoSql = `
         SELECT f.idFeitico, f.nome, f.descricao, f.tipo,
             f.imagem, f.valorHp, f.valorMagia, f.valorEnergia, f.efeitoDano,
