@@ -3,7 +3,6 @@ var router = express.Router();
 
 var partidasController = require("../controllers/partidasController");
 
-//Recebendo os dados do html e direcionando para a função inserir de partidasController.js
 router.post("/iniciarPartida", function (req, res) {
     partidasController.iniciarPartida(req, res);
 })
