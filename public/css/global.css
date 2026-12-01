@@ -103,6 +103,7 @@ main {
 #usuario {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
     margin-bottom: 20px;
 }
@@ -113,9 +114,8 @@ main {
 
 }
 
-#usuario_infos span:last-child{
-    color: var(--cinza);
-    font-size: 12px;
+#nome_usuario {
+    font-weight: bold;
 }
 
 #usuario_avatar {
