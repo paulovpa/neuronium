@@ -9,7 +9,6 @@ function listarViloes(req, res) {
             if (resultadoViloes.length > 0) {
                 res.status(200).json(resultadoViloes);
             } else {
-                // mensagem genérica: caso nao encontrar o resultado esperado
                 res.status(204).send("Acesso ao banco está OK, mas nenhum vilão foi encontrado");
             }
             })

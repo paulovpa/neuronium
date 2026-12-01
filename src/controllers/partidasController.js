@@ -71,7 +71,6 @@ function finalizarPartida(req, res) {
 
     partidasModel.finalizarPartida(idPartida, vitoria, pontosExp)
         .then(function (resultado) {
-            // affectedRows = 0: a partida não existe ou já tinha sido finalizada
             if (resultado.affectedRows == 0) {
                 res.status(404).send("Partida não encontrada ou já finalizada.");
                 return;

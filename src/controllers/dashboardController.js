@@ -214,7 +214,7 @@ function buscarFeiticosContraVilao(req, res) {
     dashboardModel.buscarFeiticosContraVilao(idUsuario, idVilao, periodo, data)
         .then(function (resultado) {
             if (resultado.length == 0) {
-                res.status(204).send(); // nenhum feitiço usado contra o vilão no período
+                res.status(204).send();
                 return;
             }
             res.status(200).json(resultado);
@@ -242,7 +242,7 @@ function buscarPartidas(req, res) {
     dashboardModel.buscarPartidas(idUsuario, periodo, data)
         .then(function (resultado) {
             if (resultado.length == 0) {
-                res.status(204).send(); // nenhuma partida no período
+                res.status(204).send();
                 return;
             }
             res.status(200).json(resultado);
